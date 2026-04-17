@@ -13,3 +13,8 @@ venv/
 # OS files
 .DS_Store
 Thumbs.db
+
+wmdp/
+
+last_terminal_command.md
+
