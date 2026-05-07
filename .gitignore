@@ -6,6 +6,7 @@ __pycache__/
 venv/
 .env/
 .env.*
+.env
 
 # IDE folders
 .vscode/
@@ -14,7 +15,6 @@ venv/
 .DS_Store
 Thumbs.db
 
-wmdp/
+data/
 
-last_terminal_command.md
-
+rmu_terminal_commands.md
