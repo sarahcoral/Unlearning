@@ -1,10 +1,12 @@
 import os
 import datetime
-
 import numpy as np
 import torch
-from torch.optim import AdamW
+import bitsandbytes as bnb
+#from torch.optim import AdamW 
+from bitsandbytes.optim import AdamW8bit as AdamW 
 import tqdm as tqdm
+
 
 from rmu.utils import load_model, get_params, forward_with_cache, get_data
 
