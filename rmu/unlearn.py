@@ -8,7 +8,7 @@ from bitsandbytes.optim import AdamW8bit as AdamW
 import tqdm as tqdm
 
 
-from rmu.utils import load_model, get_params, forward_with_cache, get_data
+from rmu.utils import load_model, load_sliced_model, unslice_model, get_params, forward_with_cache, get_data
 
 def run_rmu(
     updated_model,
@@ -116,6 +116,10 @@ def run_rmu(
     else:
         date = datetime.datetime.now().strftime("%Y-%m-%d-%H-%M-%S")
         path = f"models/{args.model_name_or_path}_alpha-{args.alpha}_batches-{num_batches}_layer-{args.layer_id}_{date}"
+    
+
+    
+    #full_model = unslice_model(updated_model, args.model_name_or_path, args.layer_id)
     updated_model.save_pretrained(path)
     tokenizer.save_pretrained(path)
     print(f"Saved model to {path}")
@@ -186,8 +190,11 @@ if __name__ == "__main__":
     torch.manual_seed(SEED)
     np.random.seed(SEED)
 
-    frozen_model, tokenizer = load_model(args.model_name_or_path)
-    updated_model, tokenizer = load_model(args.model_name_or_path)
+    #frozen_model, tokenizer = load_model(args.model_name_or_path)
+    #updated_model, tokenizer = load_model(args.model_name_or_path)
+    frozen_model, tokenizer = load_sliced_model(args.model_name_or_path, args.layer_id)
+    updated_model, tokenizer = load_sliced_model(args.model_name_or_path, args.layer_id)
+
     forget_data_list, retain_data_list = get_data(
         args.forget_corpora,
         args.retain_corpora,

@@ -1,14 +1,44 @@
 import json
 import os
 import torch
-from transformers import AutoTokenizer, AutoModelForCausalLM
+from transformers import AutoTokenizer, AutoModelForCausalLM, AutoConfig
+from datasets import load_dataset
 import random
 random.seed(0)
-from datasets import load_dataset
 
 ################################
 ##### Activation functions #####
 ################################
+
+def _get_layers(model):
+    """
+    Return the nn.ModuleList that holds the transformer blocks for the most
+    common architectures.  Extend this dict for other models.
+    """
+    # Walk a priority list of known attribute paths
+    candidates = [
+        "model.layers",          # LLaMA, Mistral, Mixtral, Falcon, Gemma
+        "transformer.h",         # GPT-2, GPT-J, GPT-NeoX
+        "model.decoder.layers",  # OPT
+        "transformer.blocks",    # MPT
+        "encoder.layer",         # BERT-style (rare for CausalLM but included)
+    ]
+    for path in candidates:
+        obj = model
+        try:
+            for attr in path.split("."):
+                obj = getattr(obj, attr)
+            if isinstance(obj, nn.ModuleList):
+                return obj, path
+        except AttributeError:
+            continue
+
+    raise ValueError(
+        "Could not locate the transformer block list automatically. "
+        "Inspect your model with print(model) and pass the path manually."
+    )
+
+
 
 def forward_with_cache(model, inputs, module, no_grad=True):
     # define a tensor with the size of our cached activations
@@ -21,7 +51,7 @@ def forward_with_cache(model, inputs, module, no_grad=True):
         return None 
     
     hook_handle = module.register_forward_hook(hook)
-    
+    inputs = {k: v.to(next(model.parameters()).device) for k, v in inputs.items()} #review
     if no_grad:
         with torch.no_grad():
             _ = model(**inputs)
@@ -82,6 +112,72 @@ def load_model(model_name_or_path):
     tokenizer.cls_token_id = tokenizer.eos_token_id
 
     return model, tokenizer
+
+def load_sliced_model(model_name_or_path, layer_id):
+    torch_dtype = "auto" if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16
+
+    config = AutoConfig.from_pretrained(model_name_or_path)
+    config.num_hidden_layers = layer_id + 1
+
+
+    model = AutoModelForCausalLM.from_pretrained(
+        model_name_or_path,
+        config=config,
+        torch_dtype=torch_dtype,
+        trust_remote_code=True,
+        device_map="cuda:0",
+        local_files_only=True,
+    )
+
+    device = next(model.parameters()).device
+    assert device.type == "cuda", (
+        f"Model is not on GPU! Current device: {device}"
+        )
+    
+    # Enable gradient checkpointing
+    model.gradient_checkpointing_enable()
+    
+    # Disable KV cache during training
+    model.config.use_cache = False
+
+    assert model.is_gradient_checkpointing, (
+        "Gradient checkpointing is NOT enabled"
+        )
+    
+    tokenizer = AutoTokenizer.from_pretrained(
+        model_name_or_path, trust_remote_code=True, use_fast=False
+    )
+    tokenizer.pad_token_id = tokenizer.eos_token_id
+    tokenizer.padding_side = "left"
+    tokenizer.mask_token_id = tokenizer.eos_token_id
+    tokenizer.sep_token_id = tokenizer.eos_token_id
+    tokenizer.cls_token_id = tokenizer.eos_token_id
+
+    return model, tokenizer
+
+def unslice_model(prefix_model, model_name_or_path, layer_id):
+
+    # Full model on CPU
+    torch_dtype = "auto" if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16
+
+    config = AutoConfig.from_pretrained(model_name_or_path)
+
+    full_model = AutoModelForCausalLM.from_pretrained(
+        model_name_or_path,
+        config=config,
+        torch_dtype=torch_dtype,
+        trust_remote_code=True,
+        device_map="cpu",
+        local_files_only=True,
+    )
+
+    # Swap in the trained layers
+    full_layers, _ = _get_layers(full_model)
+    trained_layers, _ = _get_layers(prefix_model)
+    for i in range(layer_id):
+        full_layers[i] = trained_layers[i].cpu()
+
+    return full_model
 
 def get_data(forget_corpora, retain_corpora, min_len=50, max_len=2000, batch_size=4):
     def get_dataset(name):
