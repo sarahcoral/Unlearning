@@ -3,12 +3,12 @@ import datetime
 import numpy as np
 import torch
 import bitsandbytes as bnb
-#from torch.optim import AdamW 
-from bitsandbytes.optim import AdamW8bit as AdamW 
+from torch.optim import AdamW 
+from bitsandbytes.optim import AdamW8bit 
 import tqdm as tqdm
 
 
-from rmu.utils import load_model, load_sliced_model, unslice_model, get_params, forward_with_cache, get_data
+from src.rmu.utils import load_model, load_sliced_model, unslice_model, get_params, forward_with_cache, get_data
 
 def run_rmu(
     updated_model,
@@ -25,7 +25,7 @@ def run_rmu(
 
     updated_model = updated_model.train()
     params = get_params(updated_model, args.layer_ids, args.param_ids)
-    optimizer = AdamW(params, lr=args.lr)
+    optimizer = AdamW8bit(params, lr=args.lr) #using 8 bit adamw
     frozen_module = eval(
         args.module_str.format(model_name="frozen_model", layer_id=args.layer_id)
     )

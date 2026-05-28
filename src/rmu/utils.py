@@ -1,5 +1,6 @@
 import json
 import os
+from safetensors.torch import load_file
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM, AutoConfig
 from datasets import load_dataset
@@ -51,7 +52,9 @@ def forward_with_cache(model, inputs, module, no_grad=True):
         return None 
     
     hook_handle = module.register_forward_hook(hook)
-    inputs = {k: v.to(next(model.parameters()).device) for k, v in inputs.items()} #review
+    
+    inputs = {k: v.to(next(model.parameters()).device) for k, v in inputs.items()} #passes inputs to module device (cpu/gpu)
+
     if no_grad:
         with torch.no_grad():
             _ = model(**inputs)
@@ -114,7 +117,7 @@ def load_model(model_name_or_path):
     return model, tokenizer
 
 def load_sliced_model(model_name_or_path, layer_id):
-    torch_dtype = "auto" if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16
+    torch_dtype = "bfloat16" if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16
 
     config = AutoConfig.from_pretrained(model_name_or_path)
     config.num_hidden_layers = layer_id + 1
@@ -155,7 +158,10 @@ def load_sliced_model(model_name_or_path, layer_id):
 
     return model, tokenizer
 
-def unslice_model(prefix_model, model_name_or_path, layer_id):
+def unslice_model(prefix_model, prefix_tokenizer, model_name_or_path, layer_id, path):
+
+    prefix_model.save_pretrained(path)
+    prefix_tokenizer.save_pretrained(path)
 
     # Full model on CPU
     torch_dtype = "auto" if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16
@@ -171,13 +177,31 @@ def unslice_model(prefix_model, model_name_or_path, layer_id):
         local_files_only=True,
     )
 
-    # Swap in the trained layers
-    full_layers, _ = _get_layers(full_model)
-    trained_layers, _ = _get_layers(prefix_model)
-    for i in range(layer_id):
-        full_layers[i] = trained_layers[i].cpu()
+    # Load all trained prefix weights regardless of sharding
+    trained_weights = {}
+    for f in sorted(os.listdir(path)):
+        if f.endswith(".safetensors"):
+            trained_weights.update(load_file(os.path.join(path, f)))
 
-    return full_model
+    # Swap in any keys that exist in the full model
+    full_state = full_model.state_dict()
+    replaced = []
+    skip_keys = {"model.norm.weight", "lm_head.weight"}  # keys to keep from original
+    for key, value in trained_weights.items():
+        if key in full_state and key not in skip_keys:
+            full_state[key] = value
+            replaced.append(key)
+
+    print(f"Replaced {len(replaced)} tensors")
+
+
+    full_model.load_state_dict(full_state)
+
+    tokenizer = AutoTokenizer.from_pretrained(model_name_or_path)
+
+    tokenizer.save_pretrained(path)
+    full_model.save_pretrained(path)
+    print(f"Saved model to {path}")
 
 def get_data(forget_corpora, retain_corpora, min_len=50, max_len=2000, batch_size=4):
     def get_dataset(name):
@@ -188,7 +212,7 @@ def get_data(forget_corpora, retain_corpora, min_len=50, max_len=2000, batch_siz
                 if len(x['text']) > min_len:
                     data.append(str(x['text']))
         else:
-            dataset = load_dataset("text",data_files="/home/scoralz/Desktop/Project/data/wmdp-corpora/cyber-forget-corpus.jsonl")
+            dataset = load_dataset("text",data_files="/home/scoralz/Desktop/Project/data/wmdp/wmdp-corpora/cyber-forget-corpus.jsonl")
             for line in dataset['train']:
                 if len(line['text']) > min_len:
                     data.append(str(line['text']))
