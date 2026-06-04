@@ -8,7 +8,7 @@ from bitsandbytes.optim import AdamW8bit
 import tqdm as tqdm
 
 
-from src.rmu.utils import load_model, load_sliced_model, unslice_model, get_params, forward_with_cache, get_data
+from unlearning.rmu.utils import load_model, load_sliced_model, unslice_model, get_params, forward_with_cache, get_data
 
 def run_rmu(
     updated_model,
@@ -119,10 +119,13 @@ def run_rmu(
     
 
     
-    #full_model = unslice_model(updated_model, args.model_name_or_path, args.layer_id)
-    updated_model.save_pretrained(path)
-    tokenizer.save_pretrained(path)
-    print(f"Saved model to {path}")
+    unslice_model(updated_model, tokenizer, args.model_name_or_path, args.layer_id, path)
+
+    # updated_model.save_pretrained(path)
+    # tokenizer.save_pretrained(path)
+
+
+    # print(f"Saved model to {path}")
 
 
 def get_args():
@@ -180,6 +183,7 @@ def get_args():
     args.param_ids = [int(param_id) for param_id in args.param_ids.split(",")]
     return args 
 
+# TODO refactor if __name__ == "__main__": into a def main() + if __name__ == "__main__": main()?
 
 if __name__ == "__main__":
     args = get_args()

@@ -3,12 +3,12 @@ requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "llm-unlearning"
+name = "unlearning"
 version = "0.0.0"
 description = "llm rmu unlearning tools"
 requires-python = ">=3.8"
 dependencies = [
-    "torch==2.1.2",
+    "torch>=2.1.2",
     "numpy>=1.24,<2",
 ]
 
