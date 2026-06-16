@@ -15,12 +15,10 @@ venv/
 .DS_Store
 Thumbs.db
 
-data/
+data/*
 
-rmu_terminal_commands.md
+models/*
 
-models/
+logs/*
 
-runs/
-
-others/
+others/*

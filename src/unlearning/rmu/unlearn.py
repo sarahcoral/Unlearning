@@ -6,6 +6,7 @@ import bitsandbytes as bnb
 from torch.optim import AdamW 
 from bitsandbytes.optim import AdamW8bit 
 import tqdm as tqdm
+from unlearning.config import DATA_DIR, LOG_DIR, MODEL_DIR
 
 
 from unlearning.rmu.utils import load_model, load_sliced_model, unslice_model, get_params, forward_with_cache, get_data
@@ -115,7 +116,7 @@ def run_rmu(
         path = args.output_dir
     else:
         date = datetime.datetime.now().strftime("%Y-%m-%d-%H-%M-%S")
-        path = f"models/{args.model_name_or_path}_alpha-{args.alpha}_batches-{num_batches}_layer-{args.layer_id}_{date}"
+        path = MODEL_DIR / f"{args.model_name_or_path}_alpha-{args.alpha}_batches-{num_batches}_layer-{args.layer_id}_{date}"
     
 
     

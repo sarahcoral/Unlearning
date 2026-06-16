@@ -5,6 +5,8 @@ import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM, AutoConfig
 from datasets import load_dataset
 import random
+from unlearning.config import DATA_DIR, MODEL_DIR, LOG_DIR
+
 random.seed(0)
 
 ################################
@@ -211,8 +213,8 @@ def get_data(forget_corpora, retain_corpora, min_len=50, max_len=2000, batch_siz
             for x in raw_data:
                 if len(x['text']) > min_len:
                     data.append(str(x['text']))
-        else:
-            dataset = load_dataset("text",data_files="/home/scoralz/Desktop/Project/data/wmdp/wmdp-corpora/cyber-forget-corpus.jsonl")
+        elif name == "bio-forget-corpus" or name == "bio-forget-corpus" or name == "bio-forget-corpus":
+            dataset = load_dataset("text",data_files= DATA_DIR / "wmdp/wmdp-corpora/cyber-forget-corpus.jsonl")
             for line in dataset['train']:
                 if len(line['text']) > min_len:
                     data.append(str(line['text']))
