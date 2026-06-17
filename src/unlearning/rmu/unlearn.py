@@ -2,6 +2,7 @@ import os
 import datetime
 import numpy as np
 import torch
+import argparse
 import bitsandbytes as bnb
 from torch.optim import AdamW 
 from bitsandbytes.optim import AdamW8bit 
@@ -130,7 +131,6 @@ def run_rmu(
 
 
 def get_args():
-    import argparse
 
     parser = argparse.ArgumentParser()
     ### Model arguments
