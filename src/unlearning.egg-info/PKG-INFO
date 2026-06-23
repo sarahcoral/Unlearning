@@ -5,7 +5,7 @@ Summary: llm rmu unlearning tools
 Requires-Python: >=3.8
 Requires-Dist: torch>=2.1.2
 Requires-Dist: numpy<2,>=1.24
-Requires-Dist: tinyBenchmarks
+Requires-Dist: accelerate
 Requires-Dist: lm-eval
 Requires-Dist: bitsandbytes
 Requires-Dist: datasets

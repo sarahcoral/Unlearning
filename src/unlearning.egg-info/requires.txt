@@ -1,6 +1,6 @@
 torch>=2.1.2
 numpy<2,>=1.24
-tinyBenchmarks
+accelerate
 lm-eval
 bitsandbytes
 datasets
