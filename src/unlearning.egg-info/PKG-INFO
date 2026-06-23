@@ -1,0 +1,16 @@
+Metadata-Version: 2.4
+Name: unlearning
+Version: 0.0.1
+Summary: llm rmu unlearning tools
+Requires-Python: >=3.8
+Requires-Dist: torch>=2.1.2
+Requires-Dist: numpy<2,>=1.24
+Requires-Dist: tinyBenchmarks
+Requires-Dist: lm-eval
+Requires-Dist: bitsandbytes
+Requires-Dist: datasets
+Requires-Dist: huggingface_hub
+Requires-Dist: pathlib
+Requires-Dist: safetensors
+Requires-Dist: tqdm
+Requires-Dist: transformers

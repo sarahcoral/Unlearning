@@ -6,7 +6,7 @@ import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM, AutoConfig
 from datasets import load_dataset
 import random
-from unlearning.config import DATA_DIR, MODEL_DIR, LOG_DIR
+from unlearning import DATA_DIR, MODEL_DIR, LOG_DIR
 
 random.seed(0)
 

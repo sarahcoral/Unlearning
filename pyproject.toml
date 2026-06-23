@@ -4,12 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unlearning"
-version = "0.0.0"
+version = "0.0.1"
 description = "llm rmu unlearning tools"
 requires-python = ">=3.8"
 dependencies = [
     "torch>=2.1.2",
     "numpy>=1.24,<2",
+    "tinyBenchmarks",
+    "lm-eval",
+    "bitsandbytes",
+    "datasets",
+    "huggingface_hub",
+    "pathlib",
+    "safetensors",
+    "tqdm",
+    "transformers"
+
 ]
 
 [tool.setuptools]

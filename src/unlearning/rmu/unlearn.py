@@ -7,7 +7,7 @@ import bitsandbytes as bnb
 from torch.optim import AdamW 
 from bitsandbytes.optim import AdamW8bit 
 import tqdm as tqdm
-from unlearning.config import DATA_DIR, LOG_DIR, MODEL_DIR
+from unlearning import DATA_DIR, LOG_DIR, MODEL_DIR
 
 
 from unlearning.rmu.utils import load_model, load_sliced_model, unslice_model, get_params, forward_with_cache, get_data

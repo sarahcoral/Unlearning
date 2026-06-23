@@ -1,0 +1,11 @@
+torch>=2.1.2
+numpy<2,>=1.24
+tinyBenchmarks
+lm-eval
+bitsandbytes
+datasets
+huggingface_hub
+pathlib
+safetensors
+tqdm
+transformers
