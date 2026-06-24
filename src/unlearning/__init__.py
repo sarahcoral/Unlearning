@@ -1,2 +1,4 @@
-from .utils.config import DATA_DIR, MODEL_DIR, LOG_DIR
+from .utils.config import *
 from .utils.models import resolve_model
+from .evaluation import run_evals
+

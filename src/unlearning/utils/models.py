@@ -42,3 +42,23 @@ def resolve_model(model_path: str):
         model_name = model_name.split("--")[-1]
 
     return model_name, str(model_dir)
+
+
+def model_works_gpu(model_name_or_path):
+    from transformers import AutoTokenizer, AutoModelForCausalLM
+    import torch
+    model_path = resolve_model(model_name_or_path)[1]
+    
+    tok = AutoTokenizer.from_pretrained(model_path)
+    model = AutoModelForCausalLM.from_pretrained(
+        model_path,
+        dtype=torch.float16,
+        device_map="cuda"
+        )
+    text = "The number of days it takes to build a new house is"
+    inputs = tok(text, return_tensors="pt").to("cuda")
+    
+    with torch.no_grad():
+        out = model(**inputs)
+    
+    return True # TODO: and false??

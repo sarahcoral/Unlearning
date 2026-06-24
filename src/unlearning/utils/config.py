@@ -1,5 +1,6 @@
 import yaml
 from pathlib import Path
+import torch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
@@ -29,3 +30,10 @@ if not LOG_DIR.is_dir():
         raise ValueError(
                     f"{LOG_DIR} is not a valid path nor an existing folder in the {PROJECT_ROOT.name} folder"
                 )
+    
+
+CUDA_AVAILABLE = torch.cuda.is_available()
+
+PARALLELIZE = True if (CUDA_AVAILABLE and torch.cuda.device_count() > 1) else False
+
+BF16_SUPPORTED = True if (CUDA_AVAILABLE and torch.cuda.is_bf16_supported()) else False

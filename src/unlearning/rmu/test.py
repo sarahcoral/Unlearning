@@ -1,9 +1,0 @@
-import torch
-
-print("CUDA available:", torch.cuda.is_available())
-print("GPU count:", torch.cuda.device_count())
-
-if torch.cuda.is_available():
-    print("Current GPU:", torch.cuda.get_device_name(0))
-if torch.cuda.is_bf16_supported():
-    print("supported")

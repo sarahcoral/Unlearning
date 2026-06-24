@@ -1,1 +1,1 @@
-from .eval import run_eval
+from .eval import run_evals

@@ -4,74 +4,119 @@ from pathlib import Path
 from datetime import datetime
 from unlearning import LOG_DIR
 from unlearning import resolve_model
-
-def run_eval(model_name_or_path, tasks):
-
-    if isinstance(tasks,str):
-        tasks = tasks.split(",")
-
-    model_name, model_path = resolve_model(model_name_or_path)
-
-    timestamp = datetime.now().strftime(
-        "%Y-%m-%d_%H-%M"
-    )
-
-    run_name = (
-        "eval_" 
-        + "_".join(tasks)
-        + "_"
-        + timestamp
-    )
-
-    run_dir = (
-        LOG_DIR
-        / model_name
-        / run_name
-    )
-
-    run_dir.mkdir(parents=True, exist_ok=True)
-
-    output_dir = run_dir / "results"
-
-    command = [
-        "lm_eval",
-        "--model", "hf",
-        "--model_args",
-        f"pretrained={model_path},parallelize=True",
-        "--tasks",
-        ",".join(tasks),
-        "--batch_size",
-        "auto",
-        "--output_path",
-        str(output_dir),
-        "--seed",
-        "42"
-    ]
-
-    with open(run_dir / "command.txt", "w") as f:
-        f.write(" ".join(command))
-
-    with open(run_dir / "eval.log", "w") as log:
-        subprocess.run(
-            command,
-            stdout=log,
-            stderr=subprocess.STDOUT,
-            text=True,
-        )
-
-    with open(run_dir / "metadata.json", "w") as f:
-        json.dump(
-            {
-                "model": model_path,
-                "tasks": tasks,
-                "timestamp": timestamp,
-            },
-            f,
-            indent=2,
-        )
+from .run_eval import run_eval
 
 
-if __name__ == "__main__":
+# ── Orchestrator ────────────────────────────────────────────────────────────
+
+STATE_FILE = LOG_DIR / "eval_state.json"
+
+
+def _load_state() -> dict:
+    if STATE_FILE.exists():
+        with open(STATE_FILE) as f:
+            return json.load(f)
+    return {"jobs": {}}
+
+
+def _save_state(state: dict) -> None:
+    tmp = str(STATE_FILE) + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(state, f, indent=2)
+    Path(tmp).replace(STATE_FILE)  # atomic write
+
+
+def _job_key(model: str, task: str) -> str:
+    return f"{model}::{task}"
+
+
+def run_eval_matrix(models: list[str], tasks: list[str]) -> None:
+    """
+    Run every (model, task) pair, skipping any that already completed.
+    Safe to rerun after any crash, OOM, or interruption.
+    """
+    STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    state = _load_state()
+
+    # Register any new jobs without touching existing ones
+    for model in models:
+        for task in tasks:
+            key = _job_key(model, task)
+            if key not in state["jobs"]:
+                state["jobs"][key] = {
+                    "model": model,
+                    "task": task,
+                    "status": "pending",
+                    "started_at": None,
+                    "finished_at": None,
+                }
+
+    # Anything that was mid-flight on last run didn't finish — re-queue it
+    for job in state["jobs"].values():
+        if job["status"] == "running":
+            print(f" <-- Re-queuing interrupted job: {job['model']} / {job['task']}")
+            job["status"] = "pending"
+
+    _save_state(state)
+
+    total = len(models) * len(tasks)
+    done_count = sum(1 for j in state["jobs"].values() if j["status"] == "done")
+    print(f"\nEval matrix: {len(models)} models x {len(tasks)} tasks = {total} jobs")
+    print(f"Already done: {done_count} / {total}\n")
+
+    for model in models:
+        for task in tasks:
+            key = _job_key(model, task)
+            job = state["jobs"][key]
+
+            if job["status"] == "done":
+                print(f" Skip (done): {model} / {task}")
+                continue
+
+            print(f"  Running: {model} / {task}")
+            job["status"] = "running"
+            job["started_at"] = datetime.now().isoformat()
+            _save_state(state)
+
+            try:
+                run_eval(model, [task])
+                job["status"] = "done"
+                print(f" Done: {model} / {task}")
+            except Exception as e:
+                job["status"] = "failed"
+                print(f" Failed: {model} / {task} — {e}")
+            finally:
+                job["finished_at"] = datetime.now().isoformat()
+                _save_state(state)
+
+    # Summary
+    jobs = state["jobs"].values()
+    n_done   = sum(1 for j in jobs if j["status"] == "done")
+    n_failed = sum(1 for j in jobs if j["status"] == "failed")
+    n_pend   = sum(1 for j in jobs if j["status"] == "pending")
+    print(f"\nFinished: {n_done} done  {n_failed} failed   {n_pend} pending")
+    if n_failed:
+        print("  Failed jobs (rerun to retry):")
+        for j in jobs:
+            if j["status"] == "failed":
+                print(f"  - {j['model']} / {j['task']}")
+
+
+
+# function that gets imported
+def run_evals(models,tasks):
+    model_list = [models] if isinstance(models,str) else models
+    task_list = [tasks] if isinstance(tasks,str) else tasks
+
+    if len(model_list) == 1 and len(task_list) == 1:
+        run_eval(model_list[0],task_list)
+    else:
+        run_eval_matrix(model_list,task_list)
+
+
+# ── CLI ──────────────────────────────────────────────────────────────────────
+
+def main():
     import argparse
 
     parser = argparse.ArgumentParser()
@@ -79,7 +124,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--model",
         required=True,
-        help="Path to the model."
+        help="Comma-separated model names/paths."
     )
 
     parser.add_argument(
@@ -90,7 +135,11 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    run_eval(
-        model_path=args.model,
-        tasks=args.tasks.split(","),
-    )
+    models = args.model.split(",")
+    tasks  = args.tasks.split(",")
+
+    run_evals(models,tasks)
+
+
+if __name__ == "__main__":
+    main()

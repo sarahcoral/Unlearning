@@ -1,4 +1,5 @@
 accelerate
 bitsandbytes
 torch
+tinyBenchmarks @ git+https://github.com/felipemaiapolo/tinyBenchmarks
 
