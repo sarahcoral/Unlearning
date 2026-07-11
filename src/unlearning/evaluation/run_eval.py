@@ -35,7 +35,7 @@ def run_eval(model_name_or_path, tasks, testing=False, lim=1, template=False):
     output_dir.mkdir(parents=True, exist_ok=True)
 
 
-    dtype = "auto" if BF16_SUPPORTED else "float16"
+    dtype = "bfloat16" if BF16_SUPPORTED else "float16"
 
     command = [
         "lm_eval",
