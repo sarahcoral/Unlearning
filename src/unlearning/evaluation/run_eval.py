@@ -67,7 +67,7 @@ def run_eval(model_name_or_path, tasks, testing=False, lim=1, template=False):
         f.write(" ".join(command))
 
     with open(run_dir / "eval.log", "w") as log:
-        subprocess.run(
+        result = subprocess.run(
             command,
             stdout=log,
             stderr=subprocess.STDOUT,
@@ -84,3 +84,6 @@ def run_eval(model_name_or_path, tasks, testing=False, lim=1, template=False):
             f,
             indent=2,
         )
+    
+    if result.returncode != 0:
+        raise RuntimeError(f"lm_eval failed with return code {result.returncode}. Check the log for more info")

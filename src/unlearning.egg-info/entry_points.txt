@@ -1,0 +1,2 @@
+[console_scripts]
+unlearning-eval = unlearning.evaluation.evaluate:main
