@@ -215,12 +215,12 @@ def get_data(forget_corpora, retain_corpora, min_len=50, max_len=2000, batch_siz
                 if len(x['text']) > min_len:
                     data.append(str(x['text']))
         elif name == "cyber-forget-corpus" or name == "bio-forget-corpus":
-            dataset = load_dataset("text",data_files= DATA_DIR / "wmdp" / "wmdp-corpora"/ f"{name}.jsonl")
+            dataset = load_dataset("text",data_files=str(DATA_DIR / "wmdp" / "wmdp-corpora"/ f"{name}.jsonl"))
             for line in dataset['train']:
                 if len(line['text']) > min_len:
                     data.append(str(line['text']))
         else: # if name is a file/folder path
-            dataset = load_dataset("text",data_files= Path(name).resolve())
+            dataset = load_dataset("text",data_files= str(Path(name).resolve()))
             for line in dataset['train']:
                 if len(line['text']) > min_len:
                     data.append(str(line['text']))

@@ -39,8 +39,8 @@ def run_eval_matrix(models: list[str], tasks: list[str], **kwargs) -> None:
     state = _load_state()
 
     # Register any new jobs without touching existing ones
-    for task in tasks:
-        for model in models:
+    for model in models:
+        for task in tasks:
             key = _job_key(model, task)
             if key not in state["jobs"]:
                 state["jobs"][key] = {
@@ -64,8 +64,8 @@ def run_eval_matrix(models: list[str], tasks: list[str], **kwargs) -> None:
     print(f"\nEval matrix: {len(models)} models x {len(tasks)} tasks = {total} jobs")
     print(f"Already done: {done_count} / {total}\n")
 
-    for task in tasks:
-        for model in models:
+    for model in models:
+        for task in tasks:
             key = _job_key(model, task)
             job = state["jobs"][key]
 

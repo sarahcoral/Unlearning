@@ -3,7 +3,7 @@ from huggingface_hub import login
 from dotenv import load_dotenv
 import os
 from pathlib import Path
-from unlearning.config import DATA_DIR, MODEL_DIR, PROJECT_ROOT
+from unlearning import DATA_DIR, MODEL_DIR, PROJECT_ROOT
 
 #load_dotenv()
 
