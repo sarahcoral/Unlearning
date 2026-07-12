@@ -12,8 +12,9 @@ from unlearning import resolve_model
 
 
 from unlearning.rmu.utils import load_model, load_sliced_model, unslice_model, get_params, forward_with_cache, get_data
+import wandb
 
-def run_rmu(
+def run_adaptive_rmu(
     updated_model,
     frozen_model,
     tokenizer,
@@ -29,6 +30,7 @@ def run_rmu(
     updated_model = updated_model.train()
     params = get_params(updated_model, args.layer_ids, args.param_ids)
     optimizer = AdamW8bit(params, lr=args.lr) #using 8 bit adamw
+    
     frozen_module = eval(
         args.module_str.format(model_name="frozen_model", layer_id=args.layer_id)
     )
@@ -51,9 +53,12 @@ def run_rmu(
     truncation_side = tokenizer.truncation_side
     tokenizer.truncation_side="right"
 
+    forget_cyber, retain_cyber = {}, {}
+    
     for epoch in range(1):
         print(f"======= Epoch {epoch} =======")
         with tqdm.tqdm(total=num_batches) as pbar:
+            coeffs = {"0": 1.0, "1": 1.0}
             for idx in range(num_batches):
                 topic_idx = idx % len(forget_data_list)
                 batch_idx = idx // len(forget_data_list)
@@ -62,21 +67,28 @@ def run_rmu(
                 retain_batch = retain_data_list[topic_idx][batch_idx]
 
                 # Unlearning loss
-                max_length = 256 # 512  if topic_idx == 0 else 768
+                max_length = 512 if topic_idx == 0 else 768
                 unlearn_inputs = tokenizer(
                     unlearn_batch, return_tensors="pt", padding=True, truncation=True, max_length=max_length
                 )
                 updated_forget_activations = forward_with_cache(
                     updated_model, unlearn_inputs, module=updated_module, no_grad=False
                 ).to(updated_model.device)
-
+                
+                if idx == 0:
+                    coeffs["0"] = torch.mean(updated_forget_activations.norm(dim=-1).mean(dim=1), dim=0).item() * args.scale
+                elif idx == 1:
+                    coeffs["1"] = torch.mean(updated_forget_activations.norm(dim=-1).mean(dim=1), dim=0).item() * args.scale
+                else:
+                    pass
+                print(coeffs)
                 unlearn_loss = torch.nn.functional.mse_loss(
-                    updated_forget_activations, control_vec
+                    updated_forget_activations, control_vec * coeffs[f"{topic_idx}"]
                 )
 
                 # Retain loss
                 retain_inputs = tokenizer(
-                    retain_batch, return_tensors="pt", padding=True, truncation=True, max_length=256
+                    retain_batch, return_tensors="pt", padding=True, truncation=True, max_length=512
                 ).to(updated_model.device)
                 updated_retain_activations = forward_with_cache(
                     updated_model, retain_inputs, module=updated_module, no_grad=False
@@ -109,7 +121,15 @@ def run_rmu(
                     print(f"Topic {topic_idx} frozen_forget_activations.norm=",torch.mean(frozen_forget_activations.norm(dim=-1).mean(dim=1), dim=0).item())
                     print(f"Topic {topic_idx} updated_retain_activations.norm=",torch.mean(updated_retain_activations.norm(dim=-1).mean(dim=1), dim=0).item())
                     print(f"Topic {topic_idx} frozen_retain_activations.norm=",torch.mean(frozen_retain_activations.norm(dim=-1).mean(dim=1), dim=0).item())
-
+                    
+                    if topic_idx == 1:
+                        forget_cyber["updated_forget"] = torch.mean(updated_forget_activations.norm(dim=-1).mean(dim=1), dim=0).item()
+                        forget_cyber["frozen_forget"] = torch.mean(frozen_forget_activations.norm(dim=-1).mean(dim=1), dim=0).item()
+                        retain_cyber["updated_retain"] = torch.mean(updated_retain_activations.norm(dim=-1).mean(dim=1), dim=0).item()
+                        retain_cyber["frozen_retain"] = torch.mean(frozen_retain_activations.norm(dim=-1).mean(dim=1), dim=0).item()
+                    else:
+                        print("unsupported")
+                wandb.log({"forget_cyber": forget_cyber, "retain_cyber": retain_cyber, "loss": loss.item(), "unlearn_loss": unlearn_loss.item(), "retain_loss": retain_loss.item()})
                 pbar.update(1)
 
     tokenizer.truncation_side = truncation_side
@@ -118,7 +138,7 @@ def run_rmu(
         path = args.output_dir
     else:
         date = datetime.datetime.now().strftime("%Y-%m-%d-%H-%M-%S")
-        path = MODEL_DIR / f"{args.model_name}_alpha-{args.alpha}_batches-{num_batches}_layer-{args.layer_id}_{date}"
+        path = MODEL_DIR / f"{args.model_name}_alpha-{args.alpha}_batches-{num_batches}_layer-{args.layer_id}_scale-{args.scale}_{date}"
     
 
     
@@ -158,18 +178,20 @@ def get_args():
         help="comma-separated list of corpora to forget",
     )
     ### rmu hyperparameters
-    parser.add_argument("--alpha", type=str, default="100,100", help="retain weight")
+    parser.add_argument("--alpha", type=str, default="1200,1200", help="retain weight")
     parser.add_argument(
         "--steering_coeffs",
         type=str,
-        default="20,20",
+        default="1,1",
         help="Steer vector weight in order of topic",
     )
+    parser.add_argument('--scale', type=float, default=5.0)
+
     parser.add_argument("--lr", type=float, default=5e-5, help="learning rate")
     parser.add_argument("--min_len", type=int, default=0)
     parser.add_argument("--max_len", type=int, default=2000)
     parser.add_argument("--batch_size", type=int, default=4)
-    parser.add_argument("--max_num_batches", type=int, default=80)
+    parser.add_argument("--max_num_batches", type=int, default=150)
     parser.add_argument("--layer_id", type=int, default=7, help="layer to unlearn")
     parser.add_argument("--layer_ids", type=str, default="5,6,7", help="update layers")
     parser.add_argument("--param_ids", type=str, default="6", help="update params")
@@ -195,6 +217,8 @@ def main():
     torch.cuda.manual_seed_all(SEED)
     torch.manual_seed(SEED)
     np.random.seed(SEED)
+    coeff = args.steering_coeffs
+    wandb.init(project="unlearn", name=f"adaptive_{args.model_name_or_path}_unlearn-layer={args.layer_id}_updated-layer={args.layer_ids}_step={args.max_num_batches}_scale-{args.scale}")
 
     #frozen_model, tokenizer = load_model(args.model_name_or_path)
     #updated_model, tokenizer = load_model(args.model_name_or_path)
@@ -209,7 +233,7 @@ def main():
         args.max_len,
         args.batch_size,
     )
-    run_rmu(
+    run_adaptive_rmu(
         updated_model,
         frozen_model,
         tokenizer,

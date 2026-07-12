@@ -16,7 +16,8 @@ dependencies = [
     "pathlib",
     "safetensors",
     "tqdm",
-    "transformers"
+    "transformers",
+    "wandb"
 
 ]
 
