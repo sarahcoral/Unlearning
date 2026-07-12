@@ -5,9 +5,10 @@ import torch
 import argparse
 import bitsandbytes as bnb
 from torch.optim import AdamW 
-from bitsandbytes.optim import AdamW8bit 
+from bitsandbytes.optim.adamw import AdamW8bit 
 import tqdm as tqdm
 from unlearning import DATA_DIR, LOG_DIR, MODEL_DIR
+from unlearning import resolve_model
 
 
 from unlearning.rmu.utils import load_model, load_sliced_model, unslice_model, get_params, forward_with_cache, get_data
@@ -182,11 +183,11 @@ def get_args():
     args.alpha = [float(c) for c in args.alpha.split(",")]
     args.layer_ids = [int(layer_id) for layer_id in args.layer_ids.split(",")]
     args.param_ids = [int(param_id) for param_id in args.param_ids.split(",")]
+    args.model_name, args.model_path = resolve_model(args.model_name_or_path)
     return args 
 
-# TODO refactor if __name__ == "__main__": into a def main() + if __name__ == "__main__": main()?
 
-if __name__ == "__main__":
+def main():
     args = get_args()
 
     SEED = args.seed
@@ -197,8 +198,9 @@ if __name__ == "__main__":
 
     #frozen_model, tokenizer = load_model(args.model_name_or_path)
     #updated_model, tokenizer = load_model(args.model_name_or_path)
-    frozen_model, tokenizer = load_sliced_model(args.model_name_or_path, args.layer_id)
-    updated_model, tokenizer = load_sliced_model(args.model_name_or_path, args.layer_id)
+
+    frozen_model, tokenizer = load_sliced_model(args.model_path, args.layer_id)
+    updated_model, tokenizer = load_sliced_model(args.model_path, args.layer_id)
 
     forget_data_list, retain_data_list = get_data(
         args.forget_corpora,
@@ -215,3 +217,6 @@ if __name__ == "__main__":
         retain_data_list,
         args,
     )
+
+if __name__ == "__main__":
+    main()

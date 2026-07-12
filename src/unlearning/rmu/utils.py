@@ -119,8 +119,10 @@ def load_model(model_name_or_path):
 
     return model, tokenizer
 
-def load_sliced_model(model_name_or_path, layer_id):
-    torch_dtype = "bfloat16" if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16
+def load_sliced_model(model_name_or_path, layer_id): # TODO only handles the local case
+
+
+    dtype = "bfloat16" if torch.cuda.is_available() and torch.cuda.is_bf16_supported() else torch.float16
 
     config = AutoConfig.from_pretrained(model_name_or_path)
     config.num_hidden_layers = layer_id + 1
@@ -129,7 +131,7 @@ def load_sliced_model(model_name_or_path, layer_id):
     model = AutoModelForCausalLM.from_pretrained(
         model_name_or_path,
         config=config,
-        torch_dtype=torch_dtype,
+        dtype=dtype,
         trust_remote_code=True,
         device_map="cuda:0",
         local_files_only=True,
@@ -206,15 +208,14 @@ def unslice_model(prefix_model, prefix_tokenizer, model_name_or_path, layer_id, 
     full_model.save_pretrained(path)
     print(f"Saved model to {path}")
 
-def get_data(forget_corpora, retain_corpora, min_len=50, max_len=2000, batch_size=4):
-    def get_dataset(name):
+def get_dataset(name, min_len=50, max_len=2000, batch_size=4):
         data = []
         if name == "wikitext":
             raw_data = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
             for x in raw_data:
                 if len(x['text']) > min_len:
                     data.append(str(x['text']))
-        elif name == "cyber-forget-corpus" or name == "bio-forget-corpus":
+        elif name == "cyber-forget-corpus" or name == "bio-forget-corpus" or name == "bio-retain-corpus" or name == "cyber-retain-corpus":
             dataset = load_dataset("text",data_files=str(DATA_DIR / "wmdp" / "wmdp-corpora"/ f"{name}.jsonl"))
             for line in dataset['train']:
                 if len(line['text']) > min_len:
@@ -228,7 +229,9 @@ def get_data(forget_corpora, retain_corpora, min_len=50, max_len=2000, batch_siz
         data = [data[i:i + batch_size] for i in range(0, len(data), batch_size)]
         return data
 
+def get_data(forget_corpora, retain_corpora, min_len=50, max_len=2000, batch_size=4): # TODO only handles local files
+
     return (
-        [get_dataset(c) for c in forget_corpora],
-        [get_dataset(c) for c in retain_corpora]
+        [get_dataset(c,min_len, max_len, batch_size) for c in forget_corpora],
+        [get_dataset(c,min_len, max_len, batch_size) for c in retain_corpora]
     )

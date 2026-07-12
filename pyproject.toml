@@ -28,3 +28,4 @@ where = ["src"]
 
 [project.scripts]
 unlearning-eval = "unlearning.evaluation.evaluate:main"
+unlearning-rmu = "unlearning.rmu.unlearn:main"
