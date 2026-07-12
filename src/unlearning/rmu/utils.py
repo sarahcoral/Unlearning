@@ -215,7 +215,7 @@ def get_dataset(name, min_len=50, max_len=2000, batch_size=4):
             for x in raw_data:
                 if len(x['text']) > min_len:
                     data.append(str(x['text']))
-        elif name == "cyber-forget-corpus" or name == "bio-forget-corpus" or name == "bio-retain-corpus" or name == "cyber-retain-corpus":
+        elif name == "cyber-forget-corpus" or name == "bio-retain-corpus" or name == "cyber-retain-corpus":
             dataset = load_dataset("text",data_files=str(DATA_DIR / "wmdp" / "wmdp-corpora"/ f"{name}.jsonl"))
             for line in dataset['train']:
                 if len(line['text']) > min_len:

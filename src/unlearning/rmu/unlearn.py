@@ -118,11 +118,11 @@ def run_rmu(
         path = args.output_dir
     else:
         date = datetime.datetime.now().strftime("%Y-%m-%d-%H-%M-%S")
-        path = MODEL_DIR / f"{args.model_name_or_path}_alpha-{args.alpha}_batches-{num_batches}_layer-{args.layer_id}_{date}"
+        path = MODEL_DIR / f"{args.model_name}_alpha-{args.alpha}_batches-{num_batches}_layer-{args.layer_id}_{date}"
     
 
     
-    unslice_model(updated_model, tokenizer, args.model_name_or_path, args.layer_id, path)
+    unslice_model(updated_model, tokenizer, args.model_path, args.layer_id, path)
 
     # updated_model.save_pretrained(path)
     # tokenizer.save_pretrained(path)

@@ -9,6 +9,7 @@ src/unlearning.egg-info/top_level.txt
 src/unlearning/evaluation/__init__.py
 src/unlearning/evaluation/evaluate.py
 src/unlearning/evaluation/run_eval.py
+src/unlearning/forget_sets/generate_local.py
 src/unlearning/forget_sets/generate_textbook.py
 src/unlearning/local_models/__init__.py
 src/unlearning/local_models/downloadModels.py
@@ -18,4 +19,5 @@ src/unlearning/rmu/__init__.py
 src/unlearning/rmu/unlearn.py
 src/unlearning/rmu/utils.py
 src/unlearning/utils/config.py
+src/unlearning/utils/datasets.py
 src/unlearning/utils/models.py
