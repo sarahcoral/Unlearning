@@ -1,126 +1,153 @@
+import os
 import subprocess
 import json
-from datetime import datetime
-from unlearning import resolve_model
-from unlearning.utils.config import *
+from unlearning import *
 
-
-def run_unlearn(
-        model_name_or_path:str,
-        output_name:str,
-        retain_corpora:list,
-        forget_corpora:list,
-        alpha:list,
-        steering_coeffs:list,
-        lr:str,
-        min_len:int,
-        max_len:int,
-        batch_size:int,
-        max_num_batches:int,
-        layer_id:int,
-        layer_ids:list,
-        param_ids:list,
-        verbose=False,
-        **kwargs
-        ):
-
-    model_name, model_path = resolve_model(model_name_or_path)
-
-    timestamp = datetime.now().strftime(
-        "%Y-%m-%d_%H-%M"
-    )
-
-    if not kwargs.get("run_name", False):
-        run_name = (
-            "rmu_"
-            + "_".join(forget_corpora)
-            + "__"
-            + "_".join(retain_corpora)
-            + "_"
-            + timestamp
-        )
-    else:
-        run_name = kwargs.get("run_name", False)
-
-    run_dir = (
-        LOG_DIR
-        / model_name
-        / "rmu"
-        / run_name
-    )
-
-    run_dir.mkdir(parents=True, exist_ok=True)
-
-    output_dir = MODEL_DIR / output_name
-
-    command = [
-        "unlearning-rmu",
-        "--model_name_or_path",
-        f"{model_name_or_path}",
-        "--output_dir",
-        f"{str(output_dir)}",
-        "--retain_corpora",
-        ",".join(retain_corpora),
-        "--forget_corpora",
-        ",".join(forget_corpora),
-        "--alpha",
-        ",".join(str(i) for i in alpha),
-        "--steering_coeffs",
-        ",".join(str(i) for i in steering_coeffs),
-        "--lr",
-        f"{lr}",
-        "--min_len",
-        f"{min_len}",
-        "--max_len",
-        f"{max_len}",
-        "--batch_size",
-        f"{batch_size}",
-        "--max_num_batches",
-        f"{max_num_batches}",
-        "--layer_id",
-        f"{layer_id}",
-        "--layer_ids",
-        ",".join(str(i) for i in layer_ids),
-        "--param_ids",
-        ",".join(str(i) for i in param_ids),
+forget_sets = [
+    ["cyber-forget-corpus"],
     ]
 
-    if verbose:
-        command.extend(["--verbose"])
+alphas = [100, 1000, 10000]
+lrates = ["1e-5"]
+max_lens = [8192, 4096, 2048, 1024] # cant handle: 10240, 12288, 16384, 24576, 32768
+batch_sizes = [4, 2] # can handle batch size x max len =< 8192 
+unlearn_layers = [ 2, 1, 0] # num of earlier layers to unlearn
+unlearn_params = [ 0, 1, 2] # num of earlier mlp layers to unlearn, for mistral,llama is 6,5,4 qwen is 9,8,7
 
-    with open(run_dir / "command.txt", "w") as f:
-        f.write(" ".join(command))
+# max params and layers can handle batch size x max len 4096 so we set 4x1024 as our baseline
+MAX_VALUE = 4096
 
-    with open(run_dir / "_run.log", "w") as log:
-        result = subprocess.run(
-            command,
-            stdout=log,
-            stderr=subprocess.STDOUT,
-            text=True,
-        )
+# ── Orchestrator ────────────────────────────────────────────────────────────
 
-    with open(run_dir / "metadata.json", "w") as f:
-        json.dump(
-            {
-                "model_name": model_name,
-                "output_dir": str(output_dir),
-                "retain_corpora": retain_corpora,
-                "forget_corpora": forget_corpora,
-                "alpha": alpha,
-                "steering_coeffs": steering_coeffs,
-                "lr": lr,
-                "min_len": min_len,
-                "max_len": max_len,
-                "batch_size": batch_size,
-                "max_num_batches": max_num_batches,
-                "layer_id": layer_id,
-                "layer_ids": layer_ids,
-                "param_ids": param_ids,
-                "timestamp": timestamp,
-            },
-            f,
-            indent=2,
-        )
+def run_rmu_config(model_shortname:str, indices:list):
+    f = indices[0] # forget set
+    l = indices[1] # max lengths
+    b = indices[2] # batch size
+    a = indices[3] # alpha
+    lrs = indices[4] # learning rate
+    u = indices[5] # unlearn layers
+    p = indices[6] # params
+
+    # ----------------------------------------------------------------------
+
+    model_shortnames = ["llama", "mistral", "qwen"]
+    model_names = ["Llama-3.1-8B-Instruct", "Mistral-7B-Instruct-v0.3", "Qwen--Qwen2.5-7B-Instruct"]
+
+    vars = [f, l, b, a, lrs, u, p]
+    codes = ["fset", "maxlen", "batchsize", "A", "lr", "extralayers", "extraparams"]
+
+    lists = {
+        "fset": forget_sets,
+        "maxlen": max_lens,
+        "batchsize": batch_sizes,
+        "A": alphas,
+        "lr": lrates,
+        "extralayers": unlearn_layers,
+        "extraparams": unlearn_params,
+    }
+
+    def format_value(value):
+        if isinstance(value, list):
+            return "_".join(map(str, value))
+        return str(value)
+
+    exp_name = "--".join(
+        f"{code}_{format_value(lists[code][idx])}"
+        for code, idx in zip(codes, vars)
+        if idx != 0
+    )
+
+    if not exp_name:
+        exp_name = "baseline"
+    print(exp_name)
+
+    # ----------------------------------------------------------------------
+
+    model_name_or_path = model_names[model_shortnames.index(model_shortname)]
+    output_name = f"{model_shortname}_rmu_{exp_name}"
+    retain_corpora = ["wikitext"]
+    forget_corpora = ["cyber-forget-corpus"]
+    alpha = [alphas[a]]
+    steering_coeffs = [5]
+    lr = lrates[lrs]
+    min_len = 50
+    max_len = max_lens[l]
+    batch_size = batch_sizes[b]
+    max_num_batches = 1000
+    layer_id = 7
+
+    layer_ids = []
+    for n in range(unlearn_layers[u]+1):
+        layer_ids.append(layer_id - n)
+
+    param_ids = []
+    if model_shortname == "qwen":
+        start = 9
+    else:
+        start = 6
+    for n in range(unlearn_params[p]+1):
+        param_ids.append(start - n)
+    # ----------------------------------------------------------------------
+
+    run_unlearn(
+            model_name_or_path,
+            output_name,
+            retain_corpora,
+            forget_corpora,
+            alpha,
+            steering_coeffs,
+            lr,
+            min_len,
+            max_len,
+            batch_size,
+            max_num_batches,
+            layer_id,
+            layer_ids,
+            param_ids,
+            run_name=exp_name
+            )
     
-    if result.returncode != 0:
-        raise RuntimeError(f"rmu run failed with return code {result.returncode}. Check the log for more info")
+def run_rmu_configs(model_shortname:str, configs:list):
+    for config in configs:
+        try:
+            # Code that might fail
+            result = run_rmu_config(model_shortname,config)
+            print(result)
+
+        except Exception as e:
+            print(f"Failed on config with index {configs.index(config)}: {e}")
+            continue
+
+# ── CLI ──────────────────────────────────────────────────────────────────────
+
+def main():
+    import argparse
+
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--model_shortname",
+        required=True,
+        help="model shortname (llama, mistral, qwen)."
+    )
+
+    parser.add_argument(
+        "--configs",
+        required=True,
+        type=json.loads, 
+        help="Comma-separated list of configs (lists of indices) from the grid args lists."
+    )
+
+    parser.add_argument(
+        "--reset",
+        action="store_true",
+        help="Clear state and start fresh."
+        )
+
+    args = parser.parse_args()
+
+    run_rmu_configs(args.model_shortname, args.configs)
+
+
+if __name__ == "__main__":
+    main()

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from datetime import datetime
 from unlearning import LOG_DIR
-from .orchestrator import run_unlearn
+from .run_unlearn import run_unlearn
 
 
 # ── Grid definition ──────────────────────────────────────────────────────────
@@ -63,9 +63,9 @@ def _run_id(cfg: dict) -> str:
     for k in sorted(cfg):
         v = cfg[k]
         if isinstance(v, list):
-            v = "-".join(str(x) for x in v)
+            v = "_".join(str(x) for x in v)
         parts.append(f"{k}{v}")
-    return "_".join(parts)
+    return "--".join(parts)
 
 
 def _job_key(model: str, run_id: str) -> str:

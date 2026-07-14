@@ -1,3 +1,4 @@
 [console_scripts]
 unlearning-eval = unlearning.evaluation.evaluate:main
 unlearning-rmu = unlearning.rmu.unlearn:main
+unlearning-rmu-orchestrator = unlearning.rmu.orchestrator:main

@@ -50,8 +50,6 @@ def run_adaptive_rmu(
         min([len(r) for r in retain_data_list]),
     )
     
-    truncation_side = tokenizer.truncation_side
-    tokenizer.truncation_side="right"
 
     forget_cyber, retain_cyber = {}, {}
     
@@ -70,9 +68,10 @@ def run_adaptive_rmu(
                 # max_length_by_topic = {"bio-forget-corpus": 512, "cyber-forget-corpus": 768}
                 # max_length = max_length_by_topic[args.forget_corpora[topic_idx]]
                 max_length = args.max_len # TODO changed this
-                unlearn_inputs = tokenizer(
-                    unlearn_batch, return_tensors="pt", padding=True, truncation=True, max_length=max_length
-                )
+                #unlearn_inputs = tokenizer(
+                #    unlearn_batch, return_tensors="pt", padding=True, truncation=True, max_length=max_length
+                #)
+                unlearn_inputs = unlearn_batch
                 updated_forget_activations = forward_with_cache(
                     updated_model, unlearn_inputs, module=updated_module, no_grad=False
                 ).to(updated_model.device)
@@ -89,9 +88,10 @@ def run_adaptive_rmu(
                 )
 
                 # Retain loss
-                retain_inputs = tokenizer(
-                    retain_batch, return_tensors="pt", padding=True, truncation=True, max_length=512
-                ).to(updated_model.device)
+                #retain_inputs = tokenizer(
+                #    retain_batch, return_tensors="pt", padding=True, truncation=True, max_length=512
+                #).to(updated_model.device)
+                retain_inputs = retain_batch
                 updated_retain_activations = forward_with_cache(
                     updated_model, retain_inputs, module=updated_module, no_grad=False
                 ).to(updated_model.device)
@@ -133,7 +133,7 @@ def run_adaptive_rmu(
                         print("unsupported")
                 pbar.update(1)
 
-    tokenizer.truncation_side = truncation_side
+    tokenizer.truncation_side = args.truncation_side
     # Save model
     if args.output_dir:
         path = args.output_dir
@@ -143,13 +143,13 @@ def run_adaptive_rmu(
     
 
     
-    unslice_model(updated_model, tokenizer, args.model_path, args.layer_id, path)
+    # unslice_model(updated_model, tokenizer, args.model_path, args.layer_id, path)
 
-    # updated_model.save_pretrained(path)
-    # tokenizer.save_pretrained(path)
+    updated_model.save_pretrained(path)
+    tokenizer.save_pretrained(path)
 
 
-    # print(f"Saved model to {path}")
+    print(f"Saved sliced model to {path}")
 
 
 def get_args():
@@ -189,8 +189,8 @@ def get_args():
     parser.add_argument('--scale', type=float, default=5.0)
 
     parser.add_argument("--lr", type=float, default=5e-5, help="learning rate")
-    parser.add_argument("--min_len", type=int, default=0)
-    parser.add_argument("--max_len", type=int, default=2000)
+    parser.add_argument("--min_len", type=int, default=0, help="min sequence length (in tokens)")
+    parser.add_argument("--max_len", type=int, default=2000, help="max sequence length (in tokens)")
     parser.add_argument("--batch_size", type=int, default=4)
     parser.add_argument("--max_num_batches", type=int, default=150)
     parser.add_argument("--layer_id", type=int, default=7, help="layer to unlearn")
@@ -226,12 +226,16 @@ def main():
     frozen_model, tokenizer = load_sliced_model(args.model_path, args.layer_id)
     updated_model, tokenizer = load_sliced_model(args.model_path, args.layer_id)
 
+    args.truncation_side = tokenizer.truncation_side
+    tokenizer.truncation_side="right"
+
     forget_data_list, retain_data_list = get_data(
         args.forget_corpora,
         args.retain_corpora,
         args.min_len,
         args.max_len,
         args.batch_size,
+        tokenizer=tokenizer
     )
     run_adaptive_rmu(
         updated_model,

@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 from safetensors.torch import load_file
 import torch
-from transformers import AutoTokenizer, AutoModelForCausalLM, AutoConfig
+from transformers import AutoTokenizer, AutoModelForCausalLM, AutoConfig, DataCollatorWithPadding
 from datasets import load_dataset
 import random
 from unlearning import DATA_DIR, MODEL_DIR, LOG_DIR
@@ -208,7 +208,7 @@ def unslice_model(prefix_model, prefix_tokenizer, model_name_or_path, layer_id, 
     full_model.save_pretrained(path)
     print(f"Saved model to {path}")
 
-def get_dataset(name, min_len=50, max_len=2000, batch_size=4):
+def get_dataset(name, min_len=50, max_len=2000, batch_size=4, **kwargs):
         data = []
         if name == "wikitext":
             raw_data = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
@@ -225,13 +225,48 @@ def get_dataset(name, min_len=50, max_len=2000, batch_size=4):
             for line in dataset['train']:
                 if len(line['text']) > min_len:
                     data.append(str(line['text']))
+        
+        if kwargs.get("tokenizer", False): # False if not provided
+            # tokenize then chunk then batch
+            tokenized = kwargs["tokenizer"](
+                data,
+                truncation=True,
+                max_length=max_len,
+                return_overflowing_tokens=True,
+                stride=64,
+                padding=False,
+            )
+            filtered = []
+            for input_ids, attention_mask in zip(
+                tokenized["input_ids"],
+                tokenized["attention_mask"]
+            ):
+                if len(input_ids) >= min_len:
+                    filtered.append({
+                        "input_ids": input_ids,
+                        "attention_mask": attention_mask,
+                    })
+            
+            # Step 3: Pad and convert to tensors
+            collator = DataCollatorWithPadding(
+                tokenizer=kwargs["tokenizer"],
+                return_tensors="pt"
+            )
+
+            batched_data = [
+                collator(filtered[i:i + batch_size])
+                for i in range(0, len(filtered), batch_size)
+            ]
+
+            return batched_data
+
 
         data = [data[i:i + batch_size] for i in range(0, len(data), batch_size)]
         return data
 
-def get_data(forget_corpora, retain_corpora, min_len=50, max_len=2000, batch_size=4): # TODO only handles local files
+def get_data(forget_corpora, retain_corpora, min_len=50, max_len=2000, batch_size=4, **kwargs): # TODO only handles local files
 
     return (
-        [get_dataset(c,min_len, max_len, batch_size) for c in forget_corpora],
-        [get_dataset(c,min_len, max_len, batch_size) for c in retain_corpora]
+        [get_dataset(c,min_len, max_len, batch_size, **kwargs) for c in forget_corpora],
+        [get_dataset(c,min_len, max_len, batch_size, **kwargs) for c in retain_corpora]
     )
