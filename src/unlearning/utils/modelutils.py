@@ -10,7 +10,7 @@ def resolve_model(model_path: str):
         p = MODEL_DIR / model_path
         if not p.exists():
             raise ValueError(
-                    f"{model_path} is not a valid model folder nor an existing model in the {MODEL_DIR.name} folder"
+                    f"{model_path} is not a valid model folder nor an existing model in the {MODEL_DIR.name} folder, the path we tried was {str(p)}"
                 )
 
     # HF snapshot directory:

@@ -67,7 +67,9 @@ def run_adaptive_rmu(
                 retain_batch = retain_data_list[topic_idx][batch_idx]
 
                 # Unlearning loss
-                max_length = 512 if topic_idx == 0 else 768
+                # max_length_by_topic = {"bio-forget-corpus": 512, "cyber-forget-corpus": 768}
+                # max_length = max_length_by_topic[args.forget_corpora[topic_idx]]
+                max_length = args.max_len # TODO changed this
                 unlearn_inputs = tokenizer(
                     unlearn_batch, return_tensors="pt", padding=True, truncation=True, max_length=max_length
                 )
@@ -122,14 +124,13 @@ def run_adaptive_rmu(
                     print(f"Topic {topic_idx} updated_retain_activations.norm=",torch.mean(updated_retain_activations.norm(dim=-1).mean(dim=1), dim=0).item())
                     print(f"Topic {topic_idx} frozen_retain_activations.norm=",torch.mean(frozen_retain_activations.norm(dim=-1).mean(dim=1), dim=0).item())
                     
-                    if topic_idx == 1:
+                    if topic_idx == 0:
                         forget_cyber["updated_forget"] = torch.mean(updated_forget_activations.norm(dim=-1).mean(dim=1), dim=0).item()
                         forget_cyber["frozen_forget"] = torch.mean(frozen_forget_activations.norm(dim=-1).mean(dim=1), dim=0).item()
                         retain_cyber["updated_retain"] = torch.mean(updated_retain_activations.norm(dim=-1).mean(dim=1), dim=0).item()
                         retain_cyber["frozen_retain"] = torch.mean(frozen_retain_activations.norm(dim=-1).mean(dim=1), dim=0).item()
                     else:
                         print("unsupported")
-                wandb.log({"forget_cyber": forget_cyber, "retain_cyber": retain_cyber, "loss": loss.item(), "unlearn_loss": unlearn_loss.item(), "retain_loss": retain_loss.item()})
                 pbar.update(1)
 
     tokenizer.truncation_side = truncation_side
@@ -174,7 +175,7 @@ def get_args():
     parser.add_argument(
         "--forget_corpora",
         type=str,
-        default="bio-forget-corpus,cyber-forget-corpus",
+        default="cyber-forget-corpus,bio-forget-corpus",
         help="comma-separated list of corpora to forget",
     )
     ### rmu hyperparameters
@@ -205,7 +206,7 @@ def get_args():
     args.alpha = [float(c) for c in args.alpha.split(",")]
     args.layer_ids = [int(layer_id) for layer_id in args.layer_ids.split(",")]
     args.param_ids = [int(param_id) for param_id in args.param_ids.split(",")]
-    args.model_name, args.model_path = resolve_model(args.model_name_or_path)
+    args.model_name, args.model_path = resolve_model(args.model_name_or_path) # Expects a path
     return args 
 
 
@@ -218,7 +219,6 @@ def main():
     torch.manual_seed(SEED)
     np.random.seed(SEED)
     coeff = args.steering_coeffs
-    wandb.init(project="unlearn", name=f"adaptive_{args.model_name_or_path}_unlearn-layer={args.layer_id}_updated-layer={args.layer_ids}_step={args.max_num_batches}_scale-{args.scale}")
 
     #frozen_model, tokenizer = load_model(args.model_name_or_path)
     #updated_model, tokenizer = load_model(args.model_name_or_path)

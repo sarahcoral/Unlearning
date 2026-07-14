@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from datetime import datetime
 from unlearning import LOG_DIR
-from .run_unlearn import run_unlearn
+from .orchestrator import run_unlearn
 
 
 # ── Grid definition ──────────────────────────────────────────────────────────

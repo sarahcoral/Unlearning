@@ -12,3 +12,4 @@ Requires-Dist: pathlib
 Requires-Dist: safetensors
 Requires-Dist: tqdm
 Requires-Dist: transformers
+Requires-Dist: wandb
