@@ -1,0 +1,7 @@
+{
+  "model": "/home/scrunkly/projects/Unlearning/models_unlearned/unsliced_llama_rmu_maxlen_1024--A_10000--extraparams_1",
+  "tasks": [
+    "tinyMMLU"
+  ],
+  "timestamp": "2026-07-14_19-37"
+}

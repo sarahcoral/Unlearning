@@ -1,4 +1,5 @@
 [console_scripts]
 unlearning-eval = unlearning.evaluation.evaluate:main
+unlearning-generate = unlearning.forget_sets.generate_local:main
 unlearning-rmu = unlearning.rmu.unlearn:main
 unlearning-rmu-orchestrator = unlearning.rmu.orchestrator:main

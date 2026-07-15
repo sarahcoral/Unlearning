@@ -7,4 +7,3 @@ pathlib
 safetensors
 tqdm
 transformers
-wandb
