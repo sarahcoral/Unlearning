@@ -211,7 +211,7 @@ def unslice_model(prefix_model, prefix_tokenizer, model_name_or_path, layer_id, 
 def get_dataset(name, min_len=50, max_len=2000, batch_size=4, **kwargs):
         data = []
         if name == "wikitext":
-            raw_data = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
+            raw_data = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split="test")
             for x in raw_data:
                 if len(x['text']) > min_len:
                     data.append(str(x['text']))

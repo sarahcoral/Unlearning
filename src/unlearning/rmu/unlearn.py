@@ -12,7 +12,6 @@ from unlearning import resolve_model
 
 
 from unlearning.rmu.utils import load_model, load_sliced_model, unslice_model, get_params, forward_with_cache, get_data
-import wandb
 
 def run_adaptive_rmu(
     updated_model,
