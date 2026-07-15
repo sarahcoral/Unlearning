@@ -1,0 +1,5 @@
+tmux
+
+hf upload scoral/unlearning /home/scoralz/Desktop/llmUnlearning/models_unlearned .
+optional dry run:
+hf download scoral/unlearning --local-dir /home/scoralz/Desktop/llmUnlearning/models_unlearned --dry-run 

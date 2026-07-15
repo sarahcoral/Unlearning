@@ -112,7 +112,6 @@ def run_rmu_configs(model_shortname:str, configs:list):
         try:
             # Code that might fail
             result = run_rmu_config(model_shortname,config)
-            print(result)
 
         except Exception as e:
             print(f"Failed on config with index {configs.index(config)}: {e}")
