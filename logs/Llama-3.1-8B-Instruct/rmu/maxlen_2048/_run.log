@@ -1,0 +1,102 @@
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:   1%|▏         | 1/75 [00:00<00:30,  2.40it/s]Loading weights:   3%|▎         | 2/75 [00:00<00:33,  2.15it/s]Loading weights:   8%|▊         | 6/75 [00:01<00:09,  7.64it/s]Loading weights:  19%|█▊        | 14/75 [00:01<00:03, 19.77it/s]Loading weights:  29%|██▉       | 22/75 [00:01<00:01, 30.63it/s]Loading weights:  37%|███▋      | 28/75 [00:01<00:01, 36.01it/s]Loading weights:  45%|████▌     | 34/75 [00:01<00:01, 39.06it/s]Loading weights:  55%|█████▍    | 41/75 [00:01<00:00, 44.87it/s]Loading weights:  65%|██████▌   | 49/75 [00:01<00:00, 51.79it/s]Loading weights:  73%|███████▎  | 55/75 [00:01<00:00, 52.45it/s]Loading weights:  81%|████████▏ | 61/75 [00:01<00:00, 50.37it/s]Loading weights:  91%|█████████ | 68/75 [00:02<00:00, 53.62it/s]Loading weights: 100%|██████████| 75/75 [00:02<00:00, 34.68it/s]
+[transformers] [1mLlamaForCausalLM LOAD REPORT[0m from: /home/scoralz/Desktop/llmUnlearning/models/Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+Key                                                   | Status     |  | 
+------------------------------------------------------+------------+--+-
+model.layers.{8...31}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.input_layernorm.weight          | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:   3%|▎         | 2/75 [00:00<00:04, 18.01it/s]Loading weights:  55%|█████▍    | 41/75 [00:00<00:00, 221.00it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 252.92it/s]
+[transformers] [1mLlamaForCausalLM LOAD REPORT[0m from: /home/scoralz/Desktop/llmUnlearning/models/Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+Key                                                   | Status     |  | 
+------------------------------------------------------+------------+--+-
+model.layers.{8...31}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.input_layernorm.weight          | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+====rmu Config====
+model_name_or_path=Llama-3.1-8B-Instruct
+module_str={model_name}.model.layers[{layer_id}]
+output_dir=/home/scoralz/Desktop/llmUnlearning/models/llama_rmu_maxlen_2048
+retain_corpora=['wikitext']
+forget_corpora=['cyber-forget-corpus']
+alpha=[100.0]
+steering_coeffs=5
+scale=5.0
+lr=1e-05
+min_len=50
+max_len=2048
+batch_size=4
+max_num_batches=1000
+layer_id=7
+layer_ids=[7, 6, 5]
+param_ids=[6]
+seed=42
+verbose=False
+steering_coeff_list=[5.0]
+model_name=Llama-3.1-8B-Instruct
+model_path=/home/scoralz/Desktop/llmUnlearning/models/Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+truncation_side=right
+=====
+======= Epoch 0 =======
+  0%|          | 0/427 [00:00<?, ?it/s]{'0': 27.1875, '1': 1.0}
+/home/scoralz/Desktop/llmUnlearning/src/unlearning/rmu/unlearn.py:86: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 2048, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+loss: 4.531 | unlearn_loss: 4.531 | retain_loss: 0 | param_change: 4.798e-06
+  0%|          | 1/427 [00:01<10:14,  1.44s/it]{'0': 27.1875, '1': 25.3125}
+loss: 4.531 | unlearn_loss: 4.531 | retain_loss: 0.0007286 | param_change: 7.302e-06
+  0%|          | 2/427 [00:02<09:22,  1.32s/it]{'0': 27.1875, '1': 25.3125}
+loss: 4.531 | unlearn_loss: 4.531 | retain_loss: 0.001366 | param_change: 7.302e-06
+  1%|          | 3/427 [00:03<09:01,  1.28s/it]{'0': 27.1875, '1': 25.3125}
+loss: 4.531 | unlearn_loss: 4.531 | retain_loss: 0.001213 | param_change: 8.702e-06
+  1%|          | 4/427 [00:05<08:43,  1.24s/it]  1%|          | 4/427 [00:05<09:19,  1.32s/it]
+Traceback (most recent call last):
+  File "/home/scoralz/miniconda3/envs/project_env/bin/unlearning-rmu", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/scoralz/Desktop/llmUnlearning/src/unlearning/rmu/unlearn.py", line 240, in main
+    run_adaptive_rmu(
+  File "/home/scoralz/Desktop/llmUnlearning/src/unlearning/rmu/unlearn.py", line 75, in run_adaptive_rmu
+    updated_forget_activations = forward_with_cache(
+                                 ^^^^^^^^^^^^^^^^^^^
+  File "/home/scoralz/Desktop/llmUnlearning/src/unlearning/rmu/utils.py", line 65, in forward_with_cache
+    _ = model(**inputs)
+        ^^^^^^^^^^^^^^^
+  File "/home/scoralz/miniconda3/envs/project_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/scoralz/miniconda3/envs/project_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/scoralz/miniconda3/envs/project_env/lib/python3.11/site-packages/transformers/utils/generic.py", line 900, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/scoralz/miniconda3/envs/project_env/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 487, in forward
+    logits = self.lm_head(hidden_states[:, slice_indices, :])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/scoralz/miniconda3/envs/project_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/scoralz/miniconda3/envs/project_env/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/scoralz/miniconda3/envs/project_env/lib/python3.11/site-packages/torch/nn/modules/linear.py", line 125, in forward
+    return F.linear(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.64 GiB. GPU 0 has a total capacity of 23.52 GiB of which 581.75 MiB is free. Including non-PyTorch memory, this process has 22.91 GiB memory in use. Of the allocated memory 15.83 GiB is allocated by PyTorch, and 6.62 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

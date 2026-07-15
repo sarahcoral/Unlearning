@@ -1,0 +1,1 @@
+lm_eval --model hf --model_args pretrained=/home/scoralz/Desktop/llmUnlearning/models/Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659,parallelize=False,dtype=bfloat16,trust_remote_code=True --tasks wmdp --output_path /home/scoralz/Desktop/llmUnlearning/logs/Llama-3.1-8B-Instruct/eval_wmdp_2026-07-10_23-19/results/ --seed 42

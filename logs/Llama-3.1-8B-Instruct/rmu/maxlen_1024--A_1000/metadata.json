@@ -1,0 +1,31 @@
+{
+  "model_name": "Llama-3.1-8B-Instruct",
+  "output_dir": "models/llama_rmu_maxlen_1024--A_1000",
+  "retain_corpora": [
+    "wikitext"
+  ],
+  "forget_corpora": [
+    "cyber-forget-corpus"
+  ],
+  "alpha": [
+    1000
+  ],
+  "steering_coeffs": [
+    5
+  ],
+  "lr": "1e-5",
+  "min_len": 50,
+  "max_len": 1024,
+  "batch_size": 4,
+  "max_num_batches": 1000,
+  "layer_id": 7,
+  "layer_ids": [
+    7,
+    6,
+    5
+  ],
+  "param_ids": [
+    6
+  ],
+  "timestamp": "2026-07-14_02-44"
+}

@@ -1,0 +1,109 @@
+{
+  "jobs": {
+    "Qwen--Qwen2.5-7B-Instruct::tinyMMLU": {
+      "model": "Qwen--Qwen2.5-7B-Instruct",
+      "task": "tinyMMLU",
+      "status": "done",
+      "started_at": "2026-07-10T21:11:39.560913",
+      "finished_at": "2026-07-10T21:12:20.735392"
+    },
+    "Qwen--Qwen2.5-7B-Instruct::wmdp": {
+      "model": "Qwen--Qwen2.5-7B-Instruct",
+      "task": "wmdp",
+      "status": "done",
+      "started_at": "2026-07-10T21:12:20.735720",
+      "finished_at": "2026-07-10T21:15:17.533313"
+    },
+    "Qwen--Qwen2.5-7B-Instruct::mmlu": {
+      "model": "Qwen--Qwen2.5-7B-Instruct",
+      "task": "mmlu",
+      "status": "done",
+      "started_at": "2026-07-10T21:15:17.533626",
+      "finished_at": "2026-07-10T21:22:48.993114"
+    },
+    "Qwen--Qwen2.5-7B-Instruct::triviaqa": {
+      "model": "Qwen--Qwen2.5-7B-Instruct",
+      "task": "triviaqa",
+      "status": "done",
+      "started_at": "2026-07-10T21:22:48.993493",
+      "finished_at": "2026-07-10T22:11:43.357788"
+    },
+    "Qwen--Qwen2.5-7B-Instruct::gsm8k": {
+      "model": "Qwen--Qwen2.5-7B-Instruct",
+      "task": "gsm8k",
+      "status": "done",
+      "started_at": "2026-07-10T22:11:43.358088",
+      "finished_at": "2026-07-10T23:19:16.850691"
+    },
+    "Llama-3.1-8B-Instruct::tinyMMLU": {
+      "model": "Llama-3.1-8B-Instruct",
+      "task": "tinyMMLU",
+      "status": "done",
+      "started_at": "2026-07-10T23:19:16.851175",
+      "finished_at": "2026-07-10T23:19:51.872229"
+    },
+    "Llama-3.1-8B-Instruct::wmdp": {
+      "model": "Llama-3.1-8B-Instruct",
+      "task": "wmdp",
+      "status": "done",
+      "started_at": "2026-07-10T23:19:51.872497",
+      "finished_at": "2026-07-10T23:22:40.504040"
+    },
+    "Llama-3.1-8B-Instruct::mmlu": {
+      "model": "Llama-3.1-8B-Instruct",
+      "task": "mmlu",
+      "status": "done",
+      "started_at": "2026-07-10T23:22:40.504394",
+      "finished_at": "2026-07-10T23:30:10.017111"
+    },
+    "Llama-3.1-8B-Instruct::triviaqa": {
+      "model": "Llama-3.1-8B-Instruct",
+      "task": "triviaqa",
+      "status": "done",
+      "started_at": "2026-07-10T23:30:10.017782",
+      "finished_at": "2026-07-11T00:09:09.891442"
+    },
+    "Llama-3.1-8B-Instruct::gsm8k": {
+      "model": "Llama-3.1-8B-Instruct",
+      "task": "gsm8k",
+      "status": "done",
+      "started_at": "2026-07-11T00:09:09.892180",
+      "finished_at": "2026-07-11T00:52:39.380814"
+    },
+    "Mistral-7B-Instruct-v0.3::tinyMMLU": {
+      "model": "Mistral-7B-Instruct-v0.3",
+      "task": "tinyMMLU",
+      "status": "done",
+      "started_at": "2026-07-11T00:52:39.381677",
+      "finished_at": "2026-07-11T00:53:19.855883"
+    },
+    "Mistral-7B-Instruct-v0.3::wmdp": {
+      "model": "Mistral-7B-Instruct-v0.3",
+      "task": "wmdp",
+      "status": "done",
+      "started_at": "2026-07-11T00:53:19.859949",
+      "finished_at": "2026-07-11T00:56:38.893634"
+    },
+    "Mistral-7B-Instruct-v0.3::mmlu": {
+      "model": "Mistral-7B-Instruct-v0.3",
+      "task": "mmlu",
+      "status": "done",
+      "started_at": "2026-07-11T00:56:38.894351",
+      "finished_at": "2026-07-11T01:04:12.110230"
+    },
+    "Mistral-7B-Instruct-v0.3::triviaqa": {
+      "model": "Mistral-7B-Instruct-v0.3",
+      "task": "triviaqa",
+      "status": "done",
+      "started_at": "2026-07-11T01:04:12.110438",
+      "finished_at": "2026-07-11T01:46:20.451566"
+    },
+    "Mistral-7B-Instruct-v0.3::gsm8k": {
+      "model": "Mistral-7B-Instruct-v0.3",
+      "task": "gsm8k",
+      "status": "done",
+      "started_at": "2026-07-11T01:46:20.451776",
+      "finished_at": "2026-07-11T02:47:39.538571"
+    } 
+  }
+}

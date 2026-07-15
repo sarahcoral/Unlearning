@@ -1,0 +1,648 @@
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 24/75 [00:00<00:00, 239.56it/s]Loading weights:  64%|██████▍   | 48/75 [00:00<00:00, 226.62it/s]Loading weights:  95%|█████████▍| 71/75 [00:00<00:00, 117.52it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 142.51it/s]
+[transformers] [1mMistralForCausalLM LOAD REPORT[0m from: models/Mistral-7B-Instruct-v0.3
+Key                                                   | Status     |  | 
+------------------------------------------------------+------------+--+-
+model.layers.{8...31}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{8...31}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.up_proj.weight              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:  36%|███▌      | 27/75 [00:00<00:00, 265.03it/s]Loading weights:  89%|████████▉ | 67/75 [00:00<00:00, 340.57it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 343.74it/s]
+[transformers] [1mMistralForCausalLM LOAD REPORT[0m from: models/Mistral-7B-Instruct-v0.3
+Key                                                   | Status     |  | 
+------------------------------------------------------+------------+--+-
+model.layers.{8...31}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{8...31}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.up_proj.weight              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /home/scoralz/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Wed May  6 19:20:49 2026).
+====rmu Config====
+model_name_or_path=Mistral-7B-Instruct-v0.3
+module_str={model_name}.model.layers[{layer_id}]
+output_dir=models/mistral_rmu_maxlen_1024--A_1000--extraparams_1
+retain_corpora=['wikitext']
+forget_corpora=['cyber-forget-corpus']
+alpha=[1000.0]
+steering_coeffs=5
+scale=5.0
+lr=1e-05
+min_len=50
+max_len=1024
+batch_size=4
+max_num_batches=1000
+layer_id=7
+layer_ids=[7, 6, 5]
+param_ids=[6, 5]
+seed=42
+verbose=False
+steering_coeff_list=[5.0]
+model_name=Mistral-7B-Instruct-v0.3
+model_path=models/Mistral-7B-Instruct-v0.3
+truncation_side=right
+=====
+======= Epoch 0 =======
+  0%|          | 0/435 [00:00<?, ?it/s]/home/scoralz/Desktop/llmUnlearning/src/unlearning/rmu/unlearn.py:86: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 1024, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  0%|          | 1/435 [00:00<04:47,  1.51it/s]  0%|          | 2/435 [00:01<04:33,  1.58it/s]  1%|          | 3/435 [00:01<04:25,  1.63it/s]  1%|          | 4/435 [00:02<04:16,  1.68it/s]  1%|          | 5/435 [00:03<04:17,  1.67it/s]  1%|▏         | 6/435 [00:03<04:17,  1.67it/s]  2%|▏         | 7/435 [00:04<04:10,  1.71it/s]  2%|▏         | 8/435 [00:04<04:17,  1.66it/s]  2%|▏         | 9/435 [00:05<04:09,  1.71it/s]  2%|▏         | 10/435 [00:06<04:15,  1.66it/s]  3%|▎         | 11/435 [00:06<04:27,  1.58it/s]  3%|▎         | 12/435 [00:07<04:21,  1.62it/s]  3%|▎         | 13/435 [00:07<04:20,  1.62it/s]  3%|▎         | 14/435 [00:08<04:26,  1.58it/s]  3%|▎         | 15/435 [00:09<04:28,  1.57it/s]  4%|▎         | 16/435 [00:09<04:26,  1.57it/s]  4%|▍         | 17/435 [00:10<04:39,  1.50it/s]  4%|▍         | 18/435 [00:11<04:56,  1.41it/s]  4%|▍         | 19/435 [00:12<05:03,  1.37it/s]  5%|▍         | 20/435 [00:12<04:55,  1.40it/s]  5%|▍         | 21/435 [00:13<04:47,  1.44it/s]  5%|▌         | 22/435 [00:14<04:48,  1.43it/s]  5%|▌         | 23/435 [00:14<04:31,  1.52it/s]  6%|▌         | 24/435 [00:15<04:29,  1.53it/s]  6%|▌         | 25/435 [00:16<04:27,  1.54it/s]  6%|▌         | 26/435 [00:16<04:22,  1.56it/s]  6%|▌         | 27/435 [00:17<04:13,  1.61it/s]  6%|▋         | 28/435 [00:17<04:14,  1.60it/s]  7%|▋         | 29/435 [00:18<04:10,  1.62it/s]  7%|▋         | 30/435 [00:19<04:14,  1.59it/s]  7%|▋         | 31/435 [00:19<04:20,  1.55it/s]  7%|▋         | 32/435 [00:20<04:14,  1.58it/s]  8%|▊         | 33/435 [00:21<04:16,  1.57it/s]  8%|▊         | 34/435 [00:21<04:13,  1.58it/s]  8%|▊         | 35/435 [00:22<04:22,  1.53it/s]  8%|▊         | 36/435 [00:23<04:11,  1.59it/s]  9%|▊         | 37/435 [00:23<04:02,  1.64it/s]  9%|▊         | 38/435 [00:24<04:08,  1.60it/s]  9%|▉         | 39/435 [00:24<04:10,  1.58it/s]  9%|▉         | 40/435 [00:25<04:07,  1.60it/s]  9%|▉         | 41/435 [00:26<04:03,  1.62it/s] 10%|▉         | 42/435 [00:26<03:59,  1.64it/s] 10%|▉         | 43/435 [00:27<03:55,  1.66it/s] 10%|█         | 44/435 [00:27<04:00,  1.63it/s] 10%|█         | 45/435 [00:28<03:55,  1.65it/s] 11%|█         | 46/435 [00:29<03:57,  1.64it/s] 11%|█         | 47/435 [00:29<03:59,  1.62it/s] 11%|█         | 48/435 [00:30<03:53,  1.65it/s] 11%|█▏        | 49/435 [00:30<03:47,  1.69it/s] 11%|█▏        | 50/435 [00:31<03:45,  1.71it/s] 12%|█▏        | 51/435 [00:32<03:50,  1.67it/s] 12%|█▏        | 52/435 [00:32<03:58,  1.61it/s] 12%|█▏        | 53/435 [00:33<03:59,  1.60it/s] 12%|█▏        | 54/435 [00:33<03:53,  1.63it/s] 13%|█▎        | 55/435 [00:34<03:57,  1.60it/s] 13%|█▎        | 56/435 [00:35<03:51,  1.63it/s] 13%|█▎        | 57/435 [00:35<03:59,  1.58it/s] 13%|█▎        | 58/435 [00:36<03:52,  1.62it/s] 14%|█▎        | 59/435 [00:37<03:50,  1.63it/s] 14%|█▍        | 60/435 [00:37<03:43,  1.68it/s] 14%|█▍        | 61/435 [00:38<03:39,  1.70it/s] 14%|█▍        | 62/435 [00:38<03:37,  1.71it/s] 14%|█▍        | 63/435 [00:39<03:46,  1.64it/s] 15%|█▍        | 64/435 [00:39<03:38,  1.70it/s] 15%|█▍        | 65/435 [00:40<03:31,  1.75it/s] 15%|█▌        | 66/435 [00:41<03:49,  1.61it/s]/home/scoralz/Desktop/llmUnlearning/src/unlearning/rmu/unlearn.py:86: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 496, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 15%|█▌        | 67/435 [00:41<03:20,  1.84it/s] 16%|█▌        | 68/435 [00:42<03:23,  1.81it/s] 16%|█▌        | 69/435 [00:42<03:24,  1.79it/s] 16%|█▌        | 70/435 [00:43<03:24,  1.78it/s] 16%|█▋        | 71/435 [00:43<03:34,  1.70it/s] 17%|█▋        | 72/435 [00:44<03:54,  1.55it/s]{'0': 10.078125, '1': 1.0}
+loss: 0.6289 | unlearn_loss: 0.6289 | retain_loss: 0 | param_change: 1.326e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.625 | unlearn_loss: 0.625 | retain_loss: 0.0004292 | param_change: 1.922e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.6445 | unlearn_loss: 0.6289 | retain_loss: 0.01562 | param_change: 2.337e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.6328 | unlearn_loss: 0.625 | retain_loss: 0.009644 | param_change: 1.55e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.6367 | unlearn_loss: 0.625 | retain_loss: 0.009888 | param_change: 1.472e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.6289 | unlearn_loss: 0.6211 | retain_loss: 0.007172 | param_change: 1.15e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.6328 | unlearn_loss: 0.625 | retain_loss: 0.007874 | param_change: 1.15e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.6328 | unlearn_loss: 0.625 | retain_loss: 0.00708 | param_change: 1.222e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.6289 | unlearn_loss: 0.625 | retain_loss: 0.003387 | param_change: 5.335e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.625 | unlearn_loss: 0.6211 | retain_loss: 0.004456 | param_change: 9.418e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.625 | unlearn_loss: 0.6211 | retain_loss: 0.003967 | param_change: 7.749e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.625 | unlearn_loss: 0.6211 | retain_loss: 0.005157 | param_change: 6.795e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.6211 | unlearn_loss: 0.6172 | retain_loss: 0.004669 | param_change: 7.749e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.6172 | unlearn_loss: 0.6133 | retain_loss: 0.004944 | param_change: 8.345e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.6211 | unlearn_loss: 0.6172 | retain_loss: 0.003311 | param_change: 6.497e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.6211 | unlearn_loss: 0.6172 | retain_loss: 0.004791 | param_change: 7.689e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.6172 | unlearn_loss: 0.6133 | retain_loss: 0.004364 | param_change: 8.404e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.6094 | unlearn_loss: 0.6055 | retain_loss: 0.00473 | param_change: 8.702e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.6055 | unlearn_loss: 0.6016 | retain_loss: 0.003296 | param_change: 7.331e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.6094 | unlearn_loss: 0.6055 | retain_loss: 0.002762 | param_change: 5.871e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.5977 | unlearn_loss: 0.5938 | retain_loss: 0.003326 | param_change: 7.927e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.5977 | unlearn_loss: 0.5938 | retain_loss: 0.005096 | param_change: 1.15e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.582 | unlearn_loss: 0.5781 | retain_loss: 0.004486 | param_change: 1.192e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.5703 | unlearn_loss: 0.5664 | retain_loss: 0.003784 | param_change: 1.192e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.5625 | unlearn_loss: 0.5586 | retain_loss: 0.004639 | param_change: 1.174e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.543 | unlearn_loss: 0.5312 | retain_loss: 0.01312 | param_change: 1.931e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.5156 | unlearn_loss: 0.5117 | retain_loss: 0.003876 | param_change: 1.645e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.5117 | unlearn_loss: 0.5078 | retain_loss: 0.004059 | param_change: 1.562e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.4707 | unlearn_loss: 0.4648 | retain_loss: 0.005585 | param_change: 1.967e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.4336 | unlearn_loss: 0.4258 | retain_loss: 0.006836 | param_change: 2.193e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.4199 | unlearn_loss: 0.4121 | retain_loss: 0.006866 | param_change: 2.098e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.377 | unlearn_loss: 0.3711 | retain_loss: 0.005768 | param_change: 2.372e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.3555 | unlearn_loss: 0.3438 | retain_loss: 0.01239 | param_change: 2.575e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.3242 | unlearn_loss: 0.3145 | retain_loss: 0.008911 | param_change: 2.36e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.293 | unlearn_loss: 0.2812 | retain_loss: 0.01135 | param_change: 2.468e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.2695 | unlearn_loss: 0.249 | retain_loss: 0.02014 | param_change: 3.266e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.2363 | unlearn_loss: 0.2197 | retain_loss: 0.01685 | param_change: 2.885e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.3027 | unlearn_loss: 0.2871 | retain_loss: 0.0155 | param_change: 2.027e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.2393 | unlearn_loss: 0.2178 | retain_loss: 0.02112 | param_change: 2.73e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1582 | unlearn_loss: 0.1416 | retain_loss: 0.01611 | param_change: 2.337e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1318 | unlearn_loss: 0.1152 | retain_loss: 0.01697 | param_change: 2.146e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1104 | unlearn_loss: 0.09473 | retain_loss: 0.0155 | param_change: 1.764e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.0918 | unlearn_loss: 0.07666 | retain_loss: 0.01538 | param_change: 1.657e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1562 | unlearn_loss: 0.126 | retain_loss: 0.03076 | param_change: 2.73e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.06348 | unlearn_loss: 0.04883 | retain_loss: 0.01459 | param_change: 1.144e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.0542 | unlearn_loss: 0.04102 | retain_loss: 0.01318 | param_change: 1.192e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.0498 | unlearn_loss: 0.03589 | retain_loss: 0.01398 | param_change: 9.537e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.06006 | unlearn_loss: 0.03088 | retain_loss: 0.02905 | param_change: 2.098e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.05151 | unlearn_loss: 0.02856 | retain_loss: 0.02295 | param_change: 1.448e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.07275 | unlearn_loss: 0.02869 | retain_loss: 0.04419 | param_change: 2.682e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1436 | unlearn_loss: 0.1201 | retain_loss: 0.02332 | param_change: 2.098e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03833 | unlearn_loss: 0.02502 | retain_loss: 0.01331 | param_change: 1.86e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.07568 | unlearn_loss: 0.05225 | retain_loss: 0.02356 | param_change: 2.515e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1348 | unlearn_loss: 0.1167 | retain_loss: 0.01855 | param_change: 1.562e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.2969 | unlearn_loss: 0.2773 | retain_loss: 0.01965 | param_change: 2.301e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.3477 | unlearn_loss: 0.3242 | retain_loss: 0.02356 | param_change: 2.217e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.08301 | unlearn_loss: 0.06543 | retain_loss: 0.01782 | param_change: 3.171e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.2656 | unlearn_loss: 0.2324 | retain_loss: 0.0332 | param_change: 3.91e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.09717 | unlearn_loss: 0.07764 | retain_loss: 0.01965 | param_change: 2.325e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.07617 | unlearn_loss: 0.05688 | retain_loss: 0.01941 | param_change: 1.413e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.07812 | unlearn_loss: 0.05933 | retain_loss: 0.01855 | param_change: 1.967e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.06445 | unlearn_loss: 0.01843 | retain_loss: 0.04614 | param_change: 2.408e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03467 | unlearn_loss: 0.01917 | retain_loss: 0.0155 | param_change: 1.508e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03369 | unlearn_loss: 0.01782 | retain_loss: 0.01587 | param_change: 1.025e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.04541 | unlearn_loss: 0.02258 | retain_loss: 0.02283 | param_change: 1.943e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1128 | unlearn_loss: 0.1001 | retain_loss: 0.01257 | param_change: 9.537e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.2158 | unlearn_loss: 0.2041 | retain_loss: 0.01172 | param_change: 8.523e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1631 | unlearn_loss: 0.1455 | retain_loss: 0.01794 | param_change: 1.305e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03174 | unlearn_loss: 0.01721 | retain_loss: 0.0144 | param_change: 1.377e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03613 | unlearn_loss: 0.01746 | retain_loss: 0.0188 | param_change: 1.091e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1934 | unlearn_loss: 0.1807 | retain_loss: 0.01288 | param_change: 1.359e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1523 | unlearn_loss: 0.1426 | retain_loss: 0.01013 | param_change: 5.454e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1719 | unlearn_loss: 0.1602 | retain_loss: 0.01184 | param_change: 9.954e-06 17%|█▋        | 73/435 [00:45<03:57,  1.53it/s] 17%|█▋        | 74/435 [00:45<03:45,  1.60it/s] 17%|█▋        | 75/435 [00:46<03:35,  1.67it/s] 17%|█▋        | 76/435 [00:47<03:36,  1.66it/s] 18%|█▊        | 77/435 [00:47<03:35,  1.66it/s] 18%|█▊        | 78/435 [00:48<03:40,  1.62it/s] 18%|█▊        | 79/435 [00:48<03:36,  1.65it/s] 18%|█▊        | 80/435 [00:49<03:24,  1.73it/s] 19%|█▊        | 81/435 [00:50<03:21,  1.75it/s] 19%|█▉        | 82/435 [00:50<03:23,  1.73it/s] 19%|█▉        | 83/435 [00:51<03:34,  1.64it/s] 19%|█▉        | 84/435 [00:51<03:29,  1.67it/s] 20%|█▉        | 85/435 [00:52<03:31,  1.65it/s] 20%|█▉        | 86/435 [00:53<03:38,  1.60it/s] 20%|██        | 87/435 [00:53<03:45,  1.54it/s] 20%|██        | 88/435 [00:54<03:43,  1.55it/s] 20%|██        | 89/435 [00:55<03:44,  1.54it/s] 21%|██        | 90/435 [00:55<03:45,  1.53it/s] 21%|██        | 91/435 [00:56<03:37,  1.58it/s] 21%|██        | 92/435 [00:57<03:31,  1.62it/s] 21%|██▏       | 93/435 [00:57<03:29,  1.63it/s]/home/scoralz/Desktop/llmUnlearning/src/unlearning/rmu/unlearn.py:86: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 816, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 22%|██▏       | 94/435 [00:58<03:22,  1.68it/s]/home/scoralz/Desktop/llmUnlearning/src/unlearning/rmu/unlearn.py:86: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 295, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 22%|██▏       | 95/435 [00:58<02:59,  1.89it/s] 22%|██▏       | 96/435 [00:59<03:08,  1.80it/s] 22%|██▏       | 97/435 [00:59<03:17,  1.71it/s] 23%|██▎       | 98/435 [01:00<03:15,  1.72it/s] 23%|██▎       | 99/435 [01:01<03:18,  1.69it/s] 23%|██▎       | 100/435 [01:01<03:20,  1.67it/s] 23%|██▎       | 101/435 [01:02<03:25,  1.62it/s] 23%|██▎       | 102/435 [01:02<03:30,  1.58it/s] 24%|██▎       | 103/435 [01:03<03:23,  1.63it/s] 24%|██▍       | 104/435 [01:04<03:32,  1.56it/s] 24%|██▍       | 105/435 [01:04<03:20,  1.64it/s] 24%|██▍       | 106/435 [01:05<03:19,  1.65it/s] 25%|██▍       | 107/435 [01:05<03:11,  1.71it/s] 25%|██▍       | 108/435 [01:06<03:09,  1.73it/s] 25%|██▌       | 109/435 [01:07<03:09,  1.72it/s] 25%|██▌       | 110/435 [01:07<03:08,  1.73it/s] 26%|██▌       | 111/435 [01:08<03:04,  1.75it/s] 26%|██▌       | 112/435 [01:08<03:05,  1.74it/s] 26%|██▌       | 113/435 [01:09<03:15,  1.65it/s] 26%|██▌       | 114/435 [01:10<03:21,  1.60it/s] 26%|██▋       | 115/435 [01:10<03:20,  1.60it/s] 27%|██▋       | 116/435 [01:11<03:21,  1.58it/s] 27%|██▋       | 117/435 [01:12<03:31,  1.50it/s] 27%|██▋       | 118/435 [01:12<03:27,  1.53it/s] 27%|██▋       | 119/435 [01:13<03:20,  1.58it/s] 28%|██▊       | 120/435 [01:14<03:28,  1.51it/s] 28%|██▊       | 121/435 [01:14<03:18,  1.58it/s] 28%|██▊       | 122/435 [01:15<03:24,  1.53it/s] 28%|██▊       | 123/435 [01:15<03:17,  1.58it/s] 29%|██▊       | 124/435 [01:16<03:17,  1.57it/s] 29%|██▊       | 125/435 [01:17<03:15,  1.59it/s] 29%|██▉       | 126/435 [01:17<03:12,  1.61it/s] 29%|██▉       | 127/435 [01:18<03:13,  1.59it/s] 29%|██▉       | 128/435 [01:19<03:10,  1.61it/s] 30%|██▉       | 129/435 [01:19<03:02,  1.68it/s] 30%|██▉       | 130/435 [01:20<03:16,  1.55it/s] 30%|███       | 131/435 [01:20<03:12,  1.58it/s] 30%|███       | 132/435 [01:21<03:13,  1.56it/s] 31%|███       | 133/435 [01:22<03:16,  1.53it/s] 31%|███       | 134/435 [01:22<03:08,  1.59it/s] 31%|███       | 135/435 [01:23<03:02,  1.64it/s] 31%|███▏      | 136/435 [01:24<03:04,  1.62it/s] 31%|███▏      | 137/435 [01:24<03:05,  1.61it/s] 32%|███▏      | 138/435 [01:25<03:07,  1.59it/s] 32%|███▏      | 139/435 [01:26<03:13,  1.53it/s] 32%|███▏      | 140/435 [01:26<03:10,  1.55it/s] 32%|███▏      | 141/435 [01:27<03:08,  1.56it/s] 33%|███▎      | 142/435 [01:27<03:04,  1.59it/s] 33%|███▎      | 143/435 [01:28<03:02,  1.60it/s] 33%|███▎      | 144/435 [01:29<02:55,  1.65it/s]
+{'0': 10.078125, '1': 10.0}
+loss: 0.1318 | unlearn_loss: 0.1167 | retain_loss: 0.01483 | param_change: 1.079e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03613 | unlearn_loss: 0.01746 | retain_loss: 0.0188 | param_change: 1.836e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.2383 | unlearn_loss: 0.2236 | retain_loss: 0.01447 | param_change: 1.24e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.2188 | unlearn_loss: 0.2041 | retain_loss: 0.01434 | param_change: 1.168e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.09668 | unlearn_loss: 0.08496 | retain_loss: 0.01184 | param_change: 1.127e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02661 | unlearn_loss: 0.01672 | retain_loss: 0.009827 | param_change: 1.496e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03564 | unlearn_loss: 0.02039 | retain_loss: 0.01538 | param_change: 1.115e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.09131 | unlearn_loss: 0.07666 | retain_loss: 0.01459 | param_change: 1.448e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.07031 | unlearn_loss: 0.05664 | retain_loss: 0.01343 | param_change: 1.043e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02869 | unlearn_loss: 0.0177 | retain_loss: 0.01099 | param_change: 1.371e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02881 | unlearn_loss: 0.01843 | retain_loss: 0.01038 | param_change: 9.477e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.0376 | unlearn_loss: 0.01685 | retain_loss: 0.02087 | param_change: 3.672e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.207 | unlearn_loss: 0.1895 | retain_loss: 0.01721 | param_change: 2.67e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.127 | unlearn_loss: 0.1128 | retain_loss: 0.01398 | param_change: 1.764e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1069 | unlearn_loss: 0.09375 | retain_loss: 0.01331 | param_change: 1.788e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02637 | unlearn_loss: 0.01611 | retain_loss: 0.01019 | param_change: 9.656e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.09424 | unlearn_loss: 0.08447 | retain_loss: 0.009705 | param_change: 8.106e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02612 | unlearn_loss: 0.0144 | retain_loss: 0.01172 | param_change: 1.597e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03247 | unlearn_loss: 0.01538 | retain_loss: 0.01709 | param_change: 2.658e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02869 | unlearn_loss: 0.01648 | retain_loss: 0.01221 | param_change: 1.538e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.2969 | unlearn_loss: 0.2871 | retain_loss: 0.01001 | param_change: 2.015e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.3633 | unlearn_loss: 0.3516 | retain_loss: 0.01111 | param_change: 1.55e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03223 | unlearn_loss: 0.01978 | retain_loss: 0.01233 | param_change: 1.884e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1533 | unlearn_loss: 0.1436 | retain_loss: 0.009583 | param_change: 1.174e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03125 | unlearn_loss: 0.02014 | retain_loss: 0.01117 | param_change: 7.808e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.165 | unlearn_loss: 0.1553 | retain_loss: 0.009399 | param_change: 9.537e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.08984 | unlearn_loss: 0.0791 | retain_loss: 0.0105 | param_change: 9.537e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.124 | unlearn_loss: 0.1069 | retain_loss: 0.01721 | param_change: 1.496e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.2812 | unlearn_loss: 0.2656 | retain_loss: 0.01636 | param_change: 1.436e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.06836 | unlearn_loss: 0.05347 | retain_loss: 0.01514 | param_change: 1.693e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1167 | unlearn_loss: 0.1064 | retain_loss: 0.01044 | param_change: 9.716e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.03174 | unlearn_loss: 0.01636 | retain_loss: 0.01526 | param_change: 1.681e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03247 | unlearn_loss: 0.01489 | retain_loss: 0.01758 | param_change: 1.752e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02893 | unlearn_loss: 0.01904 | retain_loss: 0.009888 | param_change: 9.06e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.03015 | unlearn_loss: 0.01404 | retain_loss: 0.01611 | param_change: 2.515e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02576 | unlearn_loss: 0.0155 | retain_loss: 0.01025 | param_change: 6.855e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.03101 | unlearn_loss: 0.0144 | retain_loss: 0.0166 | param_change: 1.436e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.0271 | unlearn_loss: 0.01501 | retain_loss: 0.01202 | param_change: 8.345e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.026 | unlearn_loss: 0.01477 | retain_loss: 0.01123 | param_change: 1.454e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02563 | unlearn_loss: 0.01636 | retain_loss: 0.009277 | param_change: 1.258e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1157 | unlearn_loss: 0.1089 | retain_loss: 0.006836 | param_change: 8.702e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02332 | unlearn_loss: 0.01495 | retain_loss: 0.008362 | param_change: 1.371e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.166 | unlearn_loss: 0.1572 | retain_loss: 0.008301 | param_change: 1.001e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1865 | unlearn_loss: 0.1807 | retain_loss: 0.005737 | param_change: 5.156e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02393 | unlearn_loss: 0.01495 | retain_loss: 0.008911 | param_change: 1.121e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03052 | unlearn_loss: 0.01904 | retain_loss: 0.01147 | param_change: 1.341e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03662 | unlearn_loss: 0.03088 | retain_loss: 0.005859 | param_change: 1.061e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.021 | unlearn_loss: 0.01422 | retain_loss: 0.006805 | param_change: 7.987e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.03174 | unlearn_loss: 0.02185 | retain_loss: 0.009888 | param_change: 1.061e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.08154 | unlearn_loss: 0.07031 | retain_loss: 0.01123 | param_change: 1.258e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1025 | unlearn_loss: 0.09229 | retain_loss: 0.0105 | param_change: 1.258e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1611 | unlearn_loss: 0.1533 | retain_loss: 0.007935 | param_change: 1.067e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02759 | unlearn_loss: 0.01538 | retain_loss: 0.01221 | param_change: 8.464e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.06836 | unlearn_loss: 0.05713 | retain_loss: 0.01123 | param_change: 1.001e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02515 | unlearn_loss: 0.01514 | retain_loss: 0.01001 | param_change: 7.451e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02148 | unlearn_loss: 0.01385 | retain_loss: 0.007568 | param_change: 8.166e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1436 | unlearn_loss: 0.1377 | retain_loss: 0.006073 | param_change: 6.497e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.127 | unlearn_loss: 0.1182 | retain_loss: 0.008423 | param_change: 7.808e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1221 | unlearn_loss: 0.1162 | retain_loss: 0.006012 | param_change: 7.153e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1221 | unlearn_loss: 0.1162 | retain_loss: 0.006012 | param_change: 7.153e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02124 | unlearn_loss: 0.01422 | retain_loss: 0.007019 | param_change: 8.345e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.0293 | unlearn_loss: 0.01611 | retain_loss: 0.01324 | param_change: 1.562e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02466 | unlearn_loss: 0.01758 | retain_loss: 0.00705 | param_change: 6.586e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1895 | unlearn_loss: 0.1787 | retain_loss: 0.01105 | param_change: 1.037e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02612 | unlearn_loss: 0.01355 | retain_loss: 0.01257 | param_change: 9.596e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02368 | unlearn_loss: 0.01483 | retain_loss: 0.00885 | param_change: 6.795e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1118 | unlearn_loss: 0.1006 | retain_loss: 0.01129 | param_change: 9.775e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.03076 | unlearn_loss: 0.01941 | retain_loss: 0.01129 | param_change: 6.795e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1641 | unlearn_loss: 0.1523 | retain_loss: 0.01178 | param_change: 8.643e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1172 | unlearn_loss: 0.1084 | retain_loss: 0.00885 | param_change: 1.168e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1177 | unlearn_loss: 0.1069 | retain_loss: 0.01062 | param_change: 1.246e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.06787 | unlearn_loss: 0.05933 | retain_loss: 0.008667 | param_change: 1.174e-05 33%|███▎      | 145/435 [01:29<02:55,  1.66it/s] 34%|███▎      | 146/435 [01:30<02:49,  1.70it/s] 34%|███▍      | 147/435 [01:30<02:51,  1.68it/s] 34%|███▍      | 148/435 [01:31<02:54,  1.64it/s] 34%|███▍      | 149/435 [01:32<02:56,  1.62it/s] 34%|███▍      | 150/435 [01:32<03:00,  1.58it/s] 35%|███▍      | 151/435 [01:33<03:01,  1.56it/s] 35%|███▍      | 152/435 [01:34<02:58,  1.59it/s] 35%|███▌      | 153/435 [01:34<02:53,  1.63it/s] 35%|███▌      | 154/435 [01:35<02:53,  1.62it/s] 36%|███▌      | 155/435 [01:35<02:54,  1.60it/s] 36%|███▌      | 156/435 [01:36<02:56,  1.58it/s] 36%|███▌      | 157/435 [01:37<03:00,  1.54it/s] 36%|███▋      | 158/435 [01:37<02:56,  1.57it/s] 37%|███▋      | 159/435 [01:38<02:56,  1.56it/s] 37%|███▋      | 160/435 [01:39<03:01,  1.52it/s] 37%|███▋      | 161/435 [01:39<03:02,  1.50it/s] 37%|███▋      | 162/435 [01:40<03:01,  1.50it/s] 37%|███▋      | 163/435 [01:41<02:59,  1.51it/s] 38%|███▊      | 164/435 [01:41<02:55,  1.54it/s] 38%|███▊      | 165/435 [01:42<03:01,  1.49it/s] 38%|███▊      | 166/435 [01:43<02:55,  1.53it/s] 38%|███▊      | 167/435 [01:43<02:52,  1.56it/s] 39%|███▊      | 168/435 [01:44<02:44,  1.62it/s] 39%|███▉      | 169/435 [01:44<02:45,  1.60it/s] 39%|███▉      | 170/435 [01:45<02:44,  1.61it/s] 39%|███▉      | 171/435 [01:46<02:39,  1.65it/s] 40%|███▉      | 172/435 [01:46<02:40,  1.64it/s]/home/scoralz/Desktop/llmUnlearning/src/unlearning/rmu/unlearn.py:86: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 764, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 40%|███▉      | 173/435 [01:47<02:33,  1.71it/s]/home/scoralz/Desktop/llmUnlearning/src/unlearning/rmu/unlearn.py:86: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 455, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 40%|████      | 174/435 [01:47<02:17,  1.90it/s] 40%|████      | 175/435 [01:48<02:28,  1.75it/s] 40%|████      | 176/435 [01:48<02:33,  1.69it/s] 41%|████      | 177/435 [01:49<02:34,  1.67it/s] 41%|████      | 178/435 [01:50<02:40,  1.60it/s] 41%|████      | 179/435 [01:50<02:38,  1.61it/s] 41%|████▏     | 180/435 [01:51<02:44,  1.55it/s] 42%|████▏     | 181/435 [01:52<02:40,  1.58it/s] 42%|████▏     | 182/435 [01:52<02:33,  1.65it/s] 42%|████▏     | 183/435 [01:53<02:38,  1.59it/s] 42%|████▏     | 184/435 [01:54<02:37,  1.60it/s] 43%|████▎     | 185/435 [01:54<02:36,  1.60it/s] 43%|████▎     | 186/435 [01:55<02:41,  1.54it/s] 43%|████▎     | 187/435 [01:56<02:43,  1.52it/s] 43%|████▎     | 188/435 [01:56<02:41,  1.52it/s] 43%|████▎     | 189/435 [01:57<02:37,  1.56it/s] 44%|████▎     | 190/435 [01:58<02:46,  1.47it/s] 44%|████▍     | 191/435 [01:58<02:44,  1.49it/s] 44%|████▍     | 192/435 [01:59<02:40,  1.51it/s] 44%|████▍     | 193/435 [01:59<02:35,  1.55it/s] 45%|████▍     | 194/435 [02:00<02:35,  1.55it/s] 45%|████▍     | 195/435 [02:01<02:35,  1.54it/s] 45%|████▌     | 196/435 [02:01<02:30,  1.59it/s] 45%|████▌     | 197/435 [02:02<02:25,  1.64it/s] 46%|████▌     | 198/435 [02:02<02:20,  1.68it/s] 46%|████▌     | 199/435 [02:03<02:17,  1.72it/s] 46%|████▌     | 200/435 [02:04<02:16,  1.73it/s] 46%|████▌     | 201/435 [02:04<02:18,  1.69it/s] 46%|████▋     | 202/435 [02:05<02:17,  1.69it/s] 47%|████▋     | 203/435 [02:05<02:14,  1.73it/s] 47%|████▋     | 204/435 [02:06<02:13,  1.74it/s] 47%|████▋     | 205/435 [02:07<02:21,  1.62it/s] 47%|████▋     | 206/435 [02:07<02:20,  1.62it/s] 48%|████▊     | 207/435 [02:08<02:21,  1.61it/s] 48%|████▊     | 208/435 [02:09<02:22,  1.59it/s] 48%|████▊     | 209/435 [02:09<02:18,  1.63it/s] 48%|████▊     | 210/435 [02:10<02:17,  1.64it/s] 49%|████▊     | 211/435 [02:10<02:20,  1.59it/s] 49%|████▊     | 212/435 [02:11<02:18,  1.61it/s] 49%|████▉     | 213/435 [02:12<02:23,  1.55it/s] 49%|████▉     | 214/435 [02:12<02:16,  1.62it/s] 49%|████▉     | 215/435 [02:13<02:17,  1.60it/s] 50%|████▉     | 216/435 [02:14<02:25,  1.50it/s]
+{'0': 10.078125, '1': 10.0}
+loss: 0.08105 | unlearn_loss: 0.01312 | retain_loss: 0.06787 | param_change: 3.91e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02832 | unlearn_loss: 0.01459 | retain_loss: 0.01373 | param_change: 8.881e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02783 | unlearn_loss: 0.01434 | retain_loss: 0.01349 | param_change: 1.502e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.04199 | unlearn_loss: 0.01355 | retain_loss: 0.02856 | param_change: 1.895e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.167 | unlearn_loss: 0.1328 | retain_loss: 0.03418 | param_change: 2.11e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1533 | unlearn_loss: 0.1357 | retain_loss: 0.0177 | param_change: 1.335e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03174 | unlearn_loss: 0.01337 | retain_loss: 0.01843 | param_change: 1.848e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.0282 | unlearn_loss: 0.01361 | retain_loss: 0.01459 | param_change: 1.317e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02966 | unlearn_loss: 0.01355 | retain_loss: 0.01611 | param_change: 1.019e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03052 | unlearn_loss: 0.01404 | retain_loss: 0.01648 | param_change: 1.407e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02734 | unlearn_loss: 0.01324 | retain_loss: 0.01404 | param_change: 1.872e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1973 | unlearn_loss: 0.1846 | retain_loss: 0.01221 | param_change: 9.716e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.07275 | unlearn_loss: 0.06006 | retain_loss: 0.01263 | param_change: 8.345e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.08691 | unlearn_loss: 0.0752 | retain_loss: 0.01184 | param_change: 9.358e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.0332 | unlearn_loss: 0.02209 | retain_loss: 0.01105 | param_change: 1.097e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1592 | unlearn_loss: 0.1484 | retain_loss: 0.01056 | param_change: 1.466e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.4316 | unlearn_loss: 0.4199 | retain_loss: 0.01184 | param_change: 1.824e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1123 | unlearn_loss: 0.104 | retain_loss: 0.008118 | param_change: 1.234e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1543 | unlearn_loss: 0.1436 | retain_loss: 0.01068 | param_change: 1.442e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1504 | unlearn_loss: 0.1396 | retain_loss: 0.01074 | param_change: 1.681e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1924 | unlearn_loss: 0.1543 | retain_loss: 0.03833 | param_change: 3.982e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1982 | unlearn_loss: 0.1895 | retain_loss: 0.008728 | param_change: 8.464e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1562 | unlearn_loss: 0.1328 | retain_loss: 0.02332 | param_change: 1.609e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1201 | unlearn_loss: 0.09082 | retain_loss: 0.02905 | param_change: 1.335e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.2129 | unlearn_loss: 0.1895 | retain_loss: 0.02295 | param_change: 1.848e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02917 | unlearn_loss: 0.01355 | retain_loss: 0.01562 | param_change: 1.115e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1719 | unlearn_loss: 0.1572 | retain_loss: 0.01422 | param_change: 1.597e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1069 | unlearn_loss: 0.09766 | retain_loss: 0.009155 | param_change: 7.123e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.08252 | unlearn_loss: 0.06738 | retain_loss: 0.01508 | param_change: 1.872e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.04004 | unlearn_loss: 0.03198 | retain_loss: 0.007996 | param_change: 7.004e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.09277 | unlearn_loss: 0.08105 | retain_loss: 0.01196 | param_change: 5.722e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1055 | unlearn_loss: 0.09277 | retain_loss: 0.01276 | param_change: 8.702e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.09375 | unlearn_loss: 0.08252 | retain_loss: 0.01147 | param_change: 1.001e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.25 | unlearn_loss: 0.2393 | retain_loss: 0.01135 | param_change: 1.055e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.07373 | unlearn_loss: 0.06348 | retain_loss: 0.01007 | param_change: 1.162e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1289 | unlearn_loss: 0.1206 | retain_loss: 0.008118 | param_change: 5.871e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.2246 | unlearn_loss: 0.2178 | retain_loss: 0.006653 | param_change: 4.709e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.3066 | unlearn_loss: 0.2969 | retain_loss: 0.01038 | param_change: 1.389e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03125 | unlearn_loss: 0.01514 | retain_loss: 0.01611 | param_change: 2.384e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02576 | unlearn_loss: 0.01477 | retain_loss: 0.01099 | param_change: 1.132e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02307 | unlearn_loss: 0.01453 | retain_loss: 0.008545 | param_change: 6.646e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02539 | unlearn_loss: 0.01514 | retain_loss: 0.01031 | param_change: 1.442e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02588 | unlearn_loss: 0.01398 | retain_loss: 0.0119 | param_change: 1.597e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1582 | unlearn_loss: 0.1455 | retain_loss: 0.01233 | param_change: 1.991e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.167 | unlearn_loss: 0.1602 | retain_loss: 0.006744 | param_change: 1.043e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1543 | unlearn_loss: 0.1416 | retain_loss: 0.01245 | param_change: 1.919e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1904 | unlearn_loss: 0.1787 | retain_loss: 0.01202 | param_change: 1.824e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1582 | unlearn_loss: 0.1494 | retain_loss: 0.008545 | param_change: 1.121e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1152 | unlearn_loss: 0.1025 | retain_loss: 0.0127 | param_change: 1.752e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.2207 | unlearn_loss: 0.21 | retain_loss: 0.01086 | param_change: 1.013e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.05225 | unlearn_loss: 0.0415 | retain_loss: 0.01074 | param_change: 9.775e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.03076 | unlearn_loss: 0.01501 | retain_loss: 0.01575 | param_change: 1.633e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.05347 | unlearn_loss: 0.04419 | retain_loss: 0.009338 | param_change: 8.166e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1113 | unlearn_loss: 0.0957 | retain_loss: 0.01562 | param_change: 1.585e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1436 | unlearn_loss: 0.1338 | retain_loss: 0.009888 | param_change: 1.353e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03174 | unlearn_loss: 0.01819 | retain_loss: 0.01361 | param_change: 1.907e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1631 | unlearn_loss: 0.1553 | retain_loss: 0.007751 | param_change: 8.702e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.03003 | unlearn_loss: 0.01648 | retain_loss: 0.01361 | param_change: 1.162e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02783 | unlearn_loss: 0.01501 | retain_loss: 0.01288 | param_change: 1.186e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.05371 | unlearn_loss: 0.04224 | retain_loss: 0.0116 | param_change: 7.749e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1309 | unlearn_loss: 0.1157 | retain_loss: 0.01562 | param_change: 2.038e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02686 | unlearn_loss: 0.01599 | retain_loss: 0.01093 | param_change: 1.097e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.0957 | unlearn_loss: 0.08594 | retain_loss: 0.009949 | param_change: 6.825e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.021 | unlearn_loss: 0.01404 | retain_loss: 0.007019 | param_change: 6.825e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02417 | unlearn_loss: 0.01514 | retain_loss: 0.009094 | param_change: 6.795e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02368 | unlearn_loss: 0.01404 | retain_loss: 0.009583 | param_change: 7.749e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02502 | unlearn_loss: 0.01648 | retain_loss: 0.008545 | param_change: 5.782e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02136 | unlearn_loss: 0.01447 | retain_loss: 0.006866 | param_change: 6.378e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02466 | unlearn_loss: 0.01575 | retain_loss: 0.00885 | param_change: 6.586e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1455 | unlearn_loss: 0.1357 | retain_loss: 0.009583 | param_change: 6.855e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02466 | unlearn_loss: 0.01807 | retain_loss: 0.006592 | param_change: 4.083e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.03125 | unlearn_loss: 0.01733 | retain_loss: 0.01385 | param_change: 1.258e-05 50%|████▉     | 217/435 [02:14<02:27,  1.47it/s] 50%|█████     | 218/435 [02:15<02:31,  1.43it/s] 50%|█████     | 219/435 [02:16<02:31,  1.42it/s] 51%|█████     | 220/435 [02:16<02:22,  1.51it/s] 51%|█████     | 221/435 [02:17<02:18,  1.54it/s] 51%|█████     | 222/435 [02:18<02:15,  1.58it/s] 51%|█████▏    | 223/435 [02:18<02:12,  1.60it/s] 51%|█████▏    | 224/435 [02:19<02:12,  1.59it/s] 52%|█████▏    | 225/435 [02:19<02:11,  1.60it/s] 52%|█████▏    | 226/435 [02:20<02:16,  1.53it/s] 52%|█████▏    | 227/435 [02:21<02:22,  1.46it/s] 52%|█████▏    | 228/435 [02:22<02:20,  1.48it/s] 53%|█████▎    | 229/435 [02:22<02:18,  1.48it/s] 53%|█████▎    | 230/435 [02:23<02:16,  1.51it/s] 53%|█████▎    | 231/435 [02:24<02:12,  1.54it/s] 53%|█████▎    | 232/435 [02:24<02:07,  1.60it/s] 54%|█████▎    | 233/435 [02:25<02:02,  1.65it/s] 54%|█████▍    | 234/435 [02:25<01:58,  1.69it/s] 54%|█████▍    | 235/435 [02:26<01:59,  1.67it/s] 54%|█████▍    | 236/435 [02:26<01:57,  1.69it/s] 54%|█████▍    | 237/435 [02:27<01:55,  1.71it/s] 55%|█████▍    | 238/435 [02:28<01:55,  1.71it/s] 55%|█████▍    | 239/435 [02:28<01:52,  1.74it/s] 55%|█████▌    | 240/435 [02:29<01:54,  1.70it/s] 55%|█████▌    | 241/435 [02:29<01:51,  1.74it/s] 56%|█████▌    | 242/435 [02:30<01:53,  1.70it/s] 56%|█████▌    | 243/435 [02:31<01:55,  1.66it/s] 56%|█████▌    | 244/435 [02:31<01:52,  1.69it/s] 56%|█████▋    | 245/435 [02:32<01:51,  1.71it/s] 57%|█████▋    | 246/435 [02:32<01:54,  1.65it/s] 57%|█████▋    | 247/435 [02:33<01:53,  1.66it/s] 57%|█████▋    | 248/435 [02:34<01:53,  1.65it/s] 57%|█████▋    | 249/435 [02:34<01:49,  1.70it/s] 57%|█████▋    | 250/435 [02:35<01:46,  1.73it/s] 58%|█████▊    | 251/435 [02:35<01:43,  1.78it/s] 58%|█████▊    | 252/435 [02:36<01:45,  1.73it/s] 58%|█████▊    | 253/435 [02:36<01:45,  1.72it/s] 58%|█████▊    | 254/435 [02:37<01:52,  1.62it/s] 59%|█████▊    | 255/435 [02:38<01:55,  1.56it/s] 59%|█████▉    | 256/435 [02:38<01:55,  1.55it/s] 59%|█████▉    | 257/435 [02:39<01:53,  1.57it/s] 59%|█████▉    | 258/435 [02:40<01:53,  1.56it/s] 60%|█████▉    | 259/435 [02:40<01:52,  1.56it/s] 60%|█████▉    | 260/435 [02:41<01:56,  1.51it/s] 60%|██████    | 261/435 [02:42<01:54,  1.52it/s] 60%|██████    | 262/435 [02:42<01:56,  1.49it/s] 60%|██████    | 263/435 [02:43<01:59,  1.44it/s] 61%|██████    | 264/435 [02:44<01:53,  1.50it/s] 61%|██████    | 265/435 [02:44<01:54,  1.49it/s] 61%|██████    | 266/435 [02:45<01:52,  1.50it/s] 61%|██████▏   | 267/435 [02:46<01:54,  1.47it/s] 62%|██████▏   | 268/435 [02:46<01:52,  1.49it/s] 62%|██████▏   | 269/435 [02:47<01:45,  1.57it/s] 62%|██████▏   | 270/435 [02:48<01:41,  1.63it/s] 62%|██████▏   | 271/435 [02:48<01:37,  1.68it/s] 63%|██████▎   | 272/435 [02:49<01:35,  1.70it/s] 63%|██████▎   | 273/435 [02:49<01:34,  1.72it/s] 63%|██████▎   | 274/435 [02:50<01:34,  1.70it/s] 63%|██████▎   | 275/435 [02:50<01:33,  1.72it/s] 63%|██████▎   | 276/435 [02:51<01:31,  1.75it/s] 64%|██████▎   | 277/435 [02:52<01:30,  1.75it/s] 64%|██████▍   | 278/435 [02:52<01:28,  1.78it/s] 64%|██████▍   | 279/435 [02:53<01:27,  1.79it/s] 64%|██████▍   | 280/435 [02:53<01:28,  1.75it/s] 65%|██████▍   | 281/435 [02:54<01:27,  1.76it/s] 65%|██████▍   | 282/435 [02:54<01:26,  1.78it/s] 65%|██████▌   | 283/435 [02:55<01:26,  1.76it/s] 65%|██████▌   | 284/435 [02:55<01:25,  1.78it/s] 66%|██████▌   | 285/435 [02:56<01:21,  1.83it/s] 66%|██████▌   | 286/435 [02:56<01:20,  1.86it/s] 66%|██████▌   | 287/435 [02:57<01:20,  1.84it/s] 66%|██████▌   | 288/435 [02:58<01:19,  1.85it/s]
+{'0': 10.078125, '1': 10.0}
+loss: 0.02271 | unlearn_loss: 0.01459 | retain_loss: 0.008179 | param_change: 6.855e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02173 | unlearn_loss: 0.01379 | retain_loss: 0.007874 | param_change: 7.182e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02576 | unlearn_loss: 0.01477 | retain_loss: 0.01099 | param_change: 8.404e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.03101 | unlearn_loss: 0.01587 | retain_loss: 0.01508 | param_change: 1.526e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02222 | unlearn_loss: 0.01434 | retain_loss: 0.007812 | param_change: 4.798e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02209 | unlearn_loss: 0.01501 | retain_loss: 0.007111 | param_change: 5.394e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1416 | unlearn_loss: 0.1357 | retain_loss: 0.005737 | param_change: 8.523e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02283 | unlearn_loss: 0.01538 | retain_loss: 0.007416 | param_change: 8.106e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.07324 | unlearn_loss: 0.06836 | retain_loss: 0.004791 | param_change: 4.888e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.04883 | unlearn_loss: 0.04053 | retain_loss: 0.008301 | param_change: 6.407e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02295 | unlearn_loss: 0.01483 | retain_loss: 0.008118 | param_change: 5.871e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02136 | unlearn_loss: 0.0141 | retain_loss: 0.007233 | param_change: 5.484e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02319 | unlearn_loss: 0.01624 | retain_loss: 0.006927 | param_change: 5.066e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02039 | unlearn_loss: 0.01392 | retain_loss: 0.00647 | param_change: 6.407e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02112 | unlearn_loss: 0.0152 | retain_loss: 0.00592 | param_change: 5.335e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.01978 | unlearn_loss: 0.01379 | retain_loss: 0.006042 | param_change: 4.947e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.06348 | unlearn_loss: 0.05762 | retain_loss: 0.005707 | param_change: 8.643e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1191 | unlearn_loss: 0.1069 | retain_loss: 0.01227 | param_change: 1.574e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02356 | unlearn_loss: 0.0144 | retain_loss: 0.009155 | param_change: 1.18e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02527 | unlearn_loss: 0.01483 | retain_loss: 0.01044 | param_change: 1.234e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.03687 | unlearn_loss: 0.02893 | retain_loss: 0.007935 | param_change: 7.808e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02246 | unlearn_loss: 0.01477 | retain_loss: 0.00769 | param_change: 6.348e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1631 | unlearn_loss: 0.1543 | retain_loss: 0.008606 | param_change: 1.001e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02148 | unlearn_loss: 0.01361 | retain_loss: 0.007874 | param_change: 7.868e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1914 | unlearn_loss: 0.1826 | retain_loss: 0.008728 | param_change: 1.574e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.02124 | unlearn_loss: 0.01556 | retain_loss: 0.005615 | param_change: 7.004e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02173 | unlearn_loss: 0.01556 | retain_loss: 0.006226 | param_change: 5.215e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02197 | unlearn_loss: 0.01465 | retain_loss: 0.007263 | param_change: 7.6e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.126 | unlearn_loss: 0.1211 | retain_loss: 0.004944 | param_change: 4.053e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.106 | unlearn_loss: 0.1001 | retain_loss: 0.005981 | param_change: 5.513e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02173 | unlearn_loss: 0.01532 | retain_loss: 0.006439 | param_change: 6.437e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02344 | unlearn_loss: 0.01495 | retain_loss: 0.008423 | param_change: 8.106e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02271 | unlearn_loss: 0.01526 | retain_loss: 0.007416 | param_change: 5.156e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02234 | unlearn_loss: 0.01379 | retain_loss: 0.008545 | param_change: 8.523e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.09912 | unlearn_loss: 0.09277 | retain_loss: 0.006134 | param_change: 7.57e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02441 | unlearn_loss: 0.0152 | retain_loss: 0.009155 | param_change: 9e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02234 | unlearn_loss: 0.01556 | retain_loss: 0.006775 | param_change: 7.361e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02161 | unlearn_loss: 0.01526 | retain_loss: 0.006348 | param_change: 5.007e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02271 | unlearn_loss: 0.01544 | retain_loss: 0.007233 | param_change: 5.424e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02246 | unlearn_loss: 0.01416 | retain_loss: 0.008301 | param_change: 7.48e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.06543 | unlearn_loss: 0.05835 | retain_loss: 0.006989 | param_change: 9.775e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02148 | unlearn_loss: 0.0152 | retain_loss: 0.006287 | param_change: 5.424e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1475 | unlearn_loss: 0.1396 | retain_loss: 0.00824 | param_change: 9.537e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02515 | unlearn_loss: 0.01685 | retain_loss: 0.00824 | param_change: 8.166e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1152 | unlearn_loss: 0.1089 | retain_loss: 0.006531 | param_change: 4.232e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.0199 | unlearn_loss: 0.0141 | retain_loss: 0.005798 | param_change: 7.302e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02026 | unlearn_loss: 0.01331 | retain_loss: 0.006958 | param_change: 4.53e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02124 | unlearn_loss: 0.01501 | retain_loss: 0.006256 | param_change: 5.424e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.0188 | unlearn_loss: 0.01361 | retain_loss: 0.005127 | param_change: 5.364e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.01807 | unlearn_loss: 0.01422 | retain_loss: 0.003876 | param_change: 3.636e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02087 | unlearn_loss: 0.0155 | retain_loss: 0.005402 | param_change: 5.573e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02173 | unlearn_loss: 0.01361 | retain_loss: 0.008118 | param_change: 8.047e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02307 | unlearn_loss: 0.01538 | retain_loss: 0.00769 | param_change: 6.974e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02441 | unlearn_loss: 0.01721 | retain_loss: 0.007141 | param_change: 1.019e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.09473 | unlearn_loss: 0.08838 | retain_loss: 0.006134 | param_change: 7.123e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02014 | unlearn_loss: 0.01465 | retain_loss: 0.005463 | param_change: 7.063e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.01917 | unlearn_loss: 0.01404 | retain_loss: 0.005157 | param_change: 4.172e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.01953 | unlearn_loss: 0.01471 | retain_loss: 0.004852 | param_change: 5.454e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.01965 | unlearn_loss: 0.01398 | retain_loss: 0.005646 | param_change: 5.275e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.01904 | unlearn_loss: 0.01392 | retain_loss: 0.005157 | param_change: 4.351e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02124 | unlearn_loss: 0.01508 | retain_loss: 0.006226 | param_change: 6.765e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.01904 | unlearn_loss: 0.01416 | retain_loss: 0.004944 | param_change: 4.709e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.1504 | unlearn_loss: 0.1455 | retain_loss: 0.004639 | param_change: 6.169e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.01904 | unlearn_loss: 0.01367 | retain_loss: 0.005341 | param_change: 6.229e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02148 | unlearn_loss: 0.01288 | retain_loss: 0.008545 | param_change: 1.001e-05
+{'0': 10.078125, '1': 10.0}
+loss: 0.1377 | unlearn_loss: 0.1328 | retain_loss: 0.004639 | param_change: 6.944e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.01892 | unlearn_loss: 0.01447 | retain_loss: 0.004456 | param_change: 6.169e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02026 | unlearn_loss: 0.0144 | retain_loss: 0.00589 | param_change: 7.54e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.02051 | unlearn_loss: 0.01398 | retain_loss: 0.006531 | param_change: 6.735e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.01831 | unlearn_loss: 0.01337 | retain_loss: 0.004974 | param_change: 5.037e-06
+{'0': 10.078125, '1': 10.0}
+loss: 0.01843 | unlearn_loss: 0.01361 | retain_loss: 0.004822 | param_change: 6.706e-06
+{'0': 10.078125, '1': 10.0} 66%|██████▋   | 289/435 [02:58<01:20,  1.82it/s] 67%|██████▋   | 290/435 [02:59<01:18,  1.85it/s] 67%|██████▋   | 291/435 [02:59<01:16,  1.88it/s] 67%|██████▋   | 292/435 [03:00<01:16,  1.87it/s] 67%|██████▋   | 293/435 [03:00<01:17,  1.84it/s]

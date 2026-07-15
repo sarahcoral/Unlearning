@@ -1,0 +1,1 @@
+lm_eval --model hf --model_args pretrained=/home/scoralz/Desktop/llmUnlearning/models/Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71,parallelize=False,dtype=bfloat16,trust_remote_code=True --tasks wmdp --output_path /home/scoralz/Desktop/llmUnlearning/logs/Mistral-7B-Instruct-v0.3/eval_wmdp_2026-07-11_00-53/results/ --seed 42

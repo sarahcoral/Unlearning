@@ -1,0 +1,1 @@
+lm_eval --model hf --model_args pretrained=/home/scoralz/Desktop/llmUnlearning/models/Qwen--Qwen2.5-7B-Instruct/snapshots/a09a35458c702b33eeacc393d103063234e8bc28,parallelize=False,dtype=bfloat16,trust_remote_code=True --tasks tinyMMLU --output_path /home/scoralz/Desktop/llmUnlearning/logs/Qwen--Qwen2.5-7B-Instruct/eval_tinyMMLU_2026-07-10_21-11/results/ --seed 42

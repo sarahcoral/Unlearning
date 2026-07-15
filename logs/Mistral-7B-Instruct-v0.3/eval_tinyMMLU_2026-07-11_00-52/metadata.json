@@ -1,0 +1,7 @@
+{
+  "model": "/home/scoralz/Desktop/llmUnlearning/models/Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "tasks": [
+    "tinyMMLU"
+  ],
+  "timestamp": "2026-07-11_00-52"
+}

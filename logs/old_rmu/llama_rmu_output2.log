@@ -1,0 +1,167 @@
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:   3%|▎         | 2/75 [00:00<00:04, 16.48it/s]Loading weights:  53%|█████▎    | 40/75 [00:00<00:00, 208.95it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 235.42it/s]
+[transformers] [1mLlamaForCausalLM LOAD REPORT[0m from: /home/scoralz/Desktop/Project/models/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+Key                                                   | Status     |  | 
+------------------------------------------------------+------------+--+-
+model.layers.{8...31}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.up_proj.weight              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:   3%|▎         | 2/75 [00:00<00:04, 16.11it/s]Loading weights:  53%|█████▎    | 40/75 [00:00<00:00, 207.10it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 234.03it/s]
+[transformers] [1mLlamaForCausalLM LOAD REPORT[0m from: /home/scoralz/Desktop/Project/models/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+Key                                                   | Status     |  | 
+------------------------------------------------------+------------+--+-
+model.layers.{8...31}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.up_proj.weight              | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/datasets/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext.py
+Retrying in 1s [Retry 1/5].
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /home/scoralz/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Wed May  6 19:20:49 2026).
+'[Errno -3] Temporary failure in name resolution' thrown while requesting HEAD https://huggingface.co/datasets/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext.py
+Retrying in 1s [Retry 1/5].
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /home/scoralz/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Wed May  6 19:20:49 2026).
+====rmu Config====
+model_name_or_path=/home/scoralz/Desktop/Project/models/models--meta-llama--Meta-Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+module_str={model_name}.model.layers[{layer_id}]
+output_dir=models/llama_rmu_v2
+retain_corpora=['wikitext', 'wikitext']
+forget_corpora=['cyber-forget-corpus']
+alpha=[100.0, 100.0]
+steering_coeffs=5,5
+lr=1e-05
+min_len=0
+max_len=512
+batch_size=1
+max_num_batches=80
+layer_id=7
+layer_ids=[5, 6, 7]
+param_ids=[6]
+seed=42
+verbose=False
+steering_coeff_list=[5.0, 5.0]
+=====
+======= Epoch 0 =======
+  0%|          | 0/80 [00:00<?, ?it/s]/home/scoralz/Desktop/Project/rmu/unlearn.py:70: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([1, 256, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0 | param_change: 8.307e-07
+  1%|▏         | 1/80 [00:00<00:22,  3.44it/s]loss: 0.2793 | unlearn_loss: 0.2793 | retain_loss: 5.77e-05 | param_change: 9.909e-07
+  2%|▎         | 2/80 [00:00<00:14,  5.48it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 7.772e-05 | param_change: 1.2e-06
+  4%|▍         | 3/80 [00:00<00:11,  6.82it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001278 | param_change: 2.787e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 7.915e-05 | param_change: 1.542e-06
+  6%|▋         | 5/80 [00:00<00:08,  8.61it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.000145 | param_change: 1.691e-06
+  8%|▊         | 6/80 [00:00<00:08,  8.91it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 9.966e-05 | param_change: 1.132e-06
+  9%|▉         | 7/80 [00:00<00:07,  9.13it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.000227 | param_change: 3.368e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 9.918e-05 | param_change: 9.909e-07
+ 11%|█▏        | 9/80 [00:01<00:07,  9.72it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.000102 | param_change: 9.76e-07
+ 12%|█▎        | 10/80 [00:01<00:07,  9.73it/s]/home/scoralz/Desktop/Project/rmu/unlearn.py:70: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([1, 237, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+loss: 0.2988 | unlearn_loss: 0.2988 | retain_loss: 0.0005264 | param_change: 7.927e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0002251 | param_change: 4.411e-06
+ 15%|█▌        | 12/80 [00:01<00:06, 10.36it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001717 | param_change: 4.053e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001736 | param_change: 4.649e-06
+ 18%|█▊        | 14/80 [00:01<00:06, 10.64it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001135 | param_change: 2.116e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001411 | param_change: 1.192e-06
+ 20%|██        | 16/80 [00:01<00:05, 10.76it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001717 | param_change: 1.349e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001354 | param_change: 2.638e-06
+ 22%|██▎       | 18/80 [00:01<00:05, 10.82it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001745 | param_change: 1.237e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0003681 | param_change: 4.828e-06
+ 25%|██▌       | 20/80 [00:02<00:05, 10.74it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001345 | param_change: 1.162e-06
+/home/scoralz/Desktop/Project/rmu/unlearn.py:70: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([1, 166, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+loss: 0.4199 | unlearn_loss: 0.4199 | retain_loss: 0.0001221 | param_change: 1.207e-06
+ 28%|██▊       | 22/80 [00:02<00:05, 10.85it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001936 | param_change: 1.781e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001373 | param_change: 1.013e-06
+ 30%|███       | 24/80 [00:02<00:05, 10.73it/s]/home/scoralz/Desktop/Project/rmu/unlearn.py:70: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([1, 193, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+loss: 0.3633 | unlearn_loss: 0.3633 | retain_loss: 0.0001035 | param_change: 1.103e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001183 | param_change: 9.537e-07
+ 32%|███▎      | 26/80 [00:02<00:05, 10.71it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001411 | param_change: 1.17e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001044 | param_change: 1.065e-06
+ 35%|███▌      | 28/80 [00:02<00:04, 10.60it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0003166 | param_change: 5.484e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001163 | param_change: 8.084e-07
+ 38%|███▊      | 30/80 [00:03<00:04, 10.57it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001774 | param_change: 2.056e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001163 | param_change: 8.456e-07
+ 40%|████      | 32/80 [00:03<00:04, 10.47it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001111 | param_change: 9.276e-07
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0003986 | param_change: 3.874e-06
+ 42%|████▎     | 34/80 [00:03<00:04, 10.38it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001049 | param_change: 1.013e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0003624 | param_change: 7.451e-06
+ 45%|████▌     | 36/80 [00:03<00:05,  8.72it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001154 | param_change: 1.237e-06
+ 46%|████▋     | 37/80 [00:03<00:04,  8.79it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0003433 | param_change: 6.467e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001125 | param_change: 1.021e-06
+ 49%|████▉     | 39/80 [00:04<00:04,  9.12it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001307 | param_change: 1.147e-06
+ 50%|█████     | 40/80 [00:04<00:04,  9.22it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001478 | param_change: 1.319e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0002127 | param_change: 1.46e-06
+ 52%|█████▎    | 42/80 [00:04<00:03,  9.68it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0002556 | param_change: 4.381e-06
+loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0001035 | param_change: 1.065e-06
+ 55%|█████▌    | 44/80 [00:04<00:03, 10.10it/s]/home/scoralz/Desktop/Project/rmu/unlearn.py:70: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([1, 99, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+loss: 0.7109 | unlearn_loss: 0.7109 | retain_loss: 0.0009308 | param_change: 1.365e-05
+loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0001612 | param_change: 9.239e-07
+ 57%|█████▊    | 46/80 [00:04<00:03, 10.50it/s]/home/scoralz/Desktop/Project/rmu/unlearn.py:70: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([1, 138, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+loss: 0.5 | unlearn_loss: 0.5 | retain_loss: 0.0001392 | param_change: 9.537e-07
+/home/scoralz/Desktop/Project/rmu/unlearn.py:70: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([1, 210, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+loss: 0.334 | unlearn_loss: 0.334 | retain_loss: 0.0003757 | param_change: 7.51e-06
+ 60%|██████    | 48/80 [00:04<00:02, 10.79it/s]loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0001831 | param_change: 1.043e-06
+loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0001621 | param_change: 1.051e-06
+ 62%|██████▎   | 50/80 [00:05<00:02, 10.76it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001278 | param_change: 9.76e-07
+loss: 0.2793 | unlearn_loss: 0.2773 | retain_loss: 0.001595 | param_change: 1.836e-05
+ 65%|██████▌   | 52/80 [00:05<00:02, 10.84it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001678 | param_change: 8.121e-07
+loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0001554 | param_change: 9.611e-07
+ 68%|██████▊   | 54/80 [00:05<00:02, 10.62it/s]loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.000185 | param_change: 1.185e-06
+loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.000185 | param_change: 1.17e-06
+ 70%|███████   | 56/80 [00:05<00:02, 10.57it/s]/home/scoralz/Desktop/Project/rmu/unlearn.py:70: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([1, 251, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+loss: 0.2832 | unlearn_loss: 0.2812 | retain_loss: 0.001183 | param_change: 1.496e-05
+/home/scoralz/Desktop/Project/rmu/unlearn.py:70: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([1, 123, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+loss: 0.5703 | unlearn_loss: 0.5703 | retain_loss: 0.0002012 | param_change: 1.177e-06
+ 72%|███████▎  | 58/80 [00:05<00:02, 10.86it/s]loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0001307 | param_change: 9.164e-07
+loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0001383 | param_change: 1.043e-06
+ 75%|███████▌  | 60/80 [00:05<00:01, 10.75it/s]loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0001545 | param_change: 8.382e-07
+loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.000144 | param_change: 8.196e-07
+ 78%|███████▊  | 62/80 [00:06<00:01, 10.41it/s]/home/scoralz/Desktop/Project/rmu/unlearn.py:70: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([1, 236, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+loss: 0.2988 | unlearn_loss: 0.2988 | retain_loss: 0.0002069 | param_change: 1.051e-06
+loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0008659 | param_change: 9.656e-06
+ 80%|████████  | 64/80 [00:06<00:01, 10.62it/s]loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0001888 | param_change: 9.686e-07
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0002222 | param_change: 1.118e-06
+ 82%|████████▎ | 66/80 [00:06<00:01, 10.48it/s]loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.000351 | param_change: 1.676e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0009346 | param_change: 1.234e-05
+ 85%|████████▌ | 68/80 [00:06<00:01, 10.48it/s]loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0002499 | param_change: 1.214e-06
+loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0002632 | param_change: 1.289e-06
+ 88%|████████▊ | 70/80 [00:06<00:00, 10.32it/s]loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0003033 | param_change: 2.146e-06
+loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0004196 | param_change: 3.099e-06
+ 90%|█████████ | 72/80 [00:07<00:00, 10.55it/s]loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0005302 | param_change: 2.205e-06
+loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0003853 | param_change: 1.699e-06
+ 92%|█████████▎| 74/80 [00:07<00:00, 10.28it/s]loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0003014 | param_change: 1.252e-06
+loss: 0.2773 | unlearn_loss: 0.2773 | retain_loss: 0.0006294 | param_change: 2.965e-06
+ 95%|█████████▌| 76/80 [00:07<00:00, 10.21it/s]loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0003929 | param_change: 4.143e-06
+loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0003204 | param_change: 1.274e-06
+ 98%|█████████▊| 78/80 [00:07<00:00, 10.28it/s]loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0002632 | param_change: 1.505e-06
+loss: 0.2754 | unlearn_loss: 0.2754 | retain_loss: 0.0003262 | param_change: 4.262e-06
+100%|██████████| 80/80 [00:07<00:00, 10.29it/s]100%|██████████| 80/80 [00:07<00:00, 10.08it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.08s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.08s/it]
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  79%|███████▉  | 231/291 [00:00<00:00, 2252.93it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2537.77it/s]
+Replaced 73 tensors
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:41<00:00, 41.81s/it]Writing model shards: 100%|██████████| 1/1 [00:41<00:00, 41.81s/it]
+Saved model to models/llama_rmu_v2
