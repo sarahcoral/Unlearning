@@ -1,5 +1,11 @@
 tmux
+office
+hf upload scoral/unlearning /home/scoralz/Desktop/llmUnlearning/models_unlearned /mistral
+bibble
+hf upload scoral/unlearning /home/scrunkly/projects/Unlearning/models_unlearned /mistral
 
-hf upload scoral/unlearning /home/scoralz/Desktop/llmUnlearning/models_unlearned . /llama
 optional dry run:
-hf download scoral/unlearning --local-dir /home/scoralz/Desktop/llmUnlearning/models_unlearned --dry-run 
+office
+hf download scoral/unlearning --local-dir /home/scoralz/Desktop/llmUnlearning/models_unlearned --dry-run
+bibble
+hf download scoral/unlearning --local-dir /home/scrunkly/projects/Unlearning/models_unlearned --dry-run 
