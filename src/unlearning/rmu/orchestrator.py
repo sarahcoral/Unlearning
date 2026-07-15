@@ -9,7 +9,7 @@ forget_sets = [
 
 alphas = [100, 1000, 10000]
 lrates = ["1e-5"]
-max_lens = [8192, 4096, 2048, 1024] # cant handle: 10240, 12288, 16384, 24576, 32768
+max_lens = [8192, 4096, 2048, 1024, 512] # cant handle: 10240, 12288, 16384, 24576, 32768
 batch_sizes = [4, 2] # can handle batch size x max len =< 8192 
 unlearn_layers = [ 2, 1, 0] # num of earlier layers to unlearn
 unlearn_params = [ 0, 1, 2] # num of earlier mlp layers to unlearn, for mistral,llama is 6,5,4 qwen is 9,8,7
