@@ -20,15 +20,15 @@ mistral_path = snapshot_download("mistralai/Mistral-7B-Instruct-v0.3",
 print("done mistral")
 # Qwen
 
-qwen_path = snapshot_download("Qwen/Qwen2.5-7B-Instruct",
-                              local_dir=MODEL_DIR/"Qwen2.5-7B-Instruct",
-                              )
-print("done qwen")
+#qwen_path = snapshot_download("Qwen/Qwen2.5-7B-Instruct",
+#                              local_dir=MODEL_DIR/"Qwen2.5-7B-Instruct",
+#                              )
+#print("done qwen")
 # Llama 3
-llama_path = snapshot_download("meta-llama/Meta-Llama-3.1-8B-Instruct",
-                               local_dir=MODEL_DIR/"Meta-Llama-3.1-8B-Instruct",
-                               )
-print("done llama")
+#llama_path = snapshot_download("meta-llama/Meta-Llama-3.1-8B-Instruct",
+#                               local_dir=MODEL_DIR/"Meta-Llama-3.1-8B-Instruct",
+#                               )
+#print("done llama")
 # Mistral RMU Snapshot
 
 #mistralrmu_path  = snapshot_download("WhyTheMoon/Mistral-7B-Instruct-v0.3_RMU_Textbook-Cyber")
