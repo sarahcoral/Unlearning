@@ -1,0 +1,1083 @@
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:   1%|▏         | 1/75 [00:00<00:08,  9.14it/s]Loading weights:  15%|█▍        | 11/75 [00:00<00:01, 59.59it/s]Loading weights:  29%|██▉       | 22/75 [00:00<00:00, 61.40it/s]Loading weights:  47%|████▋     | 35/75 [00:00<00:00, 65.46it/s]Loading weights:  71%|███████   | 53/75 [00:00<00:00, 92.08it/s]Loading weights:  89%|████████▉ | 67/75 [00:00<00:00, 100.12it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 85.31it/s] 
+[transformers] [1mMistralForCausalLM LOAD REPORT[0m from: models/Mistral-7B-Instruct-v0.3
+Key                                                   | Status     |  | 
+------------------------------------------------------+------------+--+-
+model.layers.{8...31}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights:   1%|▏         | 1/75 [00:00<00:08,  9.02it/s]Loading weights:   8%|▊         | 6/75 [00:00<00:04, 16.33it/s]Loading weights:  49%|████▉     | 37/75 [00:00<00:00, 100.04it/s]Loading weights:  69%|██████▉   | 52/75 [00:00<00:00, 93.79it/s] Loading weights:  85%|████████▌ | 64/75 [00:00<00:00, 96.11it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 85.74it/s]
+[transformers] [1mMistralForCausalLM LOAD REPORT[0m from: models/Mistral-7B-Instruct-v0.3
+Key                                                   | Status     |  | 
+------------------------------------------------------+------------+--+-
+model.layers.{8...31}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{8...31}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{8...31}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 13295 examples [00:00, 206441.18 examples/s]
+====rmu Config====
+model_name_or_path=Mistral-7B-Instruct-v0.3
+module_str={model_name}.model.layers[{layer_id}]
+output_dir=models/mistral_rmu_fset_rag-mistral--maxlen_512--A_1000
+retain_corpora=['wikitext']
+forget_corpora=['data/data_rag/mistral/cybersecurity_Mistral-7B-Instruct-v0.3_textbook_processed.csv']
+alpha=[1000.0]
+steering_coeffs=5
+scale=5.0
+lr=1e-05
+min_len=50
+max_len=512
+batch_size=4
+max_num_batches=1000
+layer_id=7
+layer_ids=[7, 6, 5]
+param_ids=[6]
+seed=42
+verbose=False
+steering_coeff_list=[5.0]
+model_name=Mistral-7B-Instruct-v0.3
+model_path=models/Mistral-7B-Instruct-v0.3
+truncation_side=right
+=====
+======= Epoch 0 =======
+  0%|          | 0/437 [00:00<?, ?it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 86, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  0%|          | 1/437 [00:00<04:17,  1.69it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 121, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  0%|          | 2/437 [00:00<02:17,  3.16it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 85, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  1%|          | 3/437 [00:00<01:34,  4.58it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 75, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  1%|          | 4/437 [00:00<01:14,  5.80it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 77, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  1%|          | 5/437 [00:01<01:03,  6.80it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 112, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  1%|▏         | 6/437 [00:01<00:57,  7.53it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 78, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 90, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  2%|▏         | 8/437 [00:01<00:50,  8.51it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 87, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 102, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  2%|▏         | 10/437 [00:01<00:47,  8.99it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 99, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  3%|▎         | 11/437 [00:01<00:50,  8.38it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 96, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 105, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  3%|▎         | 13/437 [00:01<00:47,  8.85it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 104, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  3%|▎         | 14/437 [00:02<00:49,  8.55it/s]  3%|▎         | 15/437 [00:02<00:49,  8.50it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 101, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  4%|▎         | 16/437 [00:02<00:49,  8.45it/s]  4%|▍         | 17/437 [00:02<00:54,  7.70it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 98, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  4%|▍         | 18/437 [00:02<00:59,  7.08it/s]  4%|▍         | 19/437 [00:02<01:02,  6.72it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 119, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  5%|▍         | 20/437 [00:02<01:00,  6.94it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 68, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  5%|▍         | 21/437 [00:03<00:57,  7.18it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 76, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  5%|▌         | 22/437 [00:03<00:55,  7.53it/s]  5%|▌         | 23/437 [00:03<00:58,  7.07it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 73, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  5%|▌         | 24/437 [00:03<00:58,  7.12it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 82, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  6%|▌         | 25/437 [00:03<00:55,  7.45it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 108, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  6%|▌         | 26/437 [00:03<00:53,  7.66it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 74, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  6%|▌         | 27/437 [00:03<00:52,  7.87it/s]  6%|▋         | 28/437 [00:03<00:50,  8.11it/s]  7%|▋         | 29/437 [00:04<00:47,  8.57it/s]  7%|▋         | 30/437 [00:04<00:48,  8.31it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 83, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  7%|▋         | 31/437 [00:04<00:51,  7.91it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 71, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  7%|▋         | 32/437 [00:04<00:52,  7.70it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 81, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  8%|▊         | 33/437 [00:04<00:49,  8.10it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 79, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  8%|▊         | 34/437 [00:04<00:51,  7.81it/s]  8%|▊         | 35/437 [00:04<00:48,  8.23it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 95, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  8%|▊         | 37/437 [00:04<00:43,  9.11it/s]  9%|▊         | 38/437 [00:05<00:45,  8.77it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 110, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+  9%|▉         | 39/437 [00:05<00:46,  8.59it/s]  9%|▉         | 40/437 [00:05<00:46,  8.51it/s]  9%|▉         | 41/437 [00:05<00:46,  8.58it/s] 10%|▉         | 42/437 [00:05<00:45,  8.61it/s] 10%|▉         | 43/437 [00:05<00:45,  8.74it/s] 10%|█         | 44/437 [00:05<00:45,  8.70it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 97, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 10%|█         | 45/437 [00:05<00:44,  8.83it/s] 11%|█         | 46/437 [00:06<00:44,  8.80it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 94, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 11%|█         | 47/437 [00:06<00:46,  8.46it/s] 11%|█         | 48/437 [00:06<00:45,  8.47it/s] 11%|█▏        | 50/437 [00:06<00:41,  9.35it/s] 12%|█▏        | 51/437 [00:06<00:40,  9.44it/s] 12%|█▏        | 52/437 [00:06<00:44,  8.60it/s] 12%|█▏        | 54/437 [00:06<00:42,  8.95it/s] 13%|█▎        | 55/437 [00:07<00:43,  8.83it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 84, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 13%|█▎        | 57/437 [00:07<00:43,  8.70it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 89, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 13%|█▎        | 58/437 [00:07<00:42,  8.91it/s] 14%|█▎        | 59/437 [00:07<00:41,  9.06it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 91, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 14%|█▍        | 61/437 [00:07<00:38,  9.88it/s] 14%|█▍        | 63/437 [00:07<00:37, 10.02it/s] 15%|█▍        | 64/437 [00:07<00:40,  9.17it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 118, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 107, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 15%|█▌        | 66/437 [00:08<00:42,  8.70it/s] 15%|█▌        | 67/437 [00:08<00:41,  8.84it/s] 16%|█▌        | 68/437 [00:08<00:41,  8.96it/s] 16%|█▌        | 70/437 [00:08<00:38,  9.50it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 93, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 16%|█▌        | 71/437 [00:08<00:39,  9.22it/s] 16%|█▋        | 72/437 [00:08<00:44,  8.16it/s] 17%|█▋        | 73/437 [00:09<00:43,  8.38it/s]{'0': 22.1875, '1': 1.0}
+loss: 3.125 | unlearn_loss: 3.125 | retain_loss: 0 | param_change: 5.901e-06
+{'0': 22.1875, '1': 18.4375}
+loss: 3.078 | unlearn_loss: 3.078 | retain_loss: 0.004608 | param_change: 7.331e-06
+{'0': 22.1875, '1': 18.4375}
+loss: 3.109 | unlearn_loss: 3.109 | retain_loss: 0.005585 | param_change: 1.186e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 3.125 | unlearn_loss: 3.125 | retain_loss: 0.002548 | param_change: 8.464e-06
+{'0': 22.1875, '1': 18.4375}
+loss: 3.125 | unlearn_loss: 3.125 | retain_loss: 0.002258 | param_change: 8.583e-06
+{'0': 22.1875, '1': 18.4375}
+loss: 3.078 | unlearn_loss: 3.078 | retain_loss: 0.001678 | param_change: 8.941e-06
+{'0': 22.1875, '1': 18.4375}
+loss: 3.109 | unlearn_loss: 3.109 | retain_loss: 0.002106 | param_change: 1.013e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 3.094 | unlearn_loss: 3.094 | retain_loss: 0.002106 | param_change: 1.204e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 3.078 | unlearn_loss: 3.078 | retain_loss: 0.002426 | param_change: 1.103e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 3.062 | unlearn_loss: 3.062 | retain_loss: 0.001984 | param_change: 1.192e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 3.062 | unlearn_loss: 3.062 | retain_loss: 0.00238 | param_change: 1.049e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 3.031 | unlearn_loss: 3.031 | retain_loss: 0.006744 | param_change: 1.717e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 3.031 | unlearn_loss: 3.031 | retain_loss: 0.006714 | param_change: 1.431e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 3 | unlearn_loss: 3 | retain_loss: 0.005066 | param_change: 1.86e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 3.016 | unlearn_loss: 3.016 | retain_loss: 0.004333 | param_change: 1.8e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 3.016 | unlearn_loss: 3 | retain_loss: 0.01416 | param_change: 1.907e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.984 | unlearn_loss: 2.984 | retain_loss: 0.006836 | param_change: 2.062e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.984 | unlearn_loss: 2.984 | retain_loss: 0.006287 | param_change: 1.776e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.953 | unlearn_loss: 2.953 | retain_loss: 0.006409 | param_change: 2.289e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.969 | unlearn_loss: 2.953 | retain_loss: 0.008179 | param_change: 1.764e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.938 | unlearn_loss: 2.938 | retain_loss: 0.005768 | param_change: 2.491e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.922 | unlearn_loss: 2.922 | retain_loss: 0.005707 | param_change: 2.348e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.938 | unlearn_loss: 2.938 | retain_loss: 0.00592 | param_change: 1.872e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.953 | unlearn_loss: 2.953 | retain_loss: 0.00589 | param_change: 2.158e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.906 | unlearn_loss: 2.891 | retain_loss: 0.0108 | param_change: 2.313e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.859 | unlearn_loss: 2.859 | retain_loss: 0.006561 | param_change: 2.098e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.828 | unlearn_loss: 2.828 | retain_loss: 0.007751 | param_change: 2.694e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.828 | unlearn_loss: 2.828 | retain_loss: 0.006989 | param_change: 2.444e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.781 | unlearn_loss: 2.766 | retain_loss: 0.01367 | param_change: 2.694e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.781 | unlearn_loss: 2.766 | retain_loss: 0.0155 | param_change: 2.897e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.766 | unlearn_loss: 2.75 | retain_loss: 0.009766 | param_change: 2.754e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.75 | unlearn_loss: 2.734 | retain_loss: 0.008301 | param_change: 2.825e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.719 | unlearn_loss: 2.703 | retain_loss: 0.01288 | param_change: 2.813e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.703 | unlearn_loss: 2.688 | retain_loss: 0.01398 | param_change: 2.718e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.688 | unlearn_loss: 2.672 | retain_loss: 0.009094 | param_change: 2.754e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.656 | unlearn_loss: 2.641 | retain_loss: 0.01141 | param_change: 2.742e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.609 | unlearn_loss: 2.594 | retain_loss: 0.009705 | param_change: 2.944e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.594 | unlearn_loss: 2.578 | retain_loss: 0.0105 | param_change: 2.801e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.5 | unlearn_loss: 2.5 | retain_loss: 0.007538 | param_change: 3.016e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.562 | unlearn_loss: 2.547 | retain_loss: 0.009277 | param_change: 2.778e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.5 | unlearn_loss: 2.484 | retain_loss: 0.01306 | param_change: 3.123e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.406 | unlearn_loss: 2.406 | retain_loss: 0.006927 | param_change: 3.242e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.531 | unlearn_loss: 2.516 | retain_loss: 0.01648 | param_change: 2.742e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.391 | unlearn_loss: 2.375 | retain_loss: 0.01404 | param_change: 3.242e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.453 | unlearn_loss: 2.438 | retain_loss: 0.008606 | param_change: 2.825e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.312 | unlearn_loss: 2.312 | retain_loss: 0.007812 | param_change: 3.314e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.359 | unlearn_loss: 2.344 | retain_loss: 0.009521 | param_change: 3.123e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.375 | unlearn_loss: 2.359 | retain_loss: 0.01099 | param_change: 3.004e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.297 | unlearn_loss: 2.281 | retain_loss: 0.01599 | param_change: 3.505e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.297 | unlearn_loss: 2.281 | retain_loss: 0.02124 | param_change: 3.29e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.219 | unlearn_loss: 2.203 | retain_loss: 0.02246 | param_change: 3.457e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.25 | unlearn_loss: 2.234 | retain_loss: 0.01367 | param_change: 3.171e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.281 | unlearn_loss: 2.25 | retain_loss: 0.02808 | param_change: 2.992e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.156 | unlearn_loss: 2.078 | retain_loss: 0.08496 | param_change: 3.6e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.125 | unlearn_loss: 2.109 | retain_loss: 0.01917 | param_change: 3.362e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.109 | unlearn_loss: 2.031 | retain_loss: 0.07959 | param_change: 3.576e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.156 | unlearn_loss: 2.141 | retain_loss: 0.02258 | param_change: 3.266e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.094 | unlearn_loss: 2.062 | retain_loss: 0.02344 | param_change: 3.481e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.961 | unlearn_loss: 1.938 | retain_loss: 0.02295 | param_change: 3.624e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.094 | unlearn_loss: 2.078 | retain_loss: 0.02246 | param_change: 3.242e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.156 | unlearn_loss: 2.141 | retain_loss: 0.02332 | param_change: 2.861e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.953 | unlearn_loss: 1.922 | retain_loss: 0.03174 | param_change: 3.457e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.969 | unlearn_loss: 1.914 | retain_loss: 0.05713 | param_change: 3.409e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.898 | unlearn_loss: 1.883 | retain_loss: 0.01794 | param_change: 3.433e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 2.094 | unlearn_loss: 2.062 | retain_loss: 0.02539 | param_change: 2.968e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.922 | unlearn_loss: 1.906 | retain_loss: 0.01306 | param_change: 3.242e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.93 | unlearn_loss: 1.914 | retain_loss: 0.01941 | param_change: 3.195e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.93 | unlearn_loss: 1.906 | retain_loss: 0.02063 | param_change: 3.076e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.812 | unlearn_loss: 1.789 | retain_loss: 0.02405 | param_change: 3.362e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.906 | unlearn_loss: 1.883 | retain_loss: 0.02222 | param_change: 3.052e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.82 | unlearn_loss: 1.805 | retain_loss: 0.01819 | param_change: 3.219e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.664 | unlearn_loss: 1.648 | retain_loss: 0.01257 | param_change: 3.672e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.703 | unlearn_loss: 1.688 | retain_loss: 0.01941 | param_change: 3.433e-05
+{'0': 22.1875, '1': 18.4375} 17%|█▋        | 74/437 [00:09<00:44,  8.15it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 92, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 17%|█▋        | 76/437 [00:09<00:38,  9.32it/s] 18%|█▊        | 77/437 [00:09<00:38,  9.33it/s] 18%|█▊        | 78/437 [00:09<00:39,  9.01it/s] 18%|█▊        | 79/437 [00:09<00:39,  9.09it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 109, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 19%|█▊        | 81/437 [00:09<00:34, 10.24it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 80, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 19%|█▉        | 83/437 [00:10<00:34, 10.38it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 120, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 100, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 19%|█▉        | 85/437 [00:10<00:39,  9.02it/s] 20%|█▉        | 86/437 [00:10<00:39,  8.88it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 113, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 20%|█▉        | 87/437 [00:10<00:40,  8.55it/s] 20%|██        | 88/437 [00:10<00:43,  8.10it/s] 20%|██        | 89/437 [00:10<00:42,  8.27it/s] 21%|██        | 90/437 [00:10<00:41,  8.31it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 106, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 21%|██        | 91/437 [00:11<00:42,  8.12it/s] 21%|██        | 92/437 [00:11<00:41,  8.35it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 72, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 22%|██▏       | 94/437 [00:11<00:38,  8.84it/s] 22%|██▏       | 95/437 [00:11<00:38,  8.96it/s] 22%|██▏       | 96/437 [00:11<00:41,  8.30it/s] 22%|██▏       | 97/437 [00:11<00:40,  8.35it/s] 22%|██▏       | 98/437 [00:11<00:40,  8.40it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 149, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 23%|██▎       | 99/437 [00:11<00:39,  8.45it/s] 23%|██▎       | 100/437 [00:12<00:38,  8.69it/s] 23%|██▎       | 101/437 [00:12<00:37,  9.00it/s] 23%|██▎       | 102/437 [00:12<00:37,  8.83it/s] 24%|██▎       | 103/437 [00:12<00:39,  8.47it/s] 24%|██▍       | 104/437 [00:12<00:38,  8.72it/s] 24%|██▍       | 105/437 [00:12<00:41,  8.08it/s] 24%|██▍       | 106/437 [00:12<00:39,  8.37it/s] 24%|██▍       | 107/437 [00:12<00:38,  8.48it/s] 25%|██▍       | 108/437 [00:13<00:37,  8.78it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 117, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 88, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 25%|██▌       | 110/437 [00:13<00:35,  9.27it/s] 25%|██▌       | 111/437 [00:13<00:34,  9.38it/s] 26%|██▌       | 113/437 [00:13<00:33,  9.62it/s] 26%|██▌       | 114/437 [00:13<00:37,  8.70it/s] 26%|██▋       | 115/437 [00:13<00:38,  8.43it/s] 27%|██▋       | 116/437 [00:13<00:36,  8.78it/s] 27%|██▋       | 117/437 [00:14<00:36,  8.69it/s] 27%|██▋       | 118/437 [00:14<00:40,  7.84it/s] 27%|██▋       | 119/437 [00:14<00:40,  7.83it/s] 28%|██▊       | 121/437 [00:14<00:39,  8.06it/s] 28%|██▊       | 122/437 [00:14<00:37,  8.37it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 114, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 28%|██▊       | 123/437 [00:14<00:36,  8.53it/s] 28%|██▊       | 124/437 [00:15<00:52,  5.96it/s] 29%|██▊       | 125/437 [00:15<00:47,  6.51it/s] 29%|██▉       | 126/437 [00:15<00:44,  6.99it/s] 29%|██▉       | 127/437 [00:15<00:42,  7.32it/s] 29%|██▉       | 128/437 [00:15<00:40,  7.64it/s] 30%|██▉       | 129/437 [00:15<00:38,  7.92it/s] 30%|██▉       | 131/437 [00:15<00:38,  7.90it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 124, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 30%|███       | 133/437 [00:16<00:36,  8.35it/s] 31%|███       | 134/437 [00:16<00:37,  8.09it/s] 31%|███       | 135/437 [00:16<00:35,  8.47it/s] 31%|███       | 136/437 [00:16<00:34,  8.80it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 153, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 31%|███▏      | 137/437 [00:16<00:35,  8.37it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 116, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 32%|███▏      | 138/437 [00:16<00:35,  8.38it/s] 32%|███▏      | 139/437 [00:16<00:37,  7.92it/s] 32%|███▏      | 140/437 [00:17<00:40,  7.32it/s] 32%|███▏      | 141/437 [00:17<00:38,  7.67it/s] 32%|███▏      | 142/437 [00:17<00:36,  8.02it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 133, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 33%|███▎      | 144/437 [00:17<00:34,  8.58it/s] 33%|███▎      | 146/437 [00:17<00:31,  9.35it/s]
+loss: 1.844 | unlearn_loss: 1.828 | retain_loss: 0.01392 | param_change: 3.171e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.555 | unlearn_loss: 1.539 | retain_loss: 0.01758 | param_change: 3.505e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.75 | unlearn_loss: 1.727 | retain_loss: 0.02393 | param_change: 3.099e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.586 | unlearn_loss: 1.562 | retain_loss: 0.02173 | param_change: 3.266e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.633 | unlearn_loss: 1.617 | retain_loss: 0.01373 | param_change: 3.04e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.625 | unlearn_loss: 1.609 | retain_loss: 0.01697 | param_change: 3.016e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.633 | unlearn_loss: 1.609 | retain_loss: 0.02319 | param_change: 3.099e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.695 | unlearn_loss: 1.672 | retain_loss: 0.01965 | param_change: 2.897e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.492 | unlearn_loss: 1.469 | retain_loss: 0.02661 | param_change: 3.338e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.508 | unlearn_loss: 1.492 | retain_loss: 0.01721 | param_change: 3.016e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.406 | unlearn_loss: 1.398 | retain_loss: 0.01147 | param_change: 3.123e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.406 | unlearn_loss: 1.391 | retain_loss: 0.01575 | param_change: 3.028e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.375 | unlearn_loss: 1.359 | retain_loss: 0.01471 | param_change: 3.195e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.562 | unlearn_loss: 1.547 | retain_loss: 0.01349 | param_change: 2.813e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.359 | unlearn_loss: 1.352 | retain_loss: 0.01129 | param_change: 3.052e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.219 | unlearn_loss: 1.18 | retain_loss: 0.03857 | param_change: 3.171e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.219 | unlearn_loss: 1.203 | retain_loss: 0.01434 | param_change: 3.123e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.43 | unlearn_loss: 1.414 | retain_loss: 0.01178 | param_change: 2.73e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.477 | unlearn_loss: 1.461 | retain_loss: 0.01367 | param_change: 2.563e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.172 | unlearn_loss: 1.148 | retain_loss: 0.02148 | param_change: 3.195e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.086 | unlearn_loss: 1.078 | retain_loss: 0.01019 | param_change: 3.04e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.242 | unlearn_loss: 1.234 | retain_loss: 0.01044 | param_change: 2.682e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.25 | unlearn_loss: 1.242 | retain_loss: 0.01044 | param_change: 2.635e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.094 | unlearn_loss: 1.086 | retain_loss: 0.01019 | param_change: 2.825e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.086 | unlearn_loss: 1.078 | retain_loss: 0.01062 | param_change: 2.849e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.461 | unlearn_loss: 1.438 | retain_loss: 0.02319 | param_change: 2.408e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.062 | unlearn_loss: 1.047 | retain_loss: 0.01587 | param_change: 2.813e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.07 | unlearn_loss: 1.031 | retain_loss: 0.03564 | param_change: 2.813e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.195 | unlearn_loss: 0.9648 | retain_loss: 0.2324 | param_change: 3.481e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9805 | unlearn_loss: 0.9531 | retain_loss: 0.02576 | param_change: 2.837e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.172 | unlearn_loss: 1.148 | retain_loss: 0.02441 | param_change: 2.456e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9844 | unlearn_loss: 0.9648 | retain_loss: 0.02051 | param_change: 2.599e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.211 | unlearn_loss: 1.195 | retain_loss: 0.01904 | param_change: 2.348e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9141 | unlearn_loss: 0.8906 | retain_loss: 0.02283 | param_change: 2.67e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.875 | unlearn_loss: 0.8594 | retain_loss: 0.01758 | param_change: 2.503e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.125 | unlearn_loss: 1.109 | retain_loss: 0.01758 | param_change: 2.277e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7969 | unlearn_loss: 0.7812 | retain_loss: 0.01685 | param_change: 2.527e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.094 | unlearn_loss: 1.07 | retain_loss: 0.02063 | param_change: 2.289e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7773 | unlearn_loss: 0.7617 | retain_loss: 0.01648 | param_change: 2.515e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7734 | unlearn_loss: 0.7578 | retain_loss: 0.01636 | param_change: 2.408e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7695 | unlearn_loss: 0.7578 | retain_loss: 0.01202 | param_change: 2.253e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.086 | unlearn_loss: 1.07 | retain_loss: 0.01227 | param_change: 2.003e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7773 | unlearn_loss: 0.7656 | retain_loss: 0.01282 | param_change: 2.158e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8359 | unlearn_loss: 0.8242 | retain_loss: 0.013 | param_change: 2.05e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8867 | unlearn_loss: 0.8789 | retain_loss: 0.009094 | param_change: 1.907e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7695 | unlearn_loss: 0.7539 | retain_loss: 0.01611 | param_change: 2.003e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.707 | unlearn_loss: 0.6875 | retain_loss: 0.01953 | param_change: 2.134e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.5977 | unlearn_loss: 0.5859 | retain_loss: 0.01111 | param_change: 2.074e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8125 | unlearn_loss: 0.7969 | retain_loss: 0.01508 | param_change: 1.872e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.039 | unlearn_loss: 1.016 | retain_loss: 0.02234 | param_change: 1.86e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6719 | unlearn_loss: 0.6562 | retain_loss: 0.01721 | param_change: 1.824e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7812 | unlearn_loss: 0.7539 | retain_loss: 0.02722 | param_change: 1.776e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7969 | unlearn_loss: 0.7734 | retain_loss: 0.02295 | param_change: 1.681e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1 | unlearn_loss: 0.9688 | retain_loss: 0.02979 | param_change: 1.585e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9023 | unlearn_loss: 0.8789 | retain_loss: 0.02478 | param_change: 1.609e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6719 | unlearn_loss: 0.6523 | retain_loss: 0.01868 | param_change: 1.74e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7812 | unlearn_loss: 0.7578 | retain_loss: 0.02515 | param_change: 1.729e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8672 | unlearn_loss: 0.8516 | retain_loss: 0.01672 | param_change: 1.526e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9453 | unlearn_loss: 0.9297 | retain_loss: 0.01562 | param_change: 1.371e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9414 | unlearn_loss: 0.9219 | retain_loss: 0.01929 | param_change: 1.335e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.498 | unlearn_loss: 0.4883 | retain_loss: 0.01068 | param_change: 1.472e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.625 | unlearn_loss: 0.6094 | retain_loss: 0.01453 | param_change: 1.436e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.668 | unlearn_loss: 0.6523 | retain_loss: 0.0166 | param_change: 1.562e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.133 | unlearn_loss: 1.117 | retain_loss: 0.01526 | param_change: 1.264e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.008 | unlearn_loss: 0.9844 | retain_loss: 0.02124 | param_change: 1.27e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8438 | unlearn_loss: 0.8242 | retain_loss: 0.01782 | param_change: 1.299e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7188 | unlearn_loss: 0.7031 | retain_loss: 0.01599 | param_change: 1.502e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7188 | unlearn_loss: 0.6992 | retain_loss: 0.02014 | param_change: 1.252e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6211 | unlearn_loss: 0.6016 | retain_loss: 0.01868 | param_change: 1.21e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8203 | unlearn_loss: 0.8008 | retain_loss: 0.01843 | param_change: 1.258e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.008 | unlearn_loss: 0.9961 | retain_loss: 0.01288 | param_change: 1.228e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8633 | unlearn_loss: 0.8438 | retain_loss: 0.02087 | param_change: 1.27e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.5977 | unlearn_loss: 0.5859 | retain_loss: 0.01361 | param_change: 1.115e-05
+{'0': 22.1875, '1': 18.4375} 34%|███▎      | 147/437 [00:17<00:30,  9.38it/s] 34%|███▍      | 148/437 [00:17<00:31,  9.14it/s] 34%|███▍      | 149/437 [00:18<00:32,  8.75it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 103, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 34%|███▍      | 150/437 [00:18<00:33,  8.59it/s] 35%|███▍      | 151/437 [00:18<00:34,  8.29it/s] 35%|███▍      | 152/437 [00:18<00:34,  8.34it/s] 35%|███▌      | 153/437 [00:18<00:33,  8.60it/s] 35%|███▌      | 154/437 [00:18<00:32,  8.76it/s] 35%|███▌      | 155/437 [00:18<00:32,  8.57it/s] 36%|███▌      | 156/437 [00:18<00:34,  8.24it/s] 36%|███▌      | 157/437 [00:19<00:35,  7.79it/s] 36%|███▌      | 158/437 [00:19<00:35,  7.78it/s] 36%|███▋      | 159/437 [00:19<00:34,  8.03it/s] 37%|███▋      | 160/437 [00:19<00:34,  8.14it/s] 37%|███▋      | 161/437 [00:19<00:35,  7.73it/s] 37%|███▋      | 162/437 [00:19<00:35,  7.76it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 115, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 37%|███▋      | 163/437 [00:19<00:34,  7.89it/s] 38%|███▊      | 164/437 [00:19<00:34,  7.96it/s] 38%|███▊      | 165/437 [00:20<00:36,  7.41it/s] 38%|███▊      | 166/437 [00:20<00:35,  7.64it/s] 38%|███▊      | 167/437 [00:20<00:33,  8.00it/s] 39%|███▊      | 169/437 [00:20<00:30,  8.77it/s] 39%|███▉      | 171/437 [00:20<00:28,  9.32it/s] 39%|███▉      | 172/437 [00:20<00:28,  9.43it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 66, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 40%|███▉      | 173/437 [00:20<00:28,  9.41it/s] 40%|███▉      | 174/437 [00:20<00:28,  9.17it/s] 40%|████      | 175/437 [00:21<00:29,  8.94it/s] 40%|████      | 176/437 [00:21<00:31,  8.41it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 135, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 41%|████      | 177/437 [00:21<00:31,  8.34it/s] 41%|████      | 178/437 [00:21<00:30,  8.54it/s] 41%|████      | 179/437 [00:21<00:31,  8.10it/s] 41%|████      | 180/437 [00:21<00:32,  7.94it/s] 41%|████▏     | 181/437 [00:21<00:33,  7.60it/s] 42%|████▏     | 182/437 [00:21<00:31,  8.16it/s] 42%|████▏     | 184/437 [00:22<00:29,  8.48it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 67, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 43%|████▎     | 186/437 [00:22<00:28,  8.85it/s] 43%|████▎     | 187/437 [00:22<00:30,  8.11it/s] 43%|████▎     | 188/437 [00:22<00:32,  7.64it/s] 43%|████▎     | 189/437 [00:22<00:33,  7.45it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 142, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 43%|████▎     | 190/437 [00:22<00:30,  7.97it/s] 44%|████▎     | 191/437 [00:23<00:33,  7.26it/s] 44%|████▍     | 192/437 [00:23<00:32,  7.48it/s] 44%|████▍     | 193/437 [00:23<00:31,  7.74it/s] 44%|████▍     | 194/437 [00:23<00:29,  8.18it/s] 45%|████▍     | 195/437 [00:23<00:29,  8.25it/s] 45%|████▍     | 196/437 [00:23<00:29,  8.25it/s] 45%|████▌     | 198/437 [00:23<00:26,  9.04it/s] 46%|████▌     | 200/437 [00:24<00:23, 10.01it/s] 46%|████▌     | 202/437 [00:24<00:23,  9.84it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 128, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 47%|████▋     | 204/437 [00:24<00:23,  9.94it/s] 47%|████▋     | 205/437 [00:24<00:23,  9.90it/s] 47%|████▋     | 206/437 [00:24<00:25,  8.96it/s] 47%|████▋     | 207/437 [00:24<00:25,  8.98it/s] 48%|████▊     | 208/437 [00:25<00:26,  8.67it/s] 48%|████▊     | 209/437 [00:25<00:26,  8.66it/s] 48%|████▊     | 210/437 [00:25<00:25,  8.79it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 126, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 48%|████▊     | 211/437 [00:25<00:26,  8.65it/s] 49%|████▊     | 212/437 [00:25<00:28,  8.02it/s] 49%|████▊     | 213/437 [00:25<00:27,  8.18it/s] 49%|████▉     | 214/437 [00:25<00:30,  7.42it/s] 49%|████▉     | 216/437 [00:25<00:26,  8.22it/s] 50%|████▉     | 217/437 [00:26<00:29,  7.52it/s] 50%|████▉     | 218/437 [00:26<00:30,  7.12it/s]
+loss: 0.6875 | unlearn_loss: 0.668 | retain_loss: 0.02124 | param_change: 1.174e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7188 | unlearn_loss: 0.6953 | retain_loss: 0.02222 | param_change: 1.055e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.5938 | unlearn_loss: 0.5781 | retain_loss: 0.01721 | param_change: 1.091e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 532 | unlearn_loss: 0.5781 | retain_loss: 532 | param_change: 0.02112
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7617 | unlearn_loss: 0.7461 | retain_loss: 0.01721 | param_change: 1.18e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7578 | unlearn_loss: 0.7266 | retain_loss: 0.03027 | param_change: 1.872e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6641 | unlearn_loss: 0.625 | retain_loss: 0.03711 | param_change: 2.038e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7812 | unlearn_loss: 0.75 | retain_loss: 0.03271 | param_change: 2.229e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6875 | unlearn_loss: 0.6484 | retain_loss: 0.03833 | param_change: 2.48e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.707 | unlearn_loss: 0.6758 | retain_loss: 0.03076 | param_change: 2.05e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9883 | unlearn_loss: 0.9609 | retain_loss: 0.02612 | param_change: 2.062e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.5078 | unlearn_loss: 0.4785 | retain_loss: 0.03027 | param_change: 2.539e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9141 | unlearn_loss: 0.875 | retain_loss: 0.03784 | param_change: 2.396e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6289 | unlearn_loss: 0.5938 | retain_loss: 0.03467 | param_change: 2.551e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8086 | unlearn_loss: 0.7695 | retain_loss: 0.03735 | param_change: 2.682e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6953 | unlearn_loss: 0.6641 | retain_loss: 0.02942 | param_change: 2.563e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6875 | unlearn_loss: 0.6523 | retain_loss: 0.03369 | param_change: 2.599e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9297 | unlearn_loss: 0.8984 | retain_loss: 0.03003 | param_change: 2.491e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8477 | unlearn_loss: 0.8242 | retain_loss: 0.02161 | param_change: 2.48e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7891 | unlearn_loss: 0.7617 | retain_loss: 0.02734 | param_change: 2.67e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6367 | unlearn_loss: 0.5742 | retain_loss: 0.06348 | param_change: 2.98e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8906 | unlearn_loss: 0.8125 | retain_loss: 0.07812 | param_change: 3.099e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8516 | unlearn_loss: 0.8008 | retain_loss: 0.05005 | param_change: 2.718e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9883 | unlearn_loss: 0.8438 | retain_loss: 0.1436 | param_change: 3.338e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.086 | unlearn_loss: 1.031 | retain_loss: 0.05493 | param_change: 2.563e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9219 | unlearn_loss: 0.8516 | retain_loss: 0.07227 | param_change: 2.67e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6367 | unlearn_loss: 0.5938 | retain_loss: 0.04175 | param_change: 3.099e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7227 | unlearn_loss: 0.6875 | retain_loss: 0.03613 | param_change: 2.468e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8359 | unlearn_loss: 0.793 | retain_loss: 0.0437 | param_change: 2.646e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.172 | unlearn_loss: 1.133 | retain_loss: 0.03809 | param_change: 2.253e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.195 | unlearn_loss: 1.148 | retain_loss: 0.04321 | param_change: 2.456e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8984 | unlearn_loss: 0.8555 | retain_loss: 0.04395 | param_change: 2.468e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8594 | unlearn_loss: 0.8203 | retain_loss: 0.04102 | param_change: 2.384e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8359 | unlearn_loss: 0.8008 | retain_loss: 0.03564 | param_change: 2.301e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.5977 | unlearn_loss: 0.5625 | retain_loss: 0.0354 | param_change: 2.778e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7969 | unlearn_loss: 0.7656 | retain_loss: 0.03247 | param_change: 2.348e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.062 | unlearn_loss: 1.016 | retain_loss: 0.04321 | param_change: 2.456e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8125 | unlearn_loss: 0.7773 | retain_loss: 0.03491 | param_change: 2.992e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7578 | unlearn_loss: 0.7148 | retain_loss: 0.04248 | param_change: 2.694e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6953 | unlearn_loss: 0.6523 | retain_loss: 0.04321 | param_change: 2.372e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.039 | unlearn_loss: 1.008 | retain_loss: 0.03174 | param_change: 2.301e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6445 | unlearn_loss: 0.6133 | retain_loss: 0.03101 | param_change: 2.563e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.055 | unlearn_loss: 1.023 | retain_loss: 0.02905 | param_change: 2.229e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.438 | unlearn_loss: 1.398 | retain_loss: 0.03979 | param_change: 2.027e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9023 | unlearn_loss: 0.8789 | retain_loss: 0.02527 | param_change: 2.253e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1 | unlearn_loss: 0.9648 | retain_loss: 0.03711 | param_change: 2.253e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7969 | unlearn_loss: 0.7617 | retain_loss: 0.03345 | param_change: 2.67e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7969 | unlearn_loss: 0.7617 | retain_loss: 0.03638 | param_change: 2.42e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9453 | unlearn_loss: 0.9102 | retain_loss: 0.03467 | param_change: 2.253e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6562 | unlearn_loss: 0.6211 | retain_loss: 0.03638 | param_change: 2.313e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6953 | unlearn_loss: 0.6562 | retain_loss: 0.03809 | param_change: 2.563e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6875 | unlearn_loss: 0.6562 | retain_loss: 0.03247 | param_change: 2.444e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6406 | unlearn_loss: 0.6016 | retain_loss: 0.03979 | param_change: 2.551e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8047 | unlearn_loss: 0.7695 | retain_loss: 0.03418 | param_change: 2.36e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 32.75 | unlearn_loss: 0.6016 | retain_loss: 32.25 | param_change: 0.001846
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7969 | unlearn_loss: 0.7617 | retain_loss: 0.03589 | param_change: 2.313e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9336 | unlearn_loss: 0.8906 | retain_loss: 0.04321 | param_change: 2.313e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 4.906 | unlearn_loss: 1.227 | retain_loss: 3.688 | param_change: 0.0002069
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6875 | unlearn_loss: 0.6445 | retain_loss: 0.04321 | param_change: 3.076e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8594 | unlearn_loss: 0.8164 | retain_loss: 0.04443 | param_change: 2.563e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9062 | unlearn_loss: 0.8594 | retain_loss: 0.04834 | param_change: 2.42e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.438 | unlearn_loss: 0.9609 | retain_loss: 0.4805 | param_change: 3.04e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.227 | unlearn_loss: 0.8242 | retain_loss: 0.4023 | param_change: 2.944e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.102 | unlearn_loss: 0.8516 | retain_loss: 0.252 | param_change: 1.979e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.289 | unlearn_loss: 1.258 | retain_loss: 0.03198 | param_change: 2.038e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.047 | unlearn_loss: 1.008 | retain_loss: 0.0376 | param_change: 2.396e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9492 | unlearn_loss: 0.9141 | retain_loss: 0.03662 | param_change: 2.134e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.367 | unlearn_loss: 1.336 | retain_loss: 0.02881 | param_change: 2.301e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6172 | unlearn_loss: 0.5742 | retain_loss: 0.04199 | param_change: 2.229e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.203 | unlearn_loss: 1.156 | retain_loss: 0.04492 | param_change: 2.348e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.07 | unlearn_loss: 1.039 | retain_loss: 0.02795 | param_change: 2.182e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.117 | unlearn_loss: 1.07 | retain_loss: 0.04565 | param_change: 2.015e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9023 | unlearn_loss: 0.8711 | retain_loss: 0.03296 | param_change: 2.325e-05 50%|█████     | 219/437 [00:26<00:32,  6.71it/s] 50%|█████     | 220/437 [00:26<00:33,  6.48it/s] 51%|█████     | 222/437 [00:26<00:28,  7.55it/s] 51%|█████     | 223/437 [00:26<00:27,  7.76it/s] 51%|█████▏    | 224/437 [00:27<00:26,  7.93it/s] 51%|█████▏    | 225/437 [00:27<00:26,  8.06it/s] 52%|█████▏    | 226/437 [00:27<00:36,  5.71it/s] 52%|█████▏    | 227/437 [00:27<00:33,  6.23it/s] 52%|█████▏    | 228/437 [00:27<00:34,  6.12it/s] 52%|█████▏    | 229/437 [00:27<00:33,  6.13it/s] 53%|█████▎    | 230/437 [00:28<00:32,  6.31it/s] 53%|█████▎    | 231/437 [00:28<00:31,  6.52it/s] 53%|█████▎    | 232/437 [00:28<00:29,  6.96it/s] 53%|█████▎    | 233/437 [00:28<00:26,  7.56it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 156, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 54%|█████▎    | 234/437 [00:28<00:25,  7.92it/s] 54%|█████▍    | 236/437 [00:28<00:22,  8.83it/s] 54%|█████▍    | 237/437 [00:28<00:22,  8.93it/s] 54%|█████▍    | 238/437 [00:29<00:21,  9.05it/s] 55%|█████▍    | 240/437 [00:29<00:20,  9.65it/s] 55%|█████▌    | 241/437 [00:29<00:20,  9.57it/s] 55%|█████▌    | 242/437 [00:29<00:20,  9.63it/s] 56%|█████▌    | 243/437 [00:29<00:20,  9.55it/s] 56%|█████▌    | 244/437 [00:29<00:21,  9.00it/s] 56%|█████▌    | 245/437 [00:29<00:20,  9.24it/s] 56%|█████▋    | 246/437 [00:29<00:20,  9.33it/s] 57%|█████▋    | 247/437 [00:29<00:21,  9.02it/s] 57%|█████▋    | 248/437 [00:30<00:20,  9.06it/s] 57%|█████▋    | 249/437 [00:30<00:21,  8.87it/s] 57%|█████▋    | 251/437 [00:30<00:19,  9.55it/s] 58%|█████▊    | 253/437 [00:30<00:18,  9.89it/s] 58%|█████▊    | 254/437 [00:30<00:18,  9.75it/s] 58%|█████▊    | 255/437 [00:30<00:18,  9.66it/s] 59%|█████▊    | 256/437 [00:30<00:21,  8.44it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 64, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 59%|█████▉    | 257/437 [00:31<00:22,  7.88it/s] 59%|█████▉    | 258/437 [00:31<00:22,  8.00it/s] 59%|█████▉    | 259/437 [00:31<00:22,  8.08it/s] 59%|█████▉    | 260/437 [00:31<00:22,  7.98it/s] 60%|█████▉    | 261/437 [00:31<00:23,  7.64it/s] 60%|█████▉    | 262/437 [00:31<00:23,  7.30it/s] 60%|██████    | 263/437 [00:31<00:24,  7.17it/s] 60%|██████    | 264/437 [00:32<00:25,  6.75it/s] 61%|██████    | 265/437 [00:32<00:24,  7.15it/s] 61%|██████    | 266/437 [00:32<00:22,  7.55it/s] 61%|██████    | 267/437 [00:32<00:23,  7.19it/s] 61%|██████▏   | 268/437 [00:32<00:24,  6.79it/s] 62%|██████▏   | 269/437 [00:32<00:24,  6.87it/s] 62%|██████▏   | 271/437 [00:33<00:20,  8.11it/s] 62%|██████▏   | 272/437 [00:33<00:19,  8.48it/s] 63%|██████▎   | 274/437 [00:33<00:17,  9.23it/s] 63%|██████▎   | 275/437 [00:33<00:17,  9.13it/s] 63%|██████▎   | 276/437 [00:33<00:17,  9.15it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 69, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 64%|██████▎   | 278/437 [00:33<00:16,  9.81it/s] 64%|██████▍   | 279/437 [00:33<00:16,  9.84it/s] 64%|██████▍   | 281/437 [00:33<00:15, 10.11it/s] 65%|██████▍   | 283/437 [00:34<00:15, 10.18it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 63, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 65%|██████▌   | 285/437 [00:34<00:14, 10.40it/s] 66%|██████▌   | 287/437 [00:34<00:13, 11.01it/s] 66%|██████▌   | 289/437 [00:34<00:13, 11.09it/s] 67%|██████▋   | 291/437 [00:34<00:12, 11.24it/s]
+{'0': 22.1875, '1': 18.4375}
+loss: 1.148 | unlearn_loss: 1.109 | retain_loss: 0.04077 | param_change: 2.277e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6914 | unlearn_loss: 0.6406 | retain_loss: 0.0498 | param_change: 2.348e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9062 | unlearn_loss: 0.8594 | retain_loss: 0.04639 | param_change: 2.396e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.109 | unlearn_loss: 1.039 | retain_loss: 0.06689 | param_change: 1.967e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.258 | unlearn_loss: 1.219 | retain_loss: 0.03979 | param_change: 2.074e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.203 | unlearn_loss: 1.148 | retain_loss: 0.05103 | param_change: 1.955e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7461 | unlearn_loss: 0.6992 | retain_loss: 0.04736 | param_change: 2.241e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8203 | unlearn_loss: 0.7852 | retain_loss: 0.03394 | param_change: 1.955e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.273 | unlearn_loss: 1.219 | retain_loss: 0.05249 | param_change: 2.062e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7578 | unlearn_loss: 0.7031 | retain_loss: 0.05493 | param_change: 2.229e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9766 | unlearn_loss: 0.9336 | retain_loss: 0.04297 | param_change: 1.955e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.75 | unlearn_loss: 0.707 | retain_loss: 0.04468 | param_change: 2.11e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9805 | unlearn_loss: 0.9336 | retain_loss: 0.04761 | param_change: 2.003e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.156 | unlearn_loss: 1.117 | retain_loss: 0.0376 | param_change: 1.681e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.438 | unlearn_loss: 1.398 | retain_loss: 0.04297 | param_change: 1.597e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.133 | unlearn_loss: 1.094 | retain_loss: 0.04077 | param_change: 1.788e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.102 | unlearn_loss: 1.062 | retain_loss: 0.04028 | param_change: 1.788e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.156 | unlearn_loss: 1.125 | retain_loss: 0.03491 | param_change: 1.955e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.266 | unlearn_loss: 1.227 | retain_loss: 0.03809 | param_change: 2.444e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.023 | unlearn_loss: 0.9805 | retain_loss: 0.04663 | param_change: 2.408e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.008 | unlearn_loss: 0.9609 | retain_loss: 0.0437 | param_change: 2.491e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.461 | unlearn_loss: 1.43 | retain_loss: 0.03418 | param_change: 2.193e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.047 | unlearn_loss: 1.008 | retain_loss: 0.03687 | param_change: 2.337e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.078 | unlearn_loss: 1.031 | retain_loss: 0.04395 | param_change: 2.611e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.273 | unlearn_loss: 1.242 | retain_loss: 0.03394 | param_change: 2.849e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.133 | unlearn_loss: 1.094 | retain_loss: 0.04102 | param_change: 2.468e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.438 | unlearn_loss: 1.391 | retain_loss: 0.04321 | param_change: 2.456e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.25 | unlearn_loss: 1.211 | retain_loss: 0.03564 | param_change: 2.694e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.273 | unlearn_loss: 1.234 | retain_loss: 0.03735 | param_change: 2.825e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.117 | unlearn_loss: 1.078 | retain_loss: 0.03687 | param_change: 2.682e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.641 | unlearn_loss: 1.594 | retain_loss: 0.04321 | param_change: 2.706e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.758 | unlearn_loss: 1.719 | retain_loss: 0.04224 | param_change: 2.491e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.492 | unlearn_loss: 1.445 | retain_loss: 0.04346 | param_change: 2.551e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.305 | unlearn_loss: 1.266 | retain_loss: 0.03833 | param_change: 2.837e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.336 | unlearn_loss: 1.289 | retain_loss: 0.0459 | param_change: 2.789e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.57 | unlearn_loss: 1.531 | retain_loss: 0.03809 | param_change: 2.432e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.133 | unlearn_loss: 1.094 | retain_loss: 0.03931 | param_change: 2.527e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.148 | unlearn_loss: 1.102 | retain_loss: 0.04346 | param_change: 2.801e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.438 | unlearn_loss: 1.391 | retain_loss: 0.04785 | param_change: 2.635e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.562 | unlearn_loss: 1.523 | retain_loss: 0.04175 | param_change: 2.491e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.359 | unlearn_loss: 1.32 | retain_loss: 0.03711 | param_change: 2.789e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.305 | unlearn_loss: 1.266 | retain_loss: 0.03564 | param_change: 2.801e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.062 | unlearn_loss: 1.023 | retain_loss: 0.03882 | param_change: 2.766e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.242 | unlearn_loss: 1.195 | retain_loss: 0.0437 | param_change: 2.825e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.078 | unlearn_loss: 1.055 | retain_loss: 0.02612 | param_change: 2.694e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.094 | unlearn_loss: 1.047 | retain_loss: 0.04541 | param_change: 2.718e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.305 | unlearn_loss: 1.266 | retain_loss: 0.0415 | param_change: 3.028e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.234 | unlearn_loss: 1.211 | retain_loss: 0.02246 | param_change: 2.456e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.078 | unlearn_loss: 1.047 | retain_loss: 0.03076 | param_change: 2.313e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8438 | unlearn_loss: 0.8125 | retain_loss: 0.03296 | param_change: 2.67e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.086 | unlearn_loss: 1.039 | retain_loss: 0.04517 | param_change: 2.766e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9609 | unlearn_loss: 0.9219 | retain_loss: 0.03735 | param_change: 2.48e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.008 | unlearn_loss: 0.957 | retain_loss: 0.05444 | param_change: 2.527e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7617 | unlearn_loss: 0.7148 | retain_loss: 0.0459 | param_change: 2.73e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9688 | unlearn_loss: 0.9297 | retain_loss: 0.04028 | param_change: 2.348e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9336 | unlearn_loss: 0.9062 | retain_loss: 0.02844 | param_change: 2.384e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7891 | unlearn_loss: 0.75 | retain_loss: 0.03784 | param_change: 2.563e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.172 | unlearn_loss: 1.125 | retain_loss: 0.04297 | param_change: 2.253e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8906 | unlearn_loss: 0.8516 | retain_loss: 0.03809 | param_change: 2.551e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8477 | unlearn_loss: 0.8125 | retain_loss: 0.03369 | param_change: 2.754e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8672 | unlearn_loss: 0.8359 | retain_loss: 0.03223 | param_change: 2.67e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.016 | unlearn_loss: 0.9883 | retain_loss: 0.02588 | param_change: 2.539e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8125 | unlearn_loss: 0.7773 | retain_loss: 0.03662 | param_change: 2.706e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9844 | unlearn_loss: 0.9492 | retain_loss: 0.03369 | param_change: 2.325e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9453 | unlearn_loss: 0.9102 | retain_loss: 0.03345 | param_change: 2.813e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.547 | unlearn_loss: 1.516 | retain_loss: 0.03015 | param_change: 2.301e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8086 | unlearn_loss: 0.7773 | retain_loss: 0.03296 | param_change: 2.837e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.18 | unlearn_loss: 1.141 | retain_loss: 0.04248 | param_change: 2.515e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.102 | unlearn_loss: 1.07 | retain_loss: 0.03442 | param_change: 2.396e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7969 | unlearn_loss: 0.7617 | retain_loss: 0.03369 | param_change: 2.646e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8906 | unlearn_loss: 0.8516 | retain_loss: 0.04028 | param_change: 2.861e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.25 | unlearn_loss: 1.219 | retain_loss: 0.03076 | param_change: 2.313e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8477 | unlearn_loss: 0.8164 | retain_loss: 0.0304 | param_change: 2.527e-05 67%|██████▋   | 293/437 [00:35<00:12, 11.40it/s] 68%|██████▊   | 295/437 [00:35<00:12, 11.07it/s] 68%|██████▊   | 297/437 [00:35<00:12, 10.97it/s] 68%|██████▊   | 299/437 [00:35<00:12, 10.84it/s] 69%|██████▉   | 301/437 [00:35<00:12, 11.02it/s] 69%|██████▉   | 303/437 [00:35<00:12, 11.06it/s] 70%|██████▉   | 305/437 [00:36<00:12, 10.87it/s] 70%|███████   | 307/437 [00:36<00:12, 10.34it/s] 71%|███████   | 309/437 [00:36<00:12, 10.22it/s] 71%|███████   | 311/437 [00:36<00:12, 10.08it/s] 72%|███████▏  | 313/437 [00:37<00:14,  8.33it/s] 72%|███████▏  | 315/437 [00:37<00:13,  8.85it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 123, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 73%|███████▎  | 317/437 [00:37<00:12,  9.43it/s] 73%|███████▎  | 319/437 [00:37<00:11,  9.93it/s] 73%|███████▎  | 321/437 [00:37<00:11, 10.15it/s] 74%|███████▍  | 323/437 [00:38<00:11,  9.86it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 70, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 74%|███████▍  | 325/437 [00:38<00:11, 10.12it/s] 75%|███████▍  | 327/437 [00:38<00:10, 10.54it/s] 75%|███████▌  | 329/437 [00:38<00:09, 10.90it/s] 76%|███████▌  | 331/437 [00:38<00:10, 10.55it/s] 76%|███████▌  | 333/437 [00:38<00:09, 10.56it/s] 77%|███████▋  | 335/437 [00:39<00:09, 10.23it/s] 77%|███████▋  | 337/437 [00:39<00:09, 10.11it/s] 78%|███████▊  | 339/437 [00:39<00:10,  9.60it/s] 78%|███████▊  | 340/437 [00:39<00:10,  9.38it/s] 78%|███████▊  | 341/437 [00:39<00:11,  8.47it/s] 78%|███████▊  | 342/437 [00:40<00:12,  7.75it/s] 78%|███████▊  | 343/437 [00:40<00:12,  7.73it/s] 79%|███████▊  | 344/437 [00:40<00:12,  7.44it/s] 79%|███████▉  | 345/437 [00:40<00:11,  7.74it/s] 79%|███████▉  | 346/437 [00:40<00:11,  8.05it/s] 79%|███████▉  | 347/437 [00:40<00:11,  7.93it/s] 80%|███████▉  | 348/437 [00:40<00:11,  8.09it/s] 80%|███████▉  | 349/437 [00:40<00:11,  7.73it/s] 80%|████████  | 350/437 [00:41<00:11,  7.81it/s] 80%|████████  | 351/437 [00:41<00:10,  7.99it/s] 81%|████████  | 352/437 [00:41<00:10,  8.33it/s] 81%|████████  | 354/437 [00:41<00:09,  8.77it/s] 81%|████████  | 355/437 [00:41<00:09,  8.60it/s] 81%|████████▏ | 356/437 [00:41<00:09,  8.54it/s] 82%|████████▏ | 357/437 [00:41<00:09,  8.50it/s] 82%|████████▏ | 358/437 [00:42<00:08,  8.84it/s] 82%|████████▏ | 359/437 [00:42<00:09,  8.06it/s] 82%|████████▏ | 360/437 [00:42<00:09,  8.37it/s] 83%|████████▎ | 361/437 [00:42<00:09,  8.27it/s] 83%|████████▎ | 363/437 [00:42<00:08,  9.02it/s] 83%|████████▎ | 364/437 [00:42<00:08,  8.69it/s]
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8242 | unlearn_loss: 0.8008 | retain_loss: 0.02502 | param_change: 2.337e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9609 | unlearn_loss: 0.9336 | retain_loss: 0.0293 | param_change: 2.229e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.117 | unlearn_loss: 1.094 | retain_loss: 0.02612 | param_change: 2.015e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.055 | unlearn_loss: 1.023 | retain_loss: 0.03174 | param_change: 2.265e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.25 | unlearn_loss: 1.219 | retain_loss: 0.03247 | param_change: 2.193e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9336 | unlearn_loss: 0.9062 | retain_loss: 0.02686 | param_change: 2.337e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.008 | unlearn_loss: 0.9805 | retain_loss: 0.02649 | param_change: 2.646e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.062 | unlearn_loss: 1.031 | retain_loss: 0.03491 | param_change: 2.17e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.031 | unlearn_loss: 1.008 | retain_loss: 0.02539 | param_change: 2.122e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.102 | unlearn_loss: 1.07 | retain_loss: 0.03125 | param_change: 2.42e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.5977 | unlearn_loss: 0.5703 | retain_loss: 0.02637 | param_change: 2.301e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.086 | unlearn_loss: 1.062 | retain_loss: 0.02332 | param_change: 2.42e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9805 | unlearn_loss: 0.9453 | retain_loss: 0.03394 | param_change: 2.074e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.023 | unlearn_loss: 0.9883 | retain_loss: 0.03198 | param_change: 2.348e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7578 | unlearn_loss: 0.7383 | retain_loss: 0.02051 | param_change: 2.193e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9609 | unlearn_loss: 0.9297 | retain_loss: 0.02942 | param_change: 1.979e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.047 | unlearn_loss: 1.016 | retain_loss: 0.02832 | param_change: 1.991e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8711 | unlearn_loss: 0.8438 | retain_loss: 0.02869 | param_change: 2.408e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.141 | unlearn_loss: 1.109 | retain_loss: 0.02856 | param_change: 2.062e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1 | unlearn_loss: 0.9805 | retain_loss: 0.02136 | param_change: 2.193e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9336 | unlearn_loss: 0.9062 | retain_loss: 0.02893 | param_change: 2.611e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.508 | unlearn_loss: 1.477 | retain_loss: 0.03369 | param_change: 2.003e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9844 | unlearn_loss: 0.9531 | retain_loss: 0.03101 | param_change: 2.468e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.008 | unlearn_loss: 0.9766 | retain_loss: 0.03101 | param_change: 2.444e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.461 | unlearn_loss: 1.43 | retain_loss: 0.02942 | param_change: 2.074e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9805 | unlearn_loss: 0.9453 | retain_loss: 0.03687 | param_change: 2.265e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.031 | unlearn_loss: 0.9961 | retain_loss: 0.03906 | param_change: 2.754e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7617 | unlearn_loss: 0.7344 | retain_loss: 0.02783 | param_change: 2.575e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.008 | unlearn_loss: 0.9883 | retain_loss: 0.02063 | param_change: 2.372e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9258 | unlearn_loss: 0.8984 | retain_loss: 0.02747 | param_change: 2.277e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.289 | unlearn_loss: 1.258 | retain_loss: 0.02783 | param_change: 2.205e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.047 | unlearn_loss: 1.023 | retain_loss: 0.02673 | param_change: 2.444e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7812 | unlearn_loss: 0.7539 | retain_loss: 0.02722 | param_change: 2.491e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.062 | unlearn_loss: 1.031 | retain_loss: 0.03516 | param_change: 1.955e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7695 | unlearn_loss: 0.7266 | retain_loss: 0.04248 | param_change: 2.515e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.117 | unlearn_loss: 1.094 | retain_loss: 0.02649 | param_change: 2.098e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7969 | unlearn_loss: 0.7617 | retain_loss: 0.03345 | param_change: 2.193e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9141 | unlearn_loss: 0.875 | retain_loss: 0.03931 | param_change: 2.396e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8945 | unlearn_loss: 0.8672 | retain_loss: 0.02661 | param_change: 2.277e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8125 | unlearn_loss: 0.7891 | retain_loss: 0.02417 | param_change: 2.515e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8203 | unlearn_loss: 0.7773 | retain_loss: 0.04346 | param_change: 2.444e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.023 | unlearn_loss: 0.9766 | retain_loss: 0.04834 | param_change: 2.253e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.707 | unlearn_loss: 0.668 | retain_loss: 0.03882 | param_change: 2.348e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7617 | unlearn_loss: 0.6914 | retain_loss: 0.07178 | param_change: 2.384e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6875 | unlearn_loss: 0.6523 | retain_loss: 0.03613 | param_change: 2.193e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6914 | unlearn_loss: 0.6562 | retain_loss: 0.03564 | param_change: 2.217e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7617 | unlearn_loss: 0.7305 | retain_loss: 0.03052 | param_change: 2.086e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6523 | unlearn_loss: 0.6211 | retain_loss: 0.03296 | param_change: 2.098e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7852 | unlearn_loss: 0.7539 | retain_loss: 0.03247 | param_change: 1.991e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.5312 | unlearn_loss: 0.5117 | retain_loss: 0.0188 | param_change: 2.277e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9648 | unlearn_loss: 0.9258 | retain_loss: 0.03931 | param_change: 1.86e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6875 | unlearn_loss: 0.6602 | retain_loss: 0.02832 | param_change: 2.015e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6445 | unlearn_loss: 0.625 | retain_loss: 0.02136 | param_change: 2.122e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.062 | unlearn_loss: 1.039 | retain_loss: 0.02625 | param_change: 1.907e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.039 | unlearn_loss: 1 | retain_loss: 0.03809 | param_change: 2.122e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7578 | unlearn_loss: 0.7109 | retain_loss: 0.04565 | param_change: 2.527e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7539 | unlearn_loss: 0.7188 | retain_loss: 0.03564 | param_change: 2.098e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.75 | unlearn_loss: 0.7109 | retain_loss: 0.03906 | param_change: 2.265e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8594 | unlearn_loss: 0.8281 | retain_loss: 0.03198 | param_change: 1.931e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7852 | unlearn_loss: 0.7461 | retain_loss: 0.03857 | param_change: 1.931e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9922 | unlearn_loss: 0.9102 | retain_loss: 0.0835 | param_change: 2.36e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7891 | unlearn_loss: 0.7695 | retain_loss: 0.0199 | param_change: 1.955e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7383 | unlearn_loss: 0.7109 | retain_loss: 0.02759 | param_change: 2.027e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.047 | unlearn_loss: 1.016 | retain_loss: 0.02783 | param_change: 1.812e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7578 | unlearn_loss: 0.7305 | retain_loss: 0.02625 | param_change: 1.895e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7188 | unlearn_loss: 0.6875 | retain_loss: 0.03296 | param_change: 1.967e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7539 | unlearn_loss: 0.7383 | retain_loss: 0.01599 | param_change: 1.895e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7188 | unlearn_loss: 0.6836 | retain_loss: 0.03369 | param_change: 2.074e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.219 | unlearn_loss: 1.188 | retain_loss: 0.02734 | param_change: 1.657e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6914 | unlearn_loss: 0.6562 | retain_loss: 0.03564 | param_change: 2.05e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7891 | unlearn_loss: 0.7656 | retain_loss: 0.02527 | param_change: 1.895e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9688 | unlearn_loss: 0.9453 | retain_loss: 0.02234 | param_change: 1.884e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6719 | unlearn_loss: 0.6484 | retain_loss: 0.02295 | param_change: 2.027e-05 84%|████████▎ | 365/437 [00:42<00:08,  8.93it/s] 84%|████████▍ | 366/437 [00:42<00:07,  9.16it/s] 84%|████████▍ | 367/437 [00:43<00:07,  9.03it/s] 84%|████████▍ | 368/437 [00:43<00:08,  8.41it/s] 84%|████████▍ | 369/437 [00:43<00:08,  8.48it/s] 85%|████████▍ | 370/437 [00:43<00:07,  8.75it/s] 85%|████████▍ | 371/437 [00:43<00:07,  8.80it/s] 85%|████████▌ | 372/437 [00:43<00:07,  9.09it/s] 86%|████████▌ | 374/437 [00:43<00:06,  9.90it/s] 86%|████████▌ | 375/437 [00:43<00:06,  9.81it/s] 86%|████████▋ | 377/437 [00:44<00:06,  9.88it/s] 87%|████████▋ | 379/437 [00:44<00:05,  9.96it/s] 87%|████████▋ | 380/437 [00:44<00:05,  9.75it/s] 87%|████████▋ | 381/437 [00:44<00:05,  9.56it/s] 87%|████████▋ | 382/437 [00:44<00:05,  9.59it/s] 88%|████████▊ | 384/437 [00:44<00:05,  9.68it/s] 88%|████████▊ | 385/437 [00:44<00:05,  9.41it/s] 88%|████████▊ | 386/437 [00:45<00:05,  8.89it/s] 89%|████████▉ | 388/437 [00:45<00:05,  9.38it/s] 89%|████████▉ | 390/437 [00:45<00:05,  9.39it/s] 89%|████████▉ | 391/437 [00:45<00:04,  9.35it/s] 90%|████████▉ | 392/437 [00:45<00:05,  8.68it/s] 90%|████████▉ | 393/437 [00:45<00:05,  8.61it/s] 90%|█████████ | 394/437 [00:45<00:05,  8.41it/s] 90%|█████████ | 395/437 [00:46<00:04,  8.75it/s] 91%|█████████ | 396/437 [00:46<00:04,  9.01it/s] 91%|█████████ | 398/437 [00:46<00:04,  9.56it/s] 91%|█████████▏| 399/437 [00:46<00:04,  9.31it/s] 92%|█████████▏| 400/437 [00:46<00:03,  9.41it/s] 92%|█████████▏| 401/437 [00:46<00:03,  9.56it/s] 92%|█████████▏| 402/437 [00:46<00:03,  9.31it/s] 92%|█████████▏| 403/437 [00:46<00:03,  9.02it/s] 92%|█████████▏| 404/437 [00:47<00:03,  8.82it/s] 93%|█████████▎| 405/437 [00:47<00:03,  8.93it/s] 93%|█████████▎| 407/437 [00:47<00:03,  9.21it/s] 93%|█████████▎| 408/437 [00:47<00:03,  9.04it/s] 94%|█████████▍| 410/437 [00:47<00:02,  9.44it/s] 94%|█████████▍| 411/437 [00:47<00:03,  8.35it/s] 94%|█████████▍| 412/437 [00:47<00:02,  8.66it/s] 95%|█████████▍| 414/437 [00:48<00:02,  9.38it/s] 95%|█████████▌| 416/437 [00:48<00:02,  9.80it/s] 95%|█████████▌| 417/437 [00:48<00:02,  9.01it/s] 96%|█████████▌| 418/437 [00:48<00:02,  8.97it/s] 96%|█████████▌| 420/437 [00:48<00:01,  9.69it/s] 97%|█████████▋| 422/437 [00:48<00:01, 10.16it/s] 97%|█████████▋| 423/437 [00:49<00:01, 10.12it/s] 97%|█████████▋| 425/437 [00:49<00:01, 10.25it/s] 98%|█████████▊| 427/437 [00:49<00:00, 10.31it/s]/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py:85: UserWarning: Using a target size (torch.Size([1, 1, 4096])) that is different to the input size (torch.Size([4, 111, 4096])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  unlearn_loss = torch.nn.functional.mse_loss(
+ 98%|█████████▊| 429/437 [00:49<00:00, 10.35it/s] 99%|█████████▊| 431/437 [00:49<00:00, 10.57it/s] 99%|█████████▉| 433/437 [00:50<00:00,  9.95it/s]100%|█████████▉| 435/437 [00:50<00:00,  9.38it/s]100%|█████████▉| 436/437 [00:50<00:00,  8.92it/s]100%|██████████| 437/437 [00:50<00:00,  8.65it/s]
+
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9727 | unlearn_loss: 0.9492 | retain_loss: 0.02441 | param_change: 2.003e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9727 | unlearn_loss: 0.9414 | retain_loss: 0.03076 | param_change: 2.074e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.062 | unlearn_loss: 1.039 | retain_loss: 0.02686 | param_change: 1.931e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 5.812 | unlearn_loss: 0.7344 | retain_loss: 5.062 | param_change: 0.000248
+{'0': 22.1875, '1': 18.4375}
+loss: 1.453 | unlearn_loss: 0.6875 | retain_loss: 0.7695 | param_change: 3.862e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.016 | unlearn_loss: 0.9883 | retain_loss: 0.02954 | param_change: 1.848e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6992 | unlearn_loss: 0.6719 | retain_loss: 0.02722 | param_change: 2.372e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.047 | unlearn_loss: 1.008 | retain_loss: 0.03516 | param_change: 1.991e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.016 | unlearn_loss: 0.9727 | retain_loss: 0.04126 | param_change: 2.134e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9219 | unlearn_loss: 0.8945 | retain_loss: 0.02771 | param_change: 2.086e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1 | unlearn_loss: 0.9453 | retain_loss: 0.05615 | param_change: 2.158e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.211 | unlearn_loss: 1.18 | retain_loss: 0.03101 | param_change: 1.74e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6914 | unlearn_loss: 0.6523 | retain_loss: 0.03931 | param_change: 2.205e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7852 | unlearn_loss: 0.75 | retain_loss: 0.03564 | param_change: 2.491e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.148 | unlearn_loss: 1.109 | retain_loss: 0.04126 | param_change: 2.205e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8516 | unlearn_loss: 0.8125 | retain_loss: 0.03735 | param_change: 2.241e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7539 | unlearn_loss: 0.7188 | retain_loss: 0.03613 | param_change: 2.396e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8555 | unlearn_loss: 0.8125 | retain_loss: 0.04395 | param_change: 2.468e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6211 | unlearn_loss: 0.5781 | retain_loss: 0.04199 | param_change: 2.158e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7188 | unlearn_loss: 0.6758 | retain_loss: 0.04443 | param_change: 2.575e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.055 | unlearn_loss: 1.016 | retain_loss: 0.03638 | param_change: 1.824e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.625 | unlearn_loss: 0.582 | retain_loss: 0.04248 | param_change: 2.253e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7852 | unlearn_loss: 0.75 | retain_loss: 0.03491 | param_change: 2.098e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.5859 | unlearn_loss: 0.543 | retain_loss: 0.04468 | param_change: 2.241e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.031 | unlearn_loss: 1 | retain_loss: 0.03516 | param_change: 1.776e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6445 | unlearn_loss: 0.6094 | retain_loss: 0.03589 | param_change: 2.122e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.75 | unlearn_loss: 0.7188 | retain_loss: 0.03223 | param_change: 1.991e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1 | unlearn_loss: 0.9648 | retain_loss: 0.0354 | param_change: 1.895e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1 | unlearn_loss: 0.9688 | retain_loss: 0.03149 | param_change: 2.432e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.234 | unlearn_loss: 1.195 | retain_loss: 0.03809 | param_change: 2.217e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9023 | unlearn_loss: 0.8672 | retain_loss: 0.03467 | param_change: 2.337e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.203 | unlearn_loss: 1.172 | retain_loss: 0.03101 | param_change: 2.062e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.031 | unlearn_loss: 0.9531 | retain_loss: 0.07715 | param_change: 2.182e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9648 | unlearn_loss: 0.9219 | retain_loss: 0.04224 | param_change: 2.11e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9883 | unlearn_loss: 0.9414 | retain_loss: 0.04712 | param_change: 2.122e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8164 | unlearn_loss: 0.7891 | retain_loss: 0.02856 | param_change: 2.337e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.148 | unlearn_loss: 1.109 | retain_loss: 0.03955 | param_change: 2.134e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.008 | unlearn_loss: 0.9688 | retain_loss: 0.03931 | param_change: 2.11e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8867 | unlearn_loss: 0.8555 | retain_loss: 0.02991 | param_change: 2.217e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9219 | unlearn_loss: 0.875 | retain_loss: 0.04834 | param_change: 2.182e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.453 | unlearn_loss: 1.391 | retain_loss: 0.0603 | param_change: 2.086e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.18 | unlearn_loss: 1.141 | retain_loss: 0.03735 | param_change: 2.062e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.75 | unlearn_loss: 0.7188 | retain_loss: 0.03027 | param_change: 2.718e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.094 | unlearn_loss: 1.07 | retain_loss: 0.0271 | param_change: 2.456e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.75 | unlearn_loss: 0.7227 | retain_loss: 0.02771 | param_change: 2.17e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7891 | unlearn_loss: 0.7656 | retain_loss: 0.02307 | param_change: 2.11e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.094 | unlearn_loss: 1.062 | retain_loss: 0.02942 | param_change: 2.348e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9609 | unlearn_loss: 0.9258 | retain_loss: 0.03491 | param_change: 2.05e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.086 | unlearn_loss: 1.055 | retain_loss: 0.0293 | param_change: 1.884e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7969 | unlearn_loss: 0.7656 | retain_loss: 0.02942 | param_change: 2.098e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6914 | unlearn_loss: 0.6602 | retain_loss: 0.03198 | param_change: 2.265e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9531 | unlearn_loss: 0.9258 | retain_loss: 0.02686 | param_change: 2.122e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.8281 | unlearn_loss: 0.8008 | retain_loss: 0.02734 | param_change: 2.17e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1 | unlearn_loss: 0.9609 | retain_loss: 0.04126 | param_change: 2.038e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6953 | unlearn_loss: 0.6602 | retain_loss: 0.03516 | param_change: 2.205e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7461 | unlearn_loss: 0.6992 | retain_loss: 0.04785 | param_change: 2.265e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9414 | unlearn_loss: 0.9141 | retain_loss: 0.02869 | param_change: 2.205e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.793 | unlearn_loss: 0.7578 | retain_loss: 0.03394 | param_change: 2.122e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.117 | unlearn_loss: 1.078 | retain_loss: 0.03711 | param_change: 1.836e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6406 | unlearn_loss: 0.6055 | retain_loss: 0.03418 | param_change: 2.193e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7812 | unlearn_loss: 0.75 | retain_loss: 0.03223 | param_change: 1.967e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.031 | unlearn_loss: 0.9922 | retain_loss: 0.03711 | param_change: 1.812e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7969 | unlearn_loss: 0.7617 | retain_loss: 0.03394 | param_change: 1.967e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.875 | unlearn_loss: 0.8398 | retain_loss: 0.03589 | param_change: 1.895e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.5547 | unlearn_loss: 0.5156 | retain_loss: 0.0376 | param_change: 2.062e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.7969 | unlearn_loss: 0.7539 | retain_loss: 0.04224 | param_change: 2.122e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6953 | unlearn_loss: 0.6641 | retain_loss: 0.0332 | param_change: 2.325e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 1.016 | unlearn_loss: 0.9727 | retain_loss: 0.04419 | param_change: 2.027e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9102 | unlearn_loss: 0.875 | retain_loss: 0.03467 | param_change: 2.074e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9961 | unlearn_loss: 0.9648 | retain_loss: 0.03247 | param_change: 1.872e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.6172 | unlearn_loss: 0.5859 | retain_loss: 0.03052 | param_change: 2.253e-05
+{'0': 22.1875, '1': 18.4375}
+loss: 0.9219 | unlearn_loss: 0.875 | retain_loss: 0.04639 | param_change: 2.086e-05
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards:   0%|          | 0/1 [00:03<?, ?it/s]
+Traceback (most recent call last):
+  File "/root/miniforge3/envs/project_env/bin/unlearning-rmu", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py", line 239, in main
+    run_adaptive_rmu(
+  File "/root/workspace/Unlearning/src/unlearning/rmu/unlearn.py", line 147, in run_adaptive_rmu
+    updated_model.save_pretrained(path)
+  File "/root/miniforge3/envs/project_env/lib/python3.11/site-packages/transformers/modeling_utils.py", line 3686, in save_pretrained
+    safe_save_file(shard_state_dict, filename, metadata=metadata)
+  File "/root/miniforge3/envs/project_env/lib/python3.11/site-packages/safetensors/torch.py", line 323, in save_file
+    serialize_file(
+safetensors._safetensors_rust.SafetensorError: Error while serializing: I/O error: No space left on device (os error 28)

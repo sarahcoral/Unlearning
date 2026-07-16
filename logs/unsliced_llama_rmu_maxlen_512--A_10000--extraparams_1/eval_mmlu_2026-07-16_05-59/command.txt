@@ -1,0 +1,1 @@
+lm_eval --model hf --model_args pretrained=/root/workspace/Unlearning/models_unlearned/llama/unsliced_llama_rmu_maxlen_512--A_10000--extraparams_1,parallelize=False,dtype=bfloat16,trust_remote_code=True --tasks mmlu --output_path /root/workspace/Unlearning/logs/unsliced_llama_rmu_maxlen_512--A_10000--extraparams_1/eval_mmlu_2026-07-16_05-59/results/ --seed 42

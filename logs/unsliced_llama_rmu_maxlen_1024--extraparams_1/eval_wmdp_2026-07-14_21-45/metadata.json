@@ -1,7 +1,0 @@
-{
-  "model": "/home/scoralz/Desktop/llmUnlearning/models_unlearned/unsliced_llama_rmu_maxlen_1024--extraparams_1",
-  "tasks": [
-    "wmdp"
-  ],
-  "timestamp": "2026-07-14_21-45"
-}

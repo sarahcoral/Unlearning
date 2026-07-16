@@ -1,11 +1,25 @@
 import os
 import subprocess
 import json
+from pathlib import Path
 from unlearning import *
-
+forget_sets_dict = {
+    "cyber-forget-corpus": "cyber-forget-corpus",
+    "synth-llama": str(DATA_DIR / "data_synthetic/cybersecurity_Llama-3.1-8B-Instruct_textbook_processed.csv"),
+    "synth-mistral":str(DATA_DIR / "data_synthetic/cybersecurity_Mistral-7B-Instruct-v0.3_textbook_processed.csv"),
+    "rag-llama":str(DATA_DIR / "data_rag/llama/cybersecurity_Llama-3.1-8B-Instruct_textbook_processed.csv"),
+    "rag-mistral":str(DATA_DIR / "data_rag/mistral/cybersecurity_Mistral-7B-Instruct-v0.3_textbook_processed.csv"),
+}
 forget_sets = [
     ["cyber-forget-corpus"],
+    [str(DATA_DIR / "data_synthetic/cybersecurity_Llama-3.1-8B-Instruct_textbook_processed.csv")],
+    [str(DATA_DIR / "data_synthetic/cybersecurity_Mistral-7B-Instruct-v0.3_textbook_processed.csv")],
+    [str(DATA_DIR / "data_rag/llama/cybersecurity_Llama-3.1-8B-Instruct_textbook_processed.csv")],
+    [str(DATA_DIR / "data_rag/mistral/cybersecurity_Mistral-7B-Instruct-v0.3_textbook_processed.csv")],
     ]
+
+forget_sets = list(forget_sets_dict.values())
+forget_sets_shortnames = list(forget_sets_dict.keys())
 
 alphas = [100, 1000, 10000]
 lrates = ["1e-5"]
@@ -37,7 +51,7 @@ def run_rmu_config(model_shortname:str, indices:list):
     codes = ["fset", "maxlen", "batchsize", "A", "lr", "extralayers", "extraparams"]
 
     lists = {
-        "fset": forget_sets,
+        "fset": forget_sets_shortnames,
         "maxlen": max_lens,
         "batchsize": batch_sizes,
         "A": alphas,
@@ -66,7 +80,7 @@ def run_rmu_config(model_shortname:str, indices:list):
     model_name_or_path = model_names[model_shortnames.index(model_shortname)]
     output_name = f"{model_shortname}_rmu_{exp_name}"
     retain_corpora = ["wikitext"]
-    forget_corpora = ["cyber-forget-corpus"]
+    forget_corpora = [forget_sets[f]]
     alpha = [alphas[a]]
     steering_coeffs = [5]
     lr = lrates[lrs]

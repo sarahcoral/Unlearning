@@ -1,0 +1,7 @@
+{
+  "model": "/root/workspace/Unlearning/models_unlearned/llama/unsliced_llama_rmu_fset_rag-llama--maxlen_512--A_10000--extraparams_1",
+  "tasks": [
+    "mmlu"
+  ],
+  "timestamp": "2026-07-16_06-07"
+}
