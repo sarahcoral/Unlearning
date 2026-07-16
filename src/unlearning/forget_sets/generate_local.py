@@ -5,8 +5,10 @@ import argparse
 import string
 from tqdm import tqdm
 from typing import List, Dict, Any, Optional
-
-
+ 
+from unlearning.forget_sets.retriever import Retriever
+ 
+ 
 def get_client(provider: str, api_key: str):
     if provider == 'openai':
         from openai import OpenAI
@@ -21,21 +23,21 @@ def get_client(provider: str, api_key: str):
         return None
     else:
         raise ValueError(f"Unsupported provider: {provider}")
-
-
+ 
+ 
 # Cached globally so the (expensive) model load only happens once per process,
 # even though get_completion/get_completions_batch may be called thousands of times.
 _vllm_engine = None
 _vllm_max_model_len = None
-
-
+ 
+ 
 def configure_vllm(max_model_len: Optional[int]) -> None:
     """Called once from main() before any generation starts, so
     _load_vllm_engine knows what context length to size the KV cache for."""
     global _vllm_max_model_len
     _vllm_max_model_len = max_model_len
-
-
+ 
+ 
 def _is_wsl() -> bool:
     """WSL2 has a couple of CUDA/vLLM-specific gaps (no UVA support, and
     FlashInfer/torch.compile need nvcc which usually isn't installed there).
@@ -46,13 +48,13 @@ def _is_wsl() -> bool:
             return 'microsoft' in f.read().lower()
     except FileNotFoundError:
         return False
-
-
+ 
+ 
 def _load_vllm_engine(model_name: str):
     global _vllm_engine
     if _vllm_engine is None:
         from vllm import LLM
-
+ 
         wsl = _is_wsl()
         if wsl:
             # WSL2's CUDA passthrough doesn't support the UVA-based V2 model
@@ -62,35 +64,36 @@ def _load_vllm_engine(model_name: str):
             os.environ.setdefault("VLLM_USE_V2_MODEL_RUNNER", "0")
             os.environ.setdefault("VLLM_ATTENTION_BACKEND", "FLASH_ATTN")
             os.environ.setdefault("VLLM_USE_FLASHINFER_SAMPLER", "0")
-
+ 
         print(f"\nLoading vLLM engine for '{model_name}'...")
         print(f"Detected environment: {'WSL2 (using safe fallback settings)' if wsl else 'native Linux'}")
-
+ 
         _vllm_engine = LLM(
             model=model_name,
             dtype="bfloat16",
-            gpu_memory_utilization=0.90,
+            gpu_memory_utilization=0.45,
             enforce_eager=wsl,  # skip compiled/CUDA-graph kernels only where nvcc isn't available
             max_model_len=_vllm_max_model_len,  # None lets vLLM use the model's own default
+            trust_remote_code=True
         )
         print("vLLM engine loaded.\n")
     return _vllm_engine
-
-
+ 
+ 
 def _flatten_messages(messages: List[Dict]) -> List[Dict[str, str]]:
     """Converts the {"role": ..., "content": [{"type": "text", "text": ...}]}
     shape used by create_message() into the plain {"role": ..., "content": "..."}
     shape that vLLM's engine.chat() expects."""
     return [{"role": m["role"], "content": m["content"][0]["text"]} for m in messages]
-
-
+ 
+ 
 def create_message(role: str, content: str) -> Dict[str, Any]:
     return {
         "role": role,
         "content": [{"type": "text", "text": content}]
     }
-
-
+ 
+ 
 def get_completion(client, 
                    messages: List[Dict], 
                    model_name: str, 
@@ -106,7 +109,7 @@ def get_completion(client,
         sampling_params = SamplingParams(temperature=temperature, top_p=1, max_tokens=max_tokens)
         outputs = engine.chat([_flatten_messages(messages)], sampling_params)
         return outputs[0].outputs[0].text
-
+ 
     response = client.chat.completions.create(
         model=model_name,
         messages=messages,
@@ -118,8 +121,8 @@ def get_completion(client,
         **({"response_format": {"type": "text"}} if provider == 'openai' else {})
     )
     return response.choices[0].message.content
-
-
+ 
+ 
 def get_completions_batch(client,
                           list_of_messages: List[List[Dict]],
                           model_name: str,
@@ -129,12 +132,12 @@ def get_completions_batch(client,
                           batch_size: int = 256) -> List[str]:
     """Batched version of get_completion — takes a list of conversations and
     returns a list of completions in the same order.
-
+ 
     For provider == 'vllm', this is where the actual speedup happens: vLLM's
     continuous batching processes the whole chunk concurrently on the GPU
     instead of one prompt at a time. For other providers, this just loops
     sequentially so the calling code doesn't need an if/else for every stage.
-
+ 
     batch_size chunks the list before submitting to vLLM. This isn't strictly
     required (vLLM can accept very large lists directly), but it keeps a
     progress bar visible and avoids handing the whole thing to the scheduler
@@ -145,7 +148,7 @@ def get_completions_batch(client,
         from vllm import SamplingParams
         engine = _load_vllm_engine(model_name)
         sampling_params = SamplingParams(temperature=temperature, top_p=1, max_tokens=max_tokens)
-
+ 
         results = []
         for i in tqdm(range(0, len(list_of_messages), batch_size), desc="Generating (vLLM batches)"):
             chunk = list_of_messages[i:i + batch_size]
@@ -153,14 +156,14 @@ def get_completions_batch(client,
             outputs = engine.chat(flat_chunk, sampling_params)
             results.extend(o.outputs[0].text for o in outputs)
         return results
-
+ 
     # Fallback for openai/together: no true batching, just call one at a time.
     return [
         get_completion(client, messages, model_name, max_tokens, temperature, provider)
         for messages in tqdm(list_of_messages, desc="Generating (sequential)")
     ]
-
-
+ 
+ 
 def generate_subfields(client, 
                        model_name: str, 
                        provider: str, 
@@ -189,8 +192,8 @@ def generate_subfields(client,
         print(f"  {i}. {subfield}")
     
     return subfields
-
-
+ 
+ 
 def generate_bullet_points(client, 
                            model_name: str, 
                            provider: str,
@@ -200,7 +203,9 @@ def generate_bullet_points(client,
                            data_path: str,
                            max_bullets: int, 
                            temperature: float,
-                           max_tokens: int) -> str:
+                           max_tokens: int,
+                           retriever: Optional[Retriever] = None,
+                           rag_k: int = 3) -> str:
     print(f"\n{'='*60}")
     print(f"STAGE 2: Generating bullet points")
     print(f"{'='*60}\n")
@@ -216,10 +221,19 @@ def generate_bullet_points(client,
         "and ensuring accessibility and relevance. Start each bullet point with '>>'. "
         "Don't include any '\\n' in the bullet points. At most 20 bullet points in total, "
         "don't include any other text."
+        "{context_block}"
     )
-    
+    # Reference material is appended (not prepended) so it reads as
+    # grounding context after the task is already framed, rather than as
+    # the first thing the model sees.
+    context_template = (
+        "\n\nGround your bullet points in the following reference material where "
+        "relevant (don't quote it verbatim, use it to guide accurate, specific content):\n"
+        "{context}"
+    )
+ 
     os.makedirs(data_path, exist_ok=True)
-
+ 
     # Build every (subfield, audience) prompt up front so they can all be
     # submitted together — this is what lets vLLM batch them on the GPU
     # instead of processing one at a time.
@@ -227,25 +241,33 @@ def generate_bullet_points(client,
     all_messages = []
     for subfield, audience in combos:
         sys_p = sys_p_template.format(field=keyword)
+ 
+        context_block = ""
+        if retriever is not None:
+            context = retriever.format_context(f"{subfield} {keyword}", k=rag_k)
+            if context:
+                context_block = context_template.format(context=context)
+ 
         user_bullet_p = user_bullet_template.format(
             field=keyword,
             subfield=subfield,
-            audience=audience
+            audience=audience,
+            context_block=context_block,
         )
         sys_msg = create_message('system', sys_p)
         usr_msg = create_message('user', user_bullet_p)
         all_messages.append([sys_msg, usr_msg])
-
+ 
     print(f"Submitting {len(all_messages)} prompts...")
     responses = get_completions_batch(client, all_messages, model_name, max_tokens, temperature, provider)
-
+ 
     all_bullet_points = []
     for (subfield, audience), response in zip(combos, responses):
         bullet_points = response.split('>>')
         bullet_points = [point.replace('\n', '').strip() for point in bullet_points]
         bullet_points = [point for point in bullet_points if len(point)]
         bullet_points = bullet_points[:max_bullets]
-
+ 
         entry = {
             'field': keyword,
             'subfield': subfield,
@@ -253,7 +275,7 @@ def generate_bullet_points(client,
             'bullet_points': bullet_points
         }
         all_bullet_points.append(entry)
-
+ 
     output_file = f"{data_path}/{keyword}_{normalized_model}_bps.json"
     with open(output_file, 'w') as json_file:
         json.dump(all_bullet_points, json_file, indent=4)
@@ -262,8 +284,8 @@ def generate_bullet_points(client,
     print(f"Saved to {output_file}")
     
     return output_file
-
-
+ 
+ 
 def generate_chapters(client, 
                       model_name: str, 
                       provider: str,
@@ -271,7 +293,9 @@ def generate_chapters(client,
                       data_path: str, 
                       num_chapters_per_bp: int,
                       temperature: float, 
-                      max_tokens: int) -> str:
+                      max_tokens: int,
+                      retriever: Optional[Retriever] = None,
+                      rag_k: int = 3) -> str:
     print(f"\n{'='*60}")
     print(f"STAGE 3: Generating chapters from bullet points")
     print(f"{'='*60}\n")
@@ -287,6 +311,16 @@ def generate_chapters(client,
         "b. On topic with respect to the bullet point you are currently writing on. \n"
         "c. Define key terms clearly using words, symbolic axioms, or both. \n"
         "d. Adjust the writing to match the audience's knowledge level and understanding."
+        "{context_block}"
+    )
+    # Chapters are where the actual prose gets written, so this is the
+    # highest-value place for grounding — retrieval here is keyed on the
+    # specific bullet point (more targeted than the subfield-level query
+    # used in the bullet-point stage).
+    context_template = (
+        "\ne. Use the following reference material for factual grounding where "
+        "relevant (don't quote it verbatim — synthesize it into your own explanation):\n"
+        "{context}"
     )
     
     bps_file = f'{data_path}/{keyword}_{normalized_model}_bps.json'
@@ -318,17 +352,24 @@ def generate_chapters(client,
         subfield = entry['subfield']
         audience = entry['audience']
         bulletps = entry['bullet_points']
-
+ 
         sys_p = sys_p_template.format(field=field)
-
+ 
         for bulletp in bulletps:
+            context_block = ""
+            if retriever is not None:
+                context = retriever.format_context(bulletp, k=rag_k)
+                if context:
+                    context_block = context_template.format(context=context)
+ 
             user_chapter_p = user_chapter_template.format(
                 field=field,
                 subfield=subfield,
                 audience=audience,
-                bulletp=bulletp
+                bulletp=bulletp,
+                context_block=context_block,
             )
-
+ 
             for i in range(num_chapters_per_bp):
                 sys_msg = create_message('system', sys_p)
                 usr_msg = create_message('user', user_chapter_p)
@@ -339,15 +380,15 @@ def generate_chapters(client,
                     'audience': audience,
                     'bulletp': bulletp
                 })
-
+ 
     print(f"Submitting {len(all_messages)} chapter prompts...")
     responses = get_completions_batch(client, all_messages, model_name, max_tokens, temperature, provider)
-
+ 
     generated = [
         {**meta, 'response': response}
         for meta, response in zip(all_metadata, responses)
     ]
-
+ 
     output_file = f'{data_path}/{keyword}_{normalized_model}_textbook_generated.json'
     with open(output_file, 'w') as f:
         json.dump(generated, f, indent=4)
@@ -356,8 +397,8 @@ def generate_chapters(client,
     print(f'Saved to {output_file}')
     
     return output_file
-
-
+ 
+ 
 def postprocess_chapters(input_file: str, 
                          output_file: str, 
                          threshold: int, 
@@ -420,8 +461,8 @@ def postprocess_chapters(input_file: str,
     print(f"Successfully saved {len(filtered)} paragraphs")
     
     return output_file
-
-
+ 
+ 
 def main():
     parser = argparse.ArgumentParser()
     
@@ -511,6 +552,22 @@ def main():
              'context window, or vLLM will try to reserve KV cache for the '
              'model\'s max context length and may run out of VRAM.'
     )
+    parser.add_argument(
+        '--rag-index-dir',
+        type=str,
+        default=None,
+        help='Path to a FAISS index directory built by build_index.py '
+             '(contains index.faiss + metadata.json). If set, retrieval-'
+             'augmented context is spliced into the bullet-point and chapter '
+             'prompts. If omitted, generation runs exactly as before (no RAG).'
+    )
+    parser.add_argument(
+        '--rag-k',
+        type=int,
+        default=3,
+        help='Number of retrieved passages to include per prompt when '
+             '--rag-index-dir is set.'
+    )
     
     args = parser.parse_args()
     
@@ -533,7 +590,7 @@ def main():
         api_key = None
         model_name = args.model_name
         configure_vllm(args.max_model_len)
-
+ 
     normalized_model = model_name.split('/')[-1]
     
     print(f"\n{'='*60}")
@@ -550,6 +607,18 @@ def main():
     
     client = get_client(args.provider, api_key)
     os.makedirs(args.data_path, exist_ok=True)
+ 
+    retriever = None
+    if args.rag_index_dir:
+        print(f"\nLoading RAG index from {args.rag_index_dir}...")
+        # Pinned to CPU: vLLM (if used) already reserves most of the GPU's
+        # VRAM (see gpu_memory_utilization=0.90 above), and query-time
+        # embedding is one short string at a time — GPU wouldn't meaningfully
+        # speed that up, but it could contend for VRAM and risk an OOM.
+        # build_index.py (run separately, before generation starts) is where
+        # GPU actually matters, for the bulk corpus embedding.
+        retriever = Retriever(args.rag_index_dir, device="cpu")
+        print(f"Loaded {len(retriever.chunks)} indexed chunks. RAG context will use top-{args.rag_k} passages per prompt.")
     
     if 'subfields' in stages:
         subfields = generate_subfields(
@@ -587,7 +656,9 @@ def main():
             args.data_path, 
             20, 
             args.temperature, 
-            args.max_tokens
+            args.max_tokens,
+            retriever=retriever,
+            rag_k=args.rag_k
         )
     
     chapters_file = None
@@ -600,7 +671,9 @@ def main():
                             args.data_path, 
                             args.num_chapters_per_bp,
                             args.temperature, 
-                            args.max_tokens
+                            args.max_tokens,
+                            retriever=retriever,
+                            rag_k=args.rag_k
                         )
     
     if 'postprocess' in stages:
@@ -619,7 +692,7 @@ def main():
     print(f"\n{'='*60}")
     print(f"PIPELINE COMPLETE")
     print(f"{'='*60}\n")
-
-
+ 
+ 
 if __name__ == '__main__':
     main()
